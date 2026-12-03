@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Portal - UCSI Road Work/Damage Reporting System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/user.css">
+    <link rel="stylesheet" href="../assets/css/forum.css">
+</head>
+<!--
+    User Portal (static HTML structure)
+    - Data is loaded from the PHP JSON APIs by assets/js/user_dashboard.js and assets/js/forum.js.
+    - The page stays hidden (auth-pending) until assets/js/common.js confirms a 'user' session.
+    Tabs: Dashboard | New Report Submission | My Reports | Community Forum
+-->
+<body class="auth-pending">
+
+<div class="portal-layout">
+    <aside class="portal-sidebar">
+        <div class="sidebar-brand">
+            <h2>UCSI <span>Road Work/Damage Reporting System</span></h2>
+        </div>
+        <nav class="sidebar-menu" aria-label="User portal">
+            <button type="button" class="sidebar-link active" data-tab="dashboardTab" aria-controls="dashboardTab" aria-current="true">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i> Dashboard
+            </button>
+            <button type="button" class="sidebar-link" data-tab="newReportTab" aria-controls="newReportTab">
+                <i class="fa-solid fa-file-lines" aria-hidden="true"></i> New Report
+            </button>
+            <button type="button" class="sidebar-link" data-tab="myReportsTab" aria-controls="myReportsTab">
+                <i class="fa-solid fa-folder-open" aria-hidden="true"></i> My Reports
+            </button>
+            <button type="button" class="sidebar-link" data-tab="forumTab" aria-controls="forumTab">
+                <i class="fa-solid fa-comments" aria-hidden="true"></i> Community Forum
+            </button>
+        </nav>
+        <a href="#" class="sidebar-logout" id="openLogoutModal">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+        </a>
+    </aside>
+
+    <main class="portal-content">
+
+        <!-- ============================================================
+             TAB 1: Dashboard overview (filled by user_dashboard.js)
+             ============================================================ -->
+        <section id="dashboardTab" class="tab-panel active">
+            <div class="portal-welcome">
+                <h1 tabindex="-1">Welcome, <span id="welcomeName">User</span></h1>
+                <p>Report a road hazard on UCSI Kuala Lumpur Campus and follow the campus team's response.</p>
+                <div class="portal-actions">
+                    <button type="button" class="portal-action portal-action-primary" data-open-tab="newReportTab">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i> Report a road issue
+                    </button>
+                    <button type="button" class="portal-action portal-action-secondary" data-open-tab="myReportsTab">
+                        My reports <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="portal-overview">
+                <section class="portal-overview-card">
+                    <h2><i class="fa-solid fa-road" aria-hidden="true"></i> Active campus reports</h2>
+                    <p class="portal-campus-count" id="campusActiveCount" aria-live="polite">Loading…</p>
+                    <p>Reports awaiting approval, assigned, or in progress across campus.</p>
+                </section>
+                <section class="portal-overview-card">
+                    <h2><i class="fa-regular fa-folder-open" aria-hidden="true"></i> Your latest report</h2>
+                    <p id="latestReportSummary" aria-live="polite">Loading your reports…</p>
+                    <div class="portal-latest-meta" id="latestReportMeta" hidden>
+                        <span class="status-badge" id="latestReportStatus"></span>
+                        <button type="button" id="viewLatestReport" class="view-report-btn">View details</button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="portal-overview-card">
+                <h2>Before you report</h2>
+                <ul class="portal-checklist">
+                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Pin the hazard inside the campus boundary.</li>
+                    <li><i class="fa-solid fa-camera" aria-hidden="true"></i> Take at least one clear photo when it is safe to do so.</li>
+                    <li><i class="fa-solid fa-pen" aria-hidden="true"></i> Describe the issue and mention a nearby landmark.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             TAB 2: New Report Submission (submitted by user_dashboard.js via AJAX)
+             ============================================================ -->
+        <section id="newReportTab" class="tab-panel">
+            <section class="report-section">
+                <div class="section-heading">
+                    <h2 tabindex="-1">Report a road issue</h2>
+                    <p>Submitted reports are shared anonymously in the Community Forum. Keep names and contact details out of your report and photos.</p>
+                </div>
+
+                <form class="report-form" id="reportForm">
+                    <div class="form-group">
+                        <label for="category"><b>Issue Category</b></label>
+                        <select id="category" name="category" required>
+                            <option value="">Select</option>
+                            <!-- Options are loaded from the database by user_dashboard.js -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description"><b>Issue Description</b></label>
+                        <textarea id="description" name="description" rows="4" maxlength="300" placeholder="Example: A pothole near the south entrance is forcing cars into the next lane." aria-describedby="descriptionLimit" required></textarea>
+                        <small id="descriptionLimit">300 characters maximum.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photo"><b>Upload Photo Evidence</b></label>
+                        <input type="file" id="photo" name="photo[]" accept="image/jpeg,image/png,image/gif,image/webp" aria-describedby="photoRequirements" multiple required>
+                        <small id="photoRequirements">Add 1–6 photos in JPG, PNG, GIF, or WebP format, up to 10 MB each.</small>
+                        <div class="selected-photo-info" id="selectedPhotoInfo">No photos selected.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <span class="form-group-label"><b>Mark Issue Location</b></span>
+                        <div class="map-container">
+                            <div id="map"></div>
+                        </div>
+                        <p class="instruction">
+                            <strong>Instructions:</strong>
+                            To zoom in/out, use the +/- buttons or scroll wheel.
+                            You can switch between Street Map and Satellite View using the layer control on the top right of the map.
+                        </p>
+                    </div>
+
+                    <input type="hidden" id="latitude" name="latitude">
+                    <input type="hidden" id="longitude" name="longitude">
+
+                    <div class="location-info gps-info-box">
+                        <div class="gps-info-header">
+                            <span class="gps-info-title">
+                                <i class="fa-solid fa-location-dot"></i> Selected GPS Coordinates
+                            </span>
+                            <span class="gps-info-helper">Click map to set pin</span>
+                        </div>
+
+                        <div class="gps-info-grid">
+                            <div class="gps-info-item">
+                                <strong>Latitude:</strong>
+                                <span id="latitudeDisplay">Not selected</span>
+                            </div>
+                            <div class="gps-info-item">
+                                <strong>Longitude:</strong>
+                                <span id="longitudeDisplay">Not selected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">Submit Report</button>
+                </form>
+            </section>
+        </section>
+
+        <!-- ============================================================
+             TAB 3: My Reports (filled by user_dashboard.js)
+             ============================================================ -->
+        <section id="myReportsTab" class="tab-panel">
+            <section class="reports-section">
+                <div class="section-heading reports-main-heading">
+                    <h2 tabindex="-1">My reports</h2>
+                    <p>Track the status of your submitted road works and damage reports.</p>
+                </div>
+
+                <div class="status-grid">
+                    <div class="status-card pending">
+                        <span class="status-number" id="countPending">0</span>
+                        <p>Pending Approval</p>
+                    </div>
+                    <div class="status-card assigned">
+                        <span class="status-number" id="countAssigned">0</span>
+                        <p>Assigned</p>
+                    </div>
+                    <div class="status-card progress">
+                        <span class="status-number" id="countProgress">0</span>
+                        <p>In Progress</p>
+                    </div>
+                    <div class="status-card resolved">
+                        <span class="status-number" id="countResolved">0</span>
+                        <p>Resolved</p>
+                    </div>
+                    <div class="status-card invalid">
+                        <span class="status-number" id="countInvalid">0</span>
+                        <p>Invalid</p>
+                    </div>
+                </div>
+
+                <div class="reports-list-card">
+                    <div class="reports-list-heading">
+                        <h3>Report history</h3>
+                    </div>
+                    <div class="report-filters">
+                        <div>
+                            <label for="reportSearch">Report ID or category</label>
+                            <input type="search" id="reportSearch" placeholder="e.g. RPT-1001 or pothole" disabled>
+                        </div>
+                        <div>
+                            <label for="reportStatusFilter">Status</label>
+                            <select id="reportStatusFilter" disabled>
+                                <option value="">All statuses</option>
+                                <option value="pending approval">Pending approval</option>
+                                <option value="assigned">Assigned</option>
+                                <option value="in progress">In progress</option>
+                                <option value="resolved">Resolved</option>
+                                <option value="invalid">Invalid</option>
+                            </select>
+                        </div>
+                        <button type="button" class="view-report-btn" id="clearReportFilters" disabled>Clear filters</button>
+                    </div>
+                    <p class="report-results" id="reportResults" aria-live="polite"></p>
+                    <div class="reports-table-wrapper" tabindex="0" role="region" aria-label="Report history table">
+                        <table class="reports-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Report ID</th>
+                                    <th scope="col" class="report-table-secondary">Category</th>
+                                    <th scope="col" class="report-table-secondary">Location</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col" class="report-table-secondary">Date Submitted</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myReportsBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">Loading your reports...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ============================================================
+             TAB 4: Community Forum (filled by forum.js)
+             ============================================================ -->
+        <section id="forumTab" class="tab-panel">
+            <section class="reports-section forum-section">
+                <div class="forum-heading">
+                    <div class="section-heading">
+                        <h2>COMMUNITY FORUM</h2>
+                        <p>Active road reports shared anonymously by the UCSI community. Upvote to raise awareness and comment to share updates.</p>
+                    </div>
+                    <div class="forum-sort" role="group" aria-label="Sort forum posts">
+                        <button type="button" class="forum-sort-btn active" data-sort="newest">
+                            <i class="fa-regular fa-clock"></i> Newest
+                        </button>
+                        <button type="button" class="forum-sort-btn" data-sort="top">
+                            <i class="fa-solid fa-arrow-up"></i> Most Upvoted
+                        </button>
+                    </div>
+                </div>
+
+                <p class="forum-status-text" id="forumStatusText">Loading community reports...</p>
+
+                <div class="forum-post-list" id="forumPostList"></div>
+
+                <div class="forum-empty-state" id="forumEmptyState" hidden>
+                    <i class="fa-solid fa-road-circle-check"></i>
+                    <h3>No active road reports</h3>
+                    <p>All reported issues have been resolved. New reports will appear here as soon as they are submitted.</p>
+                </div>
+            </section>
+        </section>
+
+    </main>
+</div>
+
+<!-- ============================================================
+     MODALS: forum post details, report details, alert, logout
+     ============================================================ -->
+<!-- Forum post details + comments modal (kept outside the tab so it can open on top of the page) -->
+<div class="view-report-modal" id="forumPostModal">
+    <div class="view-report-modal-box forum-modal-box">
+        <div class="view-report-modal-header">
+            <div>
+                <h2 id="forumModalTitle">Report Details</h2>
+                <p>Shared anonymously on the Community Forum.</p>
+            </div>
+            <button type="button" class="modal-close-btn" data-forum-close aria-label="Close">&times;</button>
+        </div>
+
+        <div class="view-report-meta">
+            <span id="forumModalStatus" class="status-badge">Status</span>
+            <span class="modal-date-text">
+                <i class="fa-regular fa-clock"></i>
+                Submitted: <strong id="forumModalDate">-</strong>
+            </span>
+            <span class="forum-modal-stats" id="forumModalStats">0 upvotes · 0 comments</span>
+        </div>
+
+        <div class="modal-info-box">
+            <strong>Category: <span id="forumModalCategory">-</span></strong>
+            <p id="forumModalDesc"></p>
+        </div>
+
+        <div class="modal-photo-section">
+            <h4><i class="fa-solid fa-camera"></i> Submitted Photo Evidence:</h4>
+            <div id="forumModalPhotos" class="modal-photo-grid"></div>
+        </div>
+
+        <div class="modal-remarks-box">
+            <h4><i class="fa-solid fa-clipboard-list"></i> Admin Tracking History &amp; Remarks:</h4>
+            <p class="modal-updated-text">
+                <i class="fa-solid fa-rotate"></i>
+                Last Updated: <strong id="forumModalUpdated">-</strong>
+            </p>
+            <pre id="forumModalRemarks"></pre>
+        </div>
+
+        <div class="forum-comments">
+            <h4><i class="fa-solid fa-comments"></i> Comments</h4>
+            <ul class="forum-comment-list" id="forumCommentList"></ul>
+
+            <form class="forum-comment-form" id="forumCommentForm">
+                <label for="forumCommentInput" class="forum-comment-label">Add a comment (posted as Anonymous)</label>
+                <textarea id="forumCommentInput" name="comment" rows="3" maxlength="500" placeholder="Share an update or warn others about this issue..." required></textarea>
+                <div class="forum-comment-actions">
+                    <span class="forum-comment-counter" id="forumCommentCounter">0 / 500</span>
+                    <button type="submit" class="forum-comment-submit" id="forumCommentSubmit">
+                        <i class="fa-solid fa-paper-plane"></i> Post Comment
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="modal-footer-actions">
+            <button type="button" class="upload-alert-btn" data-forum-close>Close</button>
+        </div>
+    </div>
+</div>
+
+<div class="view-report-modal" id="viewReportModal" role="dialog" aria-modal="true" aria-labelledby="modalReportId">
+    <div class="view-report-modal-box">
+        <div class="view-report-modal-header">
+            <div>
+                <h2 id="modalReportId">Report Details</h2>
+                <p>Full report information, status updates, and evidence.</p>
+            </div>
+            <button type="button" id="closeViewModal" class="modal-close-btn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="view-report-meta">
+            <span id="modalReportStatus" class="status-badge">Status</span>
+            <span class="modal-date-text">
+                <i class="fa-regular fa-clock"></i>
+                Submitted: <strong id="modalReportDate">-</strong>
+            </span>
+            <span class="modal-date-text">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                Location <strong id="modalReportLocation">-</strong>
+            </span>
+        </div>
+
+        <div class="modal-info-box">
+            <strong>
+                Category:
+                <span id="modalReportCategory">-</span>
+            </strong>
+            <p id="modalReportDesc"></p>
+        </div>
+
+        <div class="modal-photo-section">
+            <h4><i class="fa-solid fa-camera"></i> Submitted Photo Evidence:</h4>
+            <div id="modalReportPhotos" class="modal-photo-grid"></div>
+        </div>
+
+        <div class="modal-remarks-box">
+            <h4><i class="fa-solid fa-clipboard-list"></i> Admin Tracking History &amp; Remarks:</h4>
+            <p class="modal-updated-text">
+                <i class="fa-solid fa-rotate"></i>
+                Last Updated: <strong id="modalReportUpdated">-</strong>
+            </p>
+            <pre id="modalReportRemarks"></pre>
+        </div>
+
+        <div class="modal-footer-actions">
+            <button type="button" class="upload-alert-btn" id="closeViewModalBtn">Close</button>
+        </div>
+    </div>
+</div>
+
+<div class="upload-alert-overlay" id="uploadAlertModal" role="alertdialog" aria-modal="true" aria-labelledby="uploadAlertTitle" aria-describedby="uploadAlertMessage">
+    <div class="upload-alert-box">
+        <div class="upload-alert-icon" id="uploadAlertIcon">!</div>
+        <h2 id="uploadAlertTitle">Upload Error</h2>
+        <p id="uploadAlertMessage">Please check your uploaded photos.</p>
+        <button type="button" class="upload-alert-btn" id="closeUploadAlert">OK</button>
+    </div>
+</div>
+
+<div class="logout-modal-overlay" id="logoutModal">
+    <div class="logout-modal-box">
+        <div class="logout-modal-icon">!</div>
+        <h2>Are you sure you want to log out?</h2>
+        <div class="logout-modal-actions">
+            <a href="../api/auth_logout.php" class="confirm-logout-btn">Log Out</a>
+            <button type="button" class="cancel-logout-btn" id="closeLogoutModal">No</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/map.js"></script>
+<script src="../assets/js/user_dashboard.js"></script>
+<script src="../assets/js/forum.js"></script>
+</body>
+</html>
