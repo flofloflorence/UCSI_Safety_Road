@@ -249,3 +249,39 @@ body {
     font-size: 13px;
     line-height: 1.6;
 }
+
+/* field validation message display in the form */
+.field-error {
+    color: var(--error-text);
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 6px;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.field-hint {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.form-input.input-invalid {
+    border-color: var(--error-red);
+}
+
+.form-input.input-invalid:focus {
+    box-shadow: 0 0 0 3px var(--error-soft);
+}
+
+/* Submit button while the form still has invalid fields (form_validation.js) */
+.login-btn:disabled,
+.login-btn:disabled:hover {
+    background: var(--primary);
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}

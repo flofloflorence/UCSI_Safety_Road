@@ -7,6 +7,7 @@
         <title>Registration Page - UCSI Road Safety</title>
 
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/common.css">
         <link rel="stylesheet" href="assets/css/login.css">
     </head>
 
@@ -18,21 +19,31 @@
 
             <div class="alert alert-error" id="error-message" hidden></div>
 
-            <form method="POST" action="api/auth_register.php">
+            <form method="POST" action="api/auth_register.php" novalidate>
                 <div class="form-group">
-                    <label for="username" class="form-label">Full Name</label>
-                    <input type="text" id="username" name="username" class="form-input" maxlength="255" placeholder="Enter your full name" required>
+                    <label for="username" class="form-label">Name</label>
+                    <input type="text" id="username" name="username" class="form-input" maxlength="50" placeholder="Enter your name" autocomplete="name" aria-describedby="usernameError" required>
+                    <div class="field-error" id="usernameError" aria-live="polite"></div>
                 </div>
 
                 <div class="form-group">
                     <label for="email" class="form-label">Email</label>
-                    <input type="email" id="email" name="email" class="form-input" maxlength="255" placeholder="Enter your email" required>
+                    <input type="email" id="email" name="email" class="form-input" maxlength="255" placeholder="Enter your UCSI email" autocomplete="email" aria-describedby="emailError" required>
+                    <div class="field-error" id="emailError" aria-live="polite"></div>
                 </div>
 
                 <div class="form-group">
                     <label for="password" class="form-label">Password</label>
-                    <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required>
-                </div> 
+                    <input type="password" id="password" name="password" class="form-input" maxlength="64" placeholder="Enter your password" autocomplete="new-password" aria-describedby="passwordHint passwordError" required>
+                    <div class="field-hint" id="passwordHint">8-64 characters, with uppercase, lowercase, a number and a symbol.</div>
+                    <div class="field-error" id="passwordError" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password" class="form-label">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-input" maxlength="64" placeholder="Re-enter your password" autocomplete="new-password" aria-describedby="confirm_passwordError" required>
+                    <div class="field-error" id="confirm_passwordError" aria-live="polite"></div>
+                </div>
 
                 <button type="submit" class="login-btn">Register</button>
             </form>
@@ -40,6 +51,7 @@
             <p class="auth-switch">Already have an account? <a href="login.html">Log in here</a></p>
         </div>
 
+        <script src="assets/js/form_validation.js"></script>
         <script src="assets/js/auth_pages.js"></script>
     </body>
 </html>
