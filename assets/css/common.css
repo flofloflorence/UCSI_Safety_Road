@@ -1,0 +1,192 @@
+/* shared css design in both user and admin portal - will load first on every page before the page loads their own stylesheet */
+/* Each portal (user, admin, login) maps these variables to its own colours. */
+
+/* colors - light mode by default */
+:root {
+    --brand-red: #a6192e;          /* buttons, active sidebar link */
+    --brand-red-dark: #7a1222;     /* hover / pressed state */
+    --brand-accent: #a6192e;       /* theme-coloured TEXT (headings, labels, links) */
+    --brand-soft: rgba(166, 25, 46, 0.10);   /* light tint backgrounds, focus rings */
+    --brand-glow: rgba(166, 25, 46, 0.30);   /* shadows under theme buttons */
+
+    /* Errors & destructive actions: bright red (never used for the theme) */
+    --error-red: #ef4444;
+    --error-red-dark: #dc2626;
+    --error-soft: rgba(239, 68, 68, 0.10);
+
+    /* Success */
+    --success-green: #22c55e;
+
+    /* Fonts */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* dark mode */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --brand-red: #b8203a;      /* slightly brighter so it stays visible on dark panels */
+        --brand-red-dark: #8e1829;
+        --brand-accent: #f27c8f;   /* light rose for text on dark backgrounds (readable) */
+        --brand-soft: rgba(242, 124, 143, 0.12);
+        --brand-glow: rgba(184, 32, 58, 0.40);
+    }
+}
+
+/* report status badges: uses the same colours in both portals, so the user and admin portals match. */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.status-assigned {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+}
+
+.status-progress {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-resolved {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.status-invalid {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* logout confirmation */
+.logout-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.logout-modal-overlay.active {
+    display: flex;
+    animation: commonFadeIn 0.2s ease-out;
+}
+
+.logout-modal-box {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface, #ffffff);
+    color: var(--surface-text, #0f172a);
+    border: 1px solid var(--surface-border, #e2e8f0);
+    border-radius: 20px;
+    padding: 34px 28px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+}
+
+.logout-modal-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--brand-red);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.logout-modal-box h2 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 22px;
+    color: var(--surface-text, #0f172a);
+}
+
+.logout-modal-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+}
+
+.confirm-logout-btn,
+.cancel-logout-btn {
+    min-width: 120px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+/* Logging out is a "leave" action, so it uses the bright error red */
+.confirm-logout-btn {
+    background: var(--error-red);
+    color: #ffffff;
+    border: none;
+}
+
+.confirm-logout-btn:hover {
+    background: var(--error-red-dark);
+}
+
+.cancel-logout-btn {
+    background: var(--surface-muted, #f1f5f9);
+    color: var(--surface-text, #0f172a);
+    border: 1px solid var(--surface-border, #e2e8f0);
+}
+
+.cancel-logout-btn:hover {
+    background: var(--surface-border, #e2e8f0);
+}
+
+@keyframes commonFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* helpers */
+/* Elements with the hidden attribute stay hidden even if a class sets display */
+[hidden] {
+    display: none !important;
+}
+
+/* Portal pages stay hidden until common.js confirms the session role */
+body.auth-pending {
+    visibility: hidden;
+}
+
+/* Stop the page behind an open modal from scrolling */
+body.modal-open {
+    overflow: hidden;
+}
