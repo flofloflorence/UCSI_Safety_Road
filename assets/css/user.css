@@ -1,6 +1,7 @@
 /* ==========================================================================
-   UCSI Road Work/Damage Reporting System - Core User Portal Styles
-  1.  Features:
+   UCSI Road Safety - User Portal Styles (load AFTER common.css)
+   Theme colours come from common.css (--brand-red, --brand-accent ...).
+  1.  Features: 
    - CSS Variables for Auto Light/Dark Mode (prefers-color-scheme)
    - Flexbox & CSS Grid for Responsive Layouts
    ========================================================================== */
@@ -11,7 +12,8 @@
     --bg-panel: #ffffff;
     --bg-input: #f1f5f9;
 
-    --primary: #f59e0b;
+    --primary: var(--brand-red);           /* theme colour (common.css) */
+    --primary-accent: var(--brand-accent); /* theme-coloured text */
     --primary-text: #ffffff;
     --text-main: #0f172a;
     --text-secondary: #64748b;
@@ -21,9 +23,8 @@
 
     --sidebar-bg: #ffffff;
     --sidebar-hover: #f1f5f9;
-    --sidebar-active: #17604e;
+    --sidebar-active: var(--brand-red);
     --sidebar-active-text: #ffffff;
-    --focus-ring: #17604e;
 
     --danger-bg: rgba(239, 68, 68, 0.1);
     --danger-text: #ef4444;
@@ -37,6 +38,12 @@
     --remarks-title: #92400e;
     --remarks-text: #78350f;
     --remarks-pre: #fef3c7;
+
+    /* Colours for shared components in common.css (logout modal) */
+    --surface: var(--bg-panel);
+    --surface-text: var(--text-main);
+    --surface-muted: var(--bg-input);
+    --surface-border: var(--border-color);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -47,8 +54,9 @@
         --bg-panel: #111827;
         --bg-input: #1f2937;
 
-        --primary: #f59e0b;
-        --primary-text: #000000;
+        --primary: var(--brand-red);
+        --primary-accent: var(--brand-accent);
+        --primary-text: #ffffff;
         --text-main: #f9fafb;
         --text-secondary: #9ca3af;
 
@@ -57,9 +65,8 @@
 
         --sidebar-bg: #0f172a;
         --sidebar-hover: #1e293b;
-        --sidebar-active: #9fe1c3;
-        --sidebar-active-text: #102c24;
-        --focus-ring: #9fe1c3;
+        --sidebar-active: var(--brand-red);
+        --sidebar-active-text: #ffffff;
 
         --danger-bg: rgba(239, 68, 68, 0.2);
         --danger-text: #fca5a5;
@@ -126,7 +133,7 @@ body {
 }
 
 .sidebar-brand span {
-    color: var(--focus-ring);
+    color: var(--primary-accent);
 }
 
 .sidebar-menu {
@@ -161,7 +168,7 @@ body {
 .sidebar-link.active {
     background: var(--sidebar-active);
     color: var(--sidebar-active-text);
-    box-shadow: 0 4px 14px var(--shadow-color);
+    box-shadow: 0 4px 14px var(--brand-glow);
 }
 
 .sidebar-logout {
@@ -213,8 +220,11 @@ body {
     }
 }
 
+.welcome-card,
 .report-section,
-.reports-section {
+.reports-section,
+.guide-card,
+.system-check-card {
     background: var(--bg-panel);
     border: 1px solid var(--border-color);
     border-radius: 16px;
@@ -223,9 +233,19 @@ body {
     box-shadow: 0 4px 20px var(--shadow-color);
 }
 
-.section-heading h2 {
+.section-heading h2,
+.welcome-card h2 {
     font-family: 'Outfit', sans-serif;
     color: var(--text-main);
+}
+
+.eyebrow-text {
+    color: var(--primary-accent);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
 }
 
 p,
@@ -248,7 +268,7 @@ p,
     font-family: 'Outfit', sans-serif !important;
     font-size: 14px !important;
     font-weight: 800 !important;
-    color: var(--primary) !important;
+    color: var(--primary-accent) !important;
     text-transform: uppercase !important;
     letter-spacing: 0.8px;
     margin-bottom: 10px !important;
@@ -368,7 +388,7 @@ input:focus,
 select:focus,
 textarea:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+    box-shadow: 0 0 0 3px var(--brand-soft);
 }
 
 .submit-btn {
@@ -388,134 +408,78 @@ textarea:focus {
 
 .submit-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+    box-shadow: 0 6px 18px var(--brand-glow);
 }
 
 /* =========================================
-   4. DASHBOARD OVERVIEW
+   4. DASHBOARD HEALTH METRICS
    ========================================= */
-.portal-welcome {
-    padding: clamp(22px, 5vw, 46px);
-    margin-bottom: 18px;
-    border: 1px solid #326656;
-    border-radius: 16px;
-    color: #fff;
-    background: linear-gradient(125deg, #0d3028, #184d3d);
-}
-
-.portal-welcome h1 {
-    font-family: 'Outfit', sans-serif;
-    line-height: 1.12;
-    font-size: clamp(32px, 6vw, 58px);
-    overflow-wrap: anywhere;
-}
-
-.portal-welcome p {
-    color: #d4ebe3;
-    margin-top: 12px;
-    max-width: 52ch;
-}
-
-.portal-actions,
-.portal-latest-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-.portal-latest-meta[hidden] {
-    display: none;
-}
-
-.portal-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 10px 15px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.portal-action-primary {
-    background: #ffcc67;
-    color: #273222;
-}
-
-.portal-action-primary:hover {
-    background: #ffe1a3;
-}
-
-.portal-action-secondary {
-    background: transparent;
-    border-color: #a0c3b7;
-    color: #fff;
-}
-
-.portal-action-secondary:hover {
-    background: #255f4c;
-}
-
-.portal-overview {
+.health-header {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 18px;
+    grid-template-columns: 1.5fr 360px;
+    gap: 32px;
+    align-items: center;
 }
 
-.portal-overview-card {
-    min-width: 0;
-    background: var(--bg-panel);
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    padding: clamp(16px, 3vw, 25px);
-}
-
-.portal-overview-card h2 {
-    font-family: 'Outfit', sans-serif;
-    font-size: 22px;
-    margin-bottom: 10px;
-}
-
-.portal-overview-card i {
-    color: var(--focus-ring);
-    margin-right: 6px;
-}
-
-.portal-campus-count {
-    font-family: 'Outfit', sans-serif;
-    font-size: clamp(28px, 4vw, 40px);
-    line-height: 1.15;
-    font-weight: 700;
-    color: var(--text-main);
-    margin-bottom: 5px;
-}
-
-.portal-checklist {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    list-style: none;
-    line-height: 1.45;
-}
-
-.portal-checklist li {
-    display: flex;
-    align-items: baseline;
-    padding: 12px;
-    border-radius: 8px;
+.health-meter {
     background: var(--bg-input);
-    font-size: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 28px;
+    text-align: center;
 }
 
-.portal-checklist i {
-    flex-shrink: 0;
-    min-width: 20px;
+.health-circle {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: conic-gradient(var(--health-color) 82%, var(--border-color) 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.health-circle::before {
+    content: "";
+    width: 110px;
+    height: 110px;
+    background: var(--bg-panel);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.health-circle span {
+    position: relative;
+    z-index: 1;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.health-circle.health-stable {
+    --health-color: #22c55e;
+}
+
+.health-circle.health-attention {
+    --health-color: #f59e0b;
+}
+
+.health-circle.health-critical {
+    --health-color: #ef4444;
+}
+
+.system-check-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.system-check-card i {
+    font-size: 24px;
+    color: var(--primary-accent);
+    margin-bottom: 12px;
 }
 
 /* =========================================
@@ -541,90 +505,14 @@ textarea:focus {
     display: block;
     font-size: 26px;
     font-weight: 800;
-    color: var(--primary);
+    color: var(--primary-accent);
     margin-bottom: 4px;
 }
 
-.status-badge {
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
-}
-
-.status-pending {
-    background-color: #fef3c7 !important;
-    color: #92400e !important;
-}
-
-.status-assigned {
-    background-color: #e0f2fe !important;
-    color: #0369a1 !important;
-    border: 1px solid #bae6fd;
-}
-
-.status-progress {
-    background-color: #dbeafe !important;
-    color: #1d4ed8 !important;
-}
-
-.status-resolved {
-    background-color: #dcfce7 !important;
-    color: #15803d !important;
-}
-
-.status-invalid {
-    background-color: #fee2e2 !important;
-    color: #b91c1c !important;
-}
+/* Status badges (.status-badge, .status-pending ...) are in common.css */
 
 .reports-table-wrapper {
     overflow-x: auto;
-}
-
-.report-filters {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 12px;
-}
-
-.report-filters label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.report-filters input,
-.report-filters select {
-    width: 100%;
-    min-height: 42px;
-    padding: 8px 10px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    background: var(--bg-input);
-    color: var(--text-main);
-}
-
-.report-filters button {
-    min-height: 42px;
-}
-
-.report-filters button:disabled {
-    opacity: 0.6;
-    cursor: default;
-    transform: none;
-}
-
-.report-results {
-    min-height: 22px;
-    margin: 10px 0;
-    font-size: 13px;
 }
 
 .reports-table {
@@ -645,18 +533,14 @@ textarea:focus {
     font-weight: 700;
 }
 
-.report-table-mobile-category {
-    display: none;
-}
-
 .reports-table tr:hover td {
     background-color: var(--bg-input);
 }
 
 .view-report-btn {
-    background: var(--bg-input);
-    color: var(--focus-ring);
-    border: 1px solid var(--border-color);
+    background: var(--brand-soft);
+    color: var(--primary-accent);
+    border: 1px solid var(--brand-glow);
     padding: 7px 14px;
     border-radius: 8px;
     font-size: 13px;
@@ -665,11 +549,11 @@ textarea:focus {
     transition: 0.2s;
 }
 
-.view-report-btn:hover:enabled {
-    background: var(--sidebar-active);
-    color: var(--sidebar-active-text);
+.view-report-btn:hover {
+    background: var(--brand-red);
+    color: #fff;
     transform: translateY(-1px);
-    box-shadow: 0 3px 10px var(--shadow-color);
+    box-shadow: 0 3px 10px var(--brand-glow);
 }
 
 /* =========================================
@@ -718,7 +602,7 @@ textarea:focus {
     font-family: 'Outfit', sans-serif;
     font-size: 22px;
     font-weight: 800;
-    color: var(--primary);
+    color: var(--primary-accent);
     margin: 0;
 }
 
@@ -761,7 +645,7 @@ textarea:focus {
 }
 
 .modal-info-box strong {
-    color: var(--primary);
+    color: var(--primary-accent);
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.8px;
@@ -835,25 +719,6 @@ textarea:focus {
 .modal-report-photo-multiple {
     width: 130px;
     height: 130px;
-}
-
-#viewReportModal .modal-report-photo {
-    display: block;
-    overflow: hidden;
-}
-
-#viewReportModal .modal-report-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-height: 274px;
-    object-fit: cover;
-}
-
-#viewReportModal .repair-photo-link {
-    display: inline-block;
-    max-width: 100%;
-    border-radius: 8px;
 }
 
 /* Admin Remarks Box */
@@ -962,9 +827,8 @@ textarea:focus {
 }
 
 /* =========================================
-   7. PERFECT MODALS (LOGOUT & UPLOAD ALERTS)
+   7. UPLOAD ALERT MODAL (logout modal is in common.css)
    ========================================= */
-.logout-modal-overlay,
 .upload-alert-overlay {
     display: none;
     position: fixed;
@@ -977,13 +841,11 @@ textarea:focus {
     justify-content: center !important;
 }
 
-.logout-modal-overlay.active,
 .upload-alert-overlay.active {
     display: flex !important;
     animation: fadeIn 0.2s ease-out;
 }
 
-.logout-modal-box,
 .upload-alert-box {
     width: 100% !important;
     max-width: 420px !important;
@@ -996,7 +858,6 @@ textarea:focus {
     border: 1px solid var(--border-color) !important;
 }
 
-.logout-modal-icon,
 .upload-alert-icon {
     width: 70px !important;
     height: 70px !important;
@@ -1011,10 +872,6 @@ textarea:focus {
     font-weight: 800 !important;
 }
 
-.logout-modal-icon {
-    background: #22c55e !important;
-}
-
 .upload-alert-icon.upload-alert-success {
     background-color: #22c55e !important;
 }
@@ -1023,7 +880,6 @@ textarea:focus {
     background-color: #ef4444 !important;
 }
 
-.logout-modal-box h2,
 .upload-alert-box h2 {
     font-family: 'Outfit', sans-serif !important;
     font-size: 24px !important;
@@ -1040,51 +896,12 @@ textarea:focus {
     margin-bottom: 24px !important;
 }
 
-.logout-modal-actions {
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-}
-
-.confirm-logout-btn {
-    min-width: 120px;
-    padding: 12px 20px;
-    border-radius: 10px;
-    font-weight: 700;
-    cursor: pointer;
-    border: none;
-    font-size: 14px;
-    background: #ef4444;
-    color: #ffffff;
-}
-
-.confirm-logout-btn:hover {
-    background: #dc2626;
-}
-
-.cancel-logout-btn {
-    min-width: 120px;
-    padding: 12px 20px;
-    border-radius: 10px;
-    font-weight: 700;
-    cursor: pointer;
-    border: none;
-    font-size: 14px;
-    background: var(--bg-input);
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
-}
-
-.cancel-logout-btn:hover {
-    background: var(--border-color);
-}
-
 .upload-alert-btn {
     min-width: 120px !important;
     padding: 12px 24px !important;
     border-radius: 10px !important;
     border: none !important;
-    background: #3b82f6 !important;
+    background: var(--brand-red) !important;
     color: #ffffff !important;
     font-weight: 700 !important;
     font-size: 15px !important;
@@ -1093,9 +910,9 @@ textarea:focus {
 }
 
 .upload-alert-btn:hover {
-    background: #2563eb !important;
+    background: var(--brand-red-dark) !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+    box-shadow: 0 4px 12px var(--brand-glow) !important;
 }
 
 /* ==========================================================================
@@ -1114,14 +931,14 @@ textarea:focus {
     }
 
     .sidebar-menu {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        flex-direction: row;
+        overflow-x: auto;
         width: 100%;
     }
 
     .sidebar-link {
-        padding: 10px 8px;
-        text-align: left;
+        width: auto;
+        white-space: nowrap;
     }
 }
 /* ==========================================================================
@@ -1129,18 +946,13 @@ textarea:focus {
    (classes used by the portal markup/JS that previously had no styling)
    ========================================================================== */
 
-/* Prevent background scrolling while a modal is open */
-body.modal-open {
-    overflow: hidden;
-}
-
 /* "Mark Issue Location" heading uses a span (a label must point to an input) */
 .report-form .form-group-label b {
     display: inline-block;
     font-family: 'Outfit', sans-serif;
     font-size: 14px;
     font-weight: 800;
-    color: var(--primary);
+    color: var(--primary-accent);
     text-transform: uppercase;
     letter-spacing: 0.8px;
     margin-bottom: 10px;
@@ -1170,33 +982,13 @@ body.modal-open {
     gap: 6px;
 }
 
-.selected-photo-info li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.selected-photo-preview {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
-    object-fit: cover;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-}
-
-.selected-photo-name {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
 .remove-photo-btn {
-    margin-left: auto;
+    margin-left: 8px;
     background: var(--danger-bg);
     color: var(--danger-text);
     border: none;
     border-radius: 6px;
-    padding: 7px 10px;
+    padding: 3px 10px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -1219,6 +1011,12 @@ body.modal-open {
     font-weight: 600;
 }
 
+/* Dashboard & My Reports section spacing */
+.dashboard-section-title {
+    margin: 28px 0 16px;
+}
+
+.dashboard-section-title h3,
 .reports-list-heading h3 {
     font-family: 'Outfit', sans-serif;
     color: var(--text-main);
@@ -1253,100 +1051,19 @@ body.modal-open {
 }
 
 @media (max-width: 900px) {
+    .health-header,
+    .system-check-grid,
     .status-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: 1fr 1fr;
     }
 }
 
 @media (max-width: 600px) {
-    .portal-sidebar,
-    .report-section,
-    .reports-section {
-        padding: 16px;
-    }
-
-    .sidebar-menu {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .status-grid {
-        gap: 8px;
-    }
-
-    .status-card {
-        padding: 10px 6px;
-    }
-
-    .status-card p {
-        font-size: 13px;
-        line-height: 1.35;
-    }
-
-    .reports-table th,
-    .reports-table td {
-        padding: 10px 5px;
-    }
-
-    .reports-table .report-table-secondary {
-        display: none;
-    }
-
-    .report-table-mobile-category {
-        display: block;
-        margin-top: 4px;
-        color: var(--text-secondary);
-        font-size: 12px;
-        overflow-wrap: anywhere;
-    }
-
-    .reports-table .status-badge {
-        padding: 5px 7px;
-        white-space: normal;
-    }
-
-    .reports-table .view-report-btn {
-        min-height: 34px;
-        padding: 6px 8px;
-    }
-
-    .reports-table .view-report-btn i {
-        display: none;
-    }
-
-    .portal-overview,
-    .portal-checklist,
-    .report-filters,
+    .health-header,
+    .system-check-grid,
+    .status-grid,
     .gps-info-grid {
         grid-template-columns: 1fr;
         flex-direction: column;
     }
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-.reports-table-wrapper:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 3px;
-}
-
-.portal-welcome button:focus-visible {
-    outline-color: #ffcc67;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .tab-panel.active {
-        animation: none;
-    }
-
-    .sidebar-link {
-        transition: none;
-    }
-}
-
-/* Page stays hidden until assets/js/common.js confirms the user session */
-body.auth-pending {
-    visibility: hidden;
 }
