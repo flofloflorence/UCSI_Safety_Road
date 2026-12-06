@@ -1,5 +1,3 @@
-<!-- shared functions -->
-
 <?php
 
 /**
