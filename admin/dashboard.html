@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - UCSI Road Safety</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Existing CSS Files -->
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="../assets/css/admin.css?v=4">
+
+    <style>
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card i {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .dashboard-filter {
+            margin-bottom: 20px;
+        }
+
+        .dashboard-filter select {
+            max-width: 250px;
+        }
+
+        #dashboardMessage {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body class="auth-pending admin-portal">
+
+    
+<!-- Admin Top Navigation Bar -->
+    <header class="admin-navbar">
+
+        <div class="admin-brand">
+            <h2>UCSI Road Safety</h2>
+        </div>
+
+        <nav class="admin-nav-menu" aria-label="Admin Portal">
+
+            <a href="dashboard.html"
+            class="admin-nav-link active"
+            id="dashboardNav">
+
+                <i class="fa-solid fa-bolt"></i>
+                Dashboard
+            </a>
+
+            <a href="dashboard.html?view=all"
+            class="admin-nav-link"
+            id="reportStatusNav">
+
+                <i class="fa-solid fa-clipboard-list"></i>
+                Report Status
+            </a>
+
+            <a href="contractors.html"
+                class="admin-nav-link">
+                <i class="fa-solid fa-helmet-safety"></i>
+                Contractors
+            </a>
+
+            <a href="forum_moderation.html"
+            class="admin-nav-link">
+
+                <i class="fa-solid fa-shield-halved"></i>
+                Forum Moderation
+            </a>
+
+        </nav>
+
+        <a href="../api/auth_logout.php"
+        class="admin-nav-logout">
+
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            Log Out
+        </a>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="admin-welcome">
+
+            <h1>Welcome, <span id="adminName">Admin</span></h1>
+
+            <p>
+                Manage campus road safety reports
+                and monitor repair progress.
+            </p>
+
+        </header>
+
+        <!-- Dashboard Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="card stat-card">
+                <i class="fa-solid fa-clock"
+                   style="color: #d97706;"></i>
+                <h3 id="pendingCount">0</h3>
+                <p>Pending Approval</p>
+            </div>
+
+            <div class="card stat-card">
+                <i class="fa-solid fa-clipboard-check"
+                   style="color: #0284c7;"></i>
+                <h3 id="assignedCount">0</h3>
+                <p>Assigned</p>
+            </div>
+
+            <div class="card stat-card">
+                <i class="fa-solid fa-screwdriver-wrench"
+                   style="color: #2563eb;"></i>
+                <h3 id="progressCount">0</h3>
+                <p>In Progress</p>
+            </div>
+
+            <div class="card stat-card">
+                <i class="fa-solid fa-circle-check"
+                   style="color: #16a34a;"></i>
+                <h3 id="resolvedCount">0</h3>
+                <p>Resolved</p>
+            </div>
+
+            <div class="card stat-card">
+                <i class="fa-solid fa-circle-xmark"
+                   style="color: #dc2626;"></i>
+                <h3 id="invalidCount">0</h3>
+                <p>Invalid Reports</p>
+            </div>
+
+        </section>
+
+        <!-- Active Tasks -->
+        <section class="card">
+
+            <div class="card-header">
+                <h3 id="tableTitle">Active Tasks</h3>
+
+                <button type="button"
+                        class="action-btn"
+                        id="refreshButton">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Refresh
+                </button>
+            </div>
+
+            <!-- Report Status Filter -->
+            <div class="dashboard-filter">
+
+                <label for="statusFilter" class="form-label">
+                    Filter by Status
+                </label>
+
+                <select id="statusFilter" class="form-select">
+                    <option value="active">Active Tasks</option>
+                    <option value="all">All Reports</option>
+                    <option value="pending approval">Pending Approval</option>
+                    <option value="assigned">Assigned</option>
+                    <option value="in progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="invalid">Invalid</option>
+                </select>
+
+            </div>
+
+            <p id="dashboardMessage" role="status">
+                Loading reports...
+            </p>
+
+            <!-- Report Table -->
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Reported By</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Date Reported</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportTableBody">
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+<!-- Report Details Dialog -->
+<dialog id="reportDetailsDialog"
+        class="admin-details-dialog">
+
+    <div class="details-header">
+        <h2 id="detailReportId">Report Details</h2>
+
+        <button type="button"
+                id="closeDetailsButton"
+                class="modal-close-btn"
+                aria-label="Close details">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="details-content">
+
+        <div class="details-grid">
+
+            <div>
+                <label>Reported By</label>
+                <p id="detailUsername"></p>
+            </div>
+
+            <div>
+                <label>Category</label>
+                <p id="detailCategory"></p>
+            </div>
+
+            <div>
+                <label>Date Reported</label>
+                <p id="detailDate"></p>
+            </div>
+
+            <div>
+                <label>Current Status</label>
+                <p id="detailStatus"></p>
+            </div>
+
+        </div>
+
+        <section class="details-section">
+            <h3>Description</h3>
+            <p id="detailDescription"></p>
+        </section>
+
+        <section class="details-section">
+            <h3>Location</h3>
+
+            <p id="detailLocation"></p>
+
+            <a id="detailMapLink"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fa-solid fa-location-dot"></i>
+                View on Google Maps
+            </a>
+        </section>
+
+        <section class="details-section">
+            <h3>Reported Photos</h3>
+            <div id="detailPhotos"
+                 class="details-photos"></div>
+        </section>
+
+        <section class="details-section">
+            <h3>Admin Action History</h3>
+            <p id="detailHistory"
+               class="details-history"></p>
+        </section>
+
+        <!-- Contractor Assignment -->
+        <section class="details-section">
+
+            <h3>Contractors</h3>
+
+            <form id="assignForm">
+
+                <p id="contractorInstruction">
+                    Select one or more contractors.
+                </p>
+
+                <div id="contractorOptions"
+                     class="contractor-options">
+                </div>
+
+                <div id="assignmentFields">
+
+                    <label for="assignmentRemarks"
+                           class="form-label">
+                        Admin Remarks
+                    </label>
+
+                    <textarea
+                        id="assignmentRemarks"
+                        class="form-textarea"
+                        rows="3"
+                        maxlength="500"
+                        placeholder="Enter repair instructions..."
+                        required></textarea>
+
+                    <button type="submit"
+                            id="assignButton"
+                            class="submit-btn">
+                        <i class="fa-solid fa-user-check"></i>
+                        Assign Contractor
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Report Status Management -->
+        <section class="details-section"
+                id="statusActionSection" hidden>
+
+            <h3>
+                <i class="fa-solid fa-clipboard-check"></i>
+                Update Report Status
+            </h3>
+
+            <form id="statusActionForm">
+
+                <div id="repairPhotoField" hidden>
+
+                    <label for="repairPhoto"
+                        class="form-label">
+                        Repair Completion Photo
+                    </label>
+
+                    <input type="file"
+                        id="repairPhoto"
+                        class="form-input"
+                        accept="image/jpeg,image/png,image/webp">
+
+                    <p class="repair-photo-hint">
+                        Upload a clear photo showing the completed repair.
+                        Maximum file size: 5 MB.
+                    </p>
+
+                    <img id="repairPhotoPreview"
+                        class="repair-photo-preview"
+                        alt="Repair photo preview"
+                        hidden>
+
+                </div>
+
+                <label for="statusRemarks"
+                    class="form-label"
+                    id="statusRemarksLabel">
+                    Admin Remarks
+                </label>
+
+                <textarea id="statusRemarks"
+                        class="form-textarea"
+                        rows="3"
+                        maxlength="500"
+                        placeholder="Enter remarks..."
+                        required></textarea>
+
+                <button type="submit"
+                        id="statusActionButton"
+                        class="submit-btn">
+                    Update Status
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Completed Repair Evidence -->
+        <section class="details-section"
+                id="completedRepairSection" hidden>
+
+            <h3>Repair Completion Evidence</h3>
+
+            <img id="completedRepairPhoto"
+                class="repair-photo-preview"
+                alt="Completed road repair">
+
+            <p id="completedRepairRemarks"></p>
+
+            <p id="completedRepairDate"></p>
+
+        </section>
+
+
+        <p id="assignmentMessage" role="status"></p>
+
+    </div>
+
+</dialog>
+
+    <!-- Dashboard JavaScript -->
+    <script src="../assets/js/admin_dashboard.js"></script>
+
+</body>
+</html>

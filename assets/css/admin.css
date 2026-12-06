@@ -1001,3 +1001,541 @@ tr:hover td {
         gap: 10px;
     }
 }
+
+
+/* ==========================================================
+   ADMIN TOP NAVIGATION BAR
+   Matches the User Portal layout and theme
+   ========================================================== */
+
+body.admin-portal {
+    display: block;
+    min-height: 100vh;
+    padding: 22px 16px;
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+}
+
+/* Top navigation container */
+.admin-navbar {
+    max-width: 1300px;
+    margin: 0 auto 24px;
+    padding: 14px 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    background-color: var(--sidebar-bg);
+    border: 1px solid var(--sidebar-border);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Website brand */
+.admin-brand {
+    flex-shrink: 0;
+}
+
+.admin-brand h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text-dark);
+}
+
+/* Navigation menu */
+.admin-nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+
+    overflow-x: auto;
+}
+
+/* Navigation links */
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 14px;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    color: var(--sidebar-text);
+
+    transition: all 0.25s ease;
+}
+
+.admin-nav-link:hover {
+    background: var(--sidebar-hover);
+    color: var(--text-dark);
+    transform: translateY(-2px);
+}
+
+/* Active navigation link */
+.admin-nav-link.active {
+    color: var(--text-dark);
+    background: var(--sidebar-hover);
+}
+
+/* Unavailable navigation item */
+.admin-nav-link.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Logout */
+.admin-nav-logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex-shrink: 0;
+    padding: 12px 16px;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: #f87171;
+
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 12px;
+
+    transition: all 0.25s ease;
+}
+
+.admin-nav-logout:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    transform: translateY(-2px);
+}
+
+/* Main dashboard content */
+.admin-portal .main-content {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+
+    padding: 0;
+    overflow: visible;
+}
+
+/* Welcome section */
+.admin-welcome {
+    margin-bottom: 26px;
+}
+
+.admin-welcome h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.admin-welcome p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* Dashboard statistics */
+.admin-portal .stat-card {
+    padding: 24px;
+    border-radius: 18px;
+    transition: transform 0.25s ease;
+}
+
+.admin-portal .stat-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Status filter */
+.admin-portal .dashboard-filter select {
+    background-color: var(--input-bg);
+    color: var(--text-dark);
+    border: 1px solid var(--border-light);
+}
+
+/* Responsive navigation */
+@media (max-width: 900px) {
+
+    .admin-navbar {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 16px;
+    }
+
+    .admin-nav-menu {
+        order: 3;
+        width: 100%;
+        flex: none;
+        justify-content: flex-start;
+    }
+
+    .admin-welcome h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    body.admin-portal {
+        padding: 12px;
+    }
+
+    .admin-nav-link {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .admin-brand h2 {
+        font-size: 18px;
+    }
+
+    .admin-portal .table-wrapper {
+        overflow-x: auto;
+    }
+}
+
+
+/* ==========================================================
+   ADMIN REPORT DETAILS DIALOG
+   ========================================================== */
+
+.admin-details-dialog {
+    width: min(760px, 94vw);
+    max-height: 90vh;
+    margin: auto;
+
+    background: var(--card-bg);
+    color: var(--text-dark);
+
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+
+    padding: 0;
+    overflow-y: auto;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.admin-details-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+/* Dialog header */
+
+.details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.details-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.details-content {
+    padding: 25px;
+}
+
+/* Report information */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+
+    padding: 20px;
+    background: var(--input-bg);
+    border-radius: 12px;
+}
+
+.details-grid label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.details-grid p {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.details-section {
+    margin-top: 24px;
+}
+
+.details-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.details-section p {
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Location */
+
+#detailMapLink {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--primary-accent);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Report evidence photos */
+
+.details-photos {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.details-photos img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    transition: transform 0.2s ease;
+}
+
+.details-photos img:hover {
+    transform: scale(1.02);
+}
+
+/* Admin action history */
+
+.details-history {
+    background: var(--audit-bg);
+    color: var(--audit-text);
+    border: 1px solid var(--audit-border);
+    border-radius: 12px;
+
+    padding: 16px;
+    white-space: pre-wrap;
+}
+
+/* Contractor selection */
+
+.contractor-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.contractor-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.contractor-option:hover {
+    border-color: var(--primary);
+}
+
+.contractor-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+}
+
+#assignmentRemarks {
+    margin: 10px 0 16px;
+    resize: vertical;
+}
+
+#assignButton {
+    width: 100%;
+}
+
+#assignButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#assignmentMessage {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.admin-details-dialog [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-content {
+        padding: 16px;
+    }
+
+    .details-header {
+        padding: 16px;
+    }
+
+    .details-photos img {
+        height: 140px;
+    }
+}
+
+
+/* ==========================================================
+   REPORT STATUS MANAGEMENT
+   ========================================================== */
+
+#statusActionSection {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-light);
+}
+
+#statusRemarks {
+    width: 100%;
+    margin: 10px 0 16px;
+    resize: vertical;
+}
+
+#statusActionButton {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#statusActionButton.action-progress {
+    background: #2563eb;
+}
+
+#statusActionButton.action-resolve {
+    background: #16a34a;
+}
+
+#statusActionButton.action-reject {
+    background: #dc2626;
+}
+
+#statusActionButton:hover {
+    filter: brightness(0.9);
+}
+
+#statusActionButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#repairPhotoField {
+    margin-bottom: 20px;
+}
+
+#repairPhoto {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: var(--input-bg);
+    border: 1px dashed var(--border-light);
+    border-radius: 10px;
+    color: var(--text-dark);
+}
+
+.repair-photo-hint {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.repair-photo-preview {
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    margin-top: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+}
+
+#completedRepairRemarks {
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+#completedRepairDate {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* Repair photo display adjustment */
+
+.admin-details-dialog {
+    max-width: 94vw !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+.admin-details-dialog .details-content {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.admin-details-dialog #completedRepairPhoto,
+.admin-details-dialog #repairPhotoPreview {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 350px !important;
+    object-fit: contain !important;
+    border-radius: 12px;
+    margin: 15px auto;
+}
+
+/* Keep unavailable photos hidden */
+.admin-details-dialog img[hidden] {
+    display: none !important;
+}
