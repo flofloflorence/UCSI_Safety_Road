@@ -87,3 +87,18 @@ function requirePost(): void
         jsonResponse(405, ['success' => false, 'message' => 'Method not allowed. Use POST.']);
     }
 }
+
+/**
+ * Turns the saved photo_path (e.g. "a.jpg,b.jpg") into a list of photos.
+ * Only created if helpers.php doesn't already have it (avoids a "Cannot redeclare" crash).
+ */
+if (!function_exists('splitPhotoPaths')) {
+    function splitPhotoPaths(?string $photoPath): array
+    {
+        if ($photoPath === null || trim($photoPath) === '') {
+            return [];
+        }
+        $paths = array_map('trim', explode(',', $photoPath));
+        return array_values(array_filter($paths, fn($path) => $path !== ''));
+    }
+}

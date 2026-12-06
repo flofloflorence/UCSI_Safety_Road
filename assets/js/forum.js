@@ -1,5 +1,6 @@
 // Community Forum - user_dashboard.html
 // Shows active reports, lets users upvote, comment and delete their own comments.
+// The class names match assets/css/forum.css.
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -53,6 +54,14 @@ document.addEventListener("DOMContentLoaded", function () {
         return status.replace(/\b\w/g, letter => letter.toUpperCase());
     }
 
+    // Badge colours from user.css (status-pending, status-assigned, status-progress)
+    function statusClass(status) {
+        if (status === "pending approval") return "status-badge status-pending";
+        if (status === "assigned") return "status-badge status-assigned";
+        if (status === "in progress") return "status-badge status-progress";
+        return "status-badge";
+    }
+
     // ---------- Load posts ----------
 
     async function loadForumPosts() {
@@ -89,10 +98,56 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function createPostCard(post) {
-        const card = document.createElement("div");
-        card.className = "forum-post";
+        const card = document.createElement("article");
+        card.className = "forum-card";
 
-        // Upvote button
+        // First photo at the top of the card
+        if (post.photos.length > 0) {
+            const img = document.createElement("img");
+            img.className = "forum-card-photo";
+            img.src = "../" + post.photos[0];
+            img.alt = "Report photo";
+            card.appendChild(img);
+        }
+
+        const body = document.createElement("div");
+        body.className = "forum-card-body";
+
+        // Header: category + status badge
+        const header = document.createElement("div");
+        header.className = "forum-card-header";
+
+        const category = document.createElement("span");
+        category.className = "forum-card-category";
+        category.textContent = post.category;
+
+        const status = document.createElement("span");
+        status.className = statusClass(post.status);
+        status.textContent = statusLabel(post.status);
+
+        header.append(category, status);
+
+        // Meta: who and when (+ "Your report" tag)
+        const meta = document.createElement("div");
+        meta.className = "forum-card-meta";
+        meta.textContent = "Posted by Anonymous · " + post.created_at;
+
+        if (post.is_mine) {
+            const mine = document.createElement("span");
+            mine.className = "forum-own-tag";
+            mine.textContent = "Your report";
+            meta.appendChild(mine);
+        }
+
+        // textContent is used for user text so HTML inside it is not run (prevents XSS)
+        const description = document.createElement("p");
+        description.className = "forum-card-desc";
+        description.textContent = post.description;
+
+        // Footer: upvote, comments and view buttons
+        const footer = document.createElement("div");
+        footer.className = "forum-card-footer";
+
         const upvoteBtn = document.createElement("button");
         upvoteBtn.type = "button";
         upvoteBtn.className = "forum-upvote-btn";
@@ -109,54 +164,27 @@ document.addEventListener("DOMContentLoaded", function () {
             toggleUpvote(post, upvoteBtn);
         });
 
-        // Post content
-        const content = document.createElement("div");
-        content.className = "forum-post-content";
-
-        const title = document.createElement("h3");
-        title.textContent = post.category;
-
-        const status = document.createElement("span");
-        status.className = "forum-status";
-        status.textContent = statusLabel(post.status);
-        title.appendChild(status);
-
-        if (post.is_mine) {
-            const mine = document.createElement("span");
-            mine.className = "forum-mine";
-            mine.textContent = "Your report";
-            title.appendChild(mine);
-        }
-
-        // textContent is used for user text so HTML inside it is not run (prevents XSS)
-        const description = document.createElement("p");
-        description.className = "forum-post-desc";
-        description.textContent = post.description;
-
-        const info = document.createElement("p");
-        info.className = "forum-post-info";
-        info.textContent = "Posted by Anonymous on " + post.created_at + " | " + post.comments + " comment(s)";
+        const commentsBtn = document.createElement("button");
+        commentsBtn.type = "button";
+        commentsBtn.className = "forum-comments-btn";
+        commentsBtn.innerHTML = '<i class="fa-regular fa-comment"></i> <span></span>';
+        commentsBtn.querySelector("span").textContent = post.comments;
+        commentsBtn.addEventListener("click", function () {
+            openModal(post);
+        });
 
         const viewBtn = document.createElement("button");
         viewBtn.type = "button";
-        viewBtn.className = "forum-view-btn";
-        viewBtn.textContent = "View Details & Comments";
+        viewBtn.className = "view-report-btn forum-view-btn";
+        viewBtn.textContent = "View Details";
         viewBtn.addEventListener("click", function () {
             openModal(post);
         });
 
-        content.append(title, description, info, viewBtn);
-        card.append(upvoteBtn, content);
+        footer.append(upvoteBtn, commentsBtn, viewBtn);
 
-        // First photo as a small picture
-        if (post.photos.length > 0) {
-            const img = document.createElement("img");
-            img.className = "forum-post-img";
-            img.src = "../" + post.photos[0];
-            img.alt = "Report photo";
-            card.appendChild(img);
-        }
-
+        body.append(header, meta, description, footer);
+        card.appendChild(body);
         return card;
     }
 
@@ -191,7 +219,9 @@ document.addEventListener("DOMContentLoaded", function () {
         currentPost = post;
 
         document.getElementById("forumModalTitle").textContent = "Report #RPT-" + post.id;
-        document.getElementById("forumModalStatus").textContent = statusLabel(post.status);
+        const modalStatus = document.getElementById("forumModalStatus");
+        modalStatus.textContent = statusLabel(post.status);
+        modalStatus.className = statusClass(post.status);
         document.getElementById("forumModalDate").textContent = post.created_at;
         document.getElementById("forumModalCategory").textContent = post.category;
         document.getElementById("forumModalDesc").textContent = post.description;
@@ -199,9 +229,12 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("forumModalRemarks").textContent = post.admin_remarks || "No remarks yet.";
         updateModalStats();
 
-        // Photos
+        // Photos (photo classes come from user.css)
         const photoBox = document.getElementById("forumModalPhotos");
         photoBox.innerHTML = "";
+        if (post.photos.length === 0) {
+            photoBox.innerHTML = "<span class='modal-empty-photo-text'>No photo evidence uploaded.</span>";
+        }
         post.photos.forEach(function (path) {
             const link = document.createElement("a");
             link.href = "../" + path;
@@ -209,12 +242,14 @@ document.addEventListener("DOMContentLoaded", function () {
             const img = document.createElement("img");
             img.src = "../" + path;
             img.alt = "Report photo";
+            img.className = "modal-report-photo " +
+                (post.photos.length === 1 ? "modal-report-photo-single" : "modal-report-photo-multiple");
             link.appendChild(img);
             photoBox.appendChild(link);
         });
 
         commentInput.value = "";
-        commentCounter.textContent = "0 / 500";
+        updateCounter();
         loadComments();
 
         modal.classList.add("active");
@@ -246,58 +281,70 @@ document.addEventListener("DOMContentLoaded", function () {
     // ---------- Comments ----------
 
     async function loadComments() {
-        commentList.innerHTML = "<li class='forum-no-comments'>Loading comments...</li>";
+        commentList.innerHTML = "<li class='forum-comment-empty'>Loading comments...</li>";
 
         try {
             const data = await getData("get_comments.php?report_id=" + currentPost.id);
             commentList.innerHTML = "";
 
             if (data.comments.length === 0) {
-                commentList.innerHTML = "<li class='forum-no-comments'>No comments yet.</li>";
+                commentList.innerHTML = "<li class='forum-comment-empty'>No comments yet.</li>";
             }
             data.comments.forEach(function (comment) {
                 commentList.appendChild(createComment(comment));
             });
         } catch (error) {
-            commentList.innerHTML = "<li class='forum-no-comments'>Could not load comments.</li>";
+            commentList.innerHTML = "<li class='forum-comment-empty'>Could not load comments.</li>";
         }
     }
 
     function createComment(comment) {
         const item = document.createElement("li");
         item.className = "forum-comment";
+        if (comment.is_mine) {
+            item.classList.add("mine");
+        }
+
+        // Head: author, date and (for your own comments) a delete button
+        const head = document.createElement("div");
+        head.className = "forum-comment-head";
 
         const author = document.createElement("strong");
         author.textContent = comment.author;
 
-        const date = document.createElement("small");
-        date.textContent = " " + comment.created_at;
+        const date = document.createElement("span");
+        date.className = "forum-comment-date";
+        date.textContent = comment.created_at;
 
-        const text = document.createElement("p");
-        text.textContent = comment.comment;
+        head.append(author, date);
 
-        item.append(author, date);
-
-        // Only your own comments have a delete button
         if (comment.is_mine) {
             const deleteBtn = document.createElement("button");
             deleteBtn.type = "button";
-            deleteBtn.className = "forum-delete-btn";
+            deleteBtn.className = "forum-comment-delete";
             deleteBtn.textContent = "Delete";
             deleteBtn.addEventListener("click", function () {
                 deleteComment(comment.id, item);
             });
-            item.appendChild(deleteBtn);
+            head.appendChild(deleteBtn);
         }
 
-        item.appendChild(text);
+        const text = document.createElement("p");
+        text.className = "forum-comment-text";
+        text.textContent = comment.comment;
+
+        item.append(head, text);
         return item;
     }
 
-    // Character counter
-    commentInput.addEventListener("input", function () {
-        commentCounter.textContent = commentInput.value.length + " / 500";
-    });
+    // Character counter (turns red at the 500 limit)
+    function updateCounter() {
+        const length = commentInput.value.length;
+        commentCounter.textContent = length + " / 500";
+        commentCounter.classList.toggle("limit-reached", length >= 500);
+    }
+
+    commentInput.addEventListener("input", updateCounter);
 
     // Post a comment
     commentForm.addEventListener("submit", async function (event) {
@@ -315,14 +362,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 comment: text
             });
 
-            const empty = commentList.querySelector(".forum-no-comments");
+            const empty = commentList.querySelector(".forum-comment-empty");
             if (empty) {
                 empty.remove();
             }
             commentList.appendChild(createComment(data.comment));
 
             commentInput.value = "";
-            commentCounter.textContent = "0 / 500";
+            updateCounter();
             currentPost.comments = data.comments;
             updateModalStats();
             showPosts();
@@ -340,6 +387,9 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
             const data = await postData("delete_comment.php", { comment_id: commentId });
             item.remove();
+            if (!commentList.querySelector(".forum-comment")) {
+                commentList.innerHTML = "<li class='forum-comment-empty'>No comments yet.</li>";
+            }
             currentPost.comments = data.comments;
             updateModalStats();
             showPosts();

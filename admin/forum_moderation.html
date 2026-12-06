@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Moderation - UCSI Road Safety</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="../assets/css/user.css">
+    <link rel="stylesheet" href="../assets/css/forum.css">
+</head>
+<!--
+    Admin - Forum Moderation
+    - Lists all Community Forum comments with the real author (admins only).
+    - Admins can search, filter by report, and delete any comment.
+    - Data comes from api/admin_comments.php and api/admin_delete_comment.php
+      (loaded by assets/js/admin_moderation.js).
+    - The page stays hidden until the first load confirms the user is an admin.
+-->
+<body class="auth-pending">
+
+<div class="portal-layout">
+    <aside class="portal-sidebar">
+        <div class="sidebar-brand">
+            <h2>UCSI <span>Road Safety</span></h2>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="sidebar-link">
+                <i class="fa-solid fa-gauge"></i> Admin Dashboard
+            </a>
+            <a href="forum_moderation.html" class="sidebar-link active" aria-current="page">
+                <i class="fa-solid fa-shield-halved"></i> Forum Moderation
+            </a>
+        </nav>
+        <a href="../api/auth_logout.php" class="sidebar-logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+        </a>
+    </aside>
+
+    <main class="portal-content">
+        <section class="reports-section">
+            <div class="section-heading">
+                <h2>FORUM MODERATION</h2>
+                <p>Review comments posted on the Community Forum and remove anything inappropriate.
+                   Users see every comment as Anonymous, but admins can see who wrote it.</p>
+            </div>
+
+            <form class="moderation-filters" id="moderationFilters">
+                <div>
+                    <label for="searchInput">Search comments</label>
+                    <input type="text" id="searchInput" placeholder="Type a word from the comment...">
+                </div>
+                <div>
+                    <label for="reportInput">Report ID</label>
+                    <input type="text" id="reportInput" placeholder="e.g. 1001" inputmode="numeric">
+                </div>
+                <button type="submit" class="moderation-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i> Search
+                </button>
+                <button type="button" class="moderation-btn moderation-btn-light" id="clearFilters">
+                    Clear
+                </button>
+            </form>
+
+            <p class="forum-status-text" id="moderationStatus">Loading comments...</p>
+
+            <div class="reports-table-wrapper">
+                <table class="reports-table moderation-table">
+                    <thead>
+                        <tr>
+                            <th>Report</th>
+                            <th>Comment</th>
+                            <th>Written By</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="moderationBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Pop-up message (same style as the user portal) -->
+<div class="upload-alert-overlay" id="messageModal">
+    <div class="upload-alert-box">
+        <div class="upload-alert-icon" id="messageIcon">!</div>
+        <h2 id="messageTitle">Message</h2>
+        <p id="messageText"></p>
+        <button type="button" class="upload-alert-btn" id="messageOk">OK</button>
+    </div>
+</div>
+
+<script src="../assets/js/admin_moderation.js"></script>
+</body>
+</html>

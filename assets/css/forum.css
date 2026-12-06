@@ -358,3 +358,112 @@
         flex: 1;
     }
 }
+
+
+/* ---------- Admin: Forum Moderation page (admin/forum_moderation.html) ---------- */
+
+/* Sidebar links on the admin page are <a> tags, so remove the underline */
+a.sidebar-link {
+    text-decoration: none;
+}
+
+.moderation-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.moderation-filters div {
+    flex: 1;
+    min-width: 180px;
+}
+
+.moderation-filters label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-main);
+}
+
+.moderation-filters input {
+    padding: 10px 12px;
+}
+
+.moderation-btn {
+    background: var(--primary);
+    color: var(--primary-text);
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.moderation-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--brand-glow);
+}
+
+.moderation-btn-light {
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.moderation-btn-light:hover {
+    box-shadow: none;
+    border-color: var(--primary);
+}
+
+.moderation-table td {
+    vertical-align: top;
+}
+
+.moderation-table .status-badge {
+    margin-top: 6px;
+    padding: 3px 10px;
+}
+
+.moderation-table .forum-own-tag {
+    display: inline-block;
+    margin-top: 6px;
+}
+
+.moderation-comment {
+    max-width: 380px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.moderation-small {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.moderation-delete-btn {
+    background: transparent;
+    color: var(--danger-text);
+    border: 1px solid var(--danger-text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.moderation-delete-btn:hover {
+    background: var(--danger-text);
+    color: #ffffff;
+}
+
+.moderation-delete-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
