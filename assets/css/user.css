@@ -1067,3 +1067,67 @@ textarea:focus {
         flex-direction: column;
     }
 }
+
+/* =========================================
+   10. TOP NAVIGATION BAR (all screen sizes)
+   ========================================= */
+.portal-layout {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.portal-sidebar {
+    min-height: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 24px;
+}
+
+.sidebar-brand {
+    margin-bottom: 0;
+}
+
+.sidebar-brand h2 {
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.sidebar-menu {
+    flex-direction: row;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    overflow-x: auto;
+}
+
+.sidebar-link {
+    width: auto;
+    white-space: nowrap;
+    padding: 10px 16px;
+}
+
+.sidebar-link:hover,
+.sidebar-logout:hover {
+    transform: translateY(-2px) !important;
+}
+
+.sidebar-logout {
+    margin-top: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    .portal-sidebar {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .sidebar-menu {
+        order: 3;
+        width: 100%;
+        flex: none;
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+}

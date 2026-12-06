@@ -1,5 +1,3 @@
-<!-- session and role-based access control functions -->
- <!-- Starts the session and provides reusable gatekeeper functions so every protected page and API checks the user's role in the same way -->
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
