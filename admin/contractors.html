@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contractors - UCSI Road Safety</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <style>
+        .contractor-table { min-width: 850px; }
+        .contractor-table td:first-child,
+        .contractor-table td:nth-child(2) { font-weight: 600; }
+        .contractor-table .status-badge { white-space: nowrap; }
+        .contractor-status { color: var(--text-muted); margin-bottom: 16px; }
+        .contractor-heading-icon { color: var(--primary); margin-right: 6px; }
+        .contractor-history-table { min-width: 560px; }
+        #historyTitle { overflow-wrap: anywhere; }
+        #historyDialog { width: min(900px, 94vw); }
+    </style>
+</head>
+<body class="auth-pending admin-portal">
+<header class="admin-navbar">
+    <div class="admin-brand"><h2>UCSI Road Safety</h2></div>
+    <nav class="admin-nav-menu" aria-label="Admin Portal">
+        <a href="dashboard.html" class="admin-nav-link"><i class="fa-solid fa-bolt"></i> Dashboard</a>
+        <a href="dashboard.html?view=all" class="admin-nav-link"><i class="fa-solid fa-clipboard-list"></i> Report Status</a>
+        <a href="contractors.html" class="admin-nav-link active" aria-current="page"><i class="fa-solid fa-helmet-safety"></i> Contractors</a>
+        <a href="forum_moderation.html" class="admin-nav-link"><i class="fa-solid fa-shield-halved"></i> Forum Moderation</a>
+    </nav>
+    <a href="../api/auth_logout.php" class="admin-nav-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</a>
+</header>
+<main class="main-content">
+    <header class="admin-welcome">
+        <h1>Authorized Road Maintenance Contractors</h1>
+        <p>Welcome, <span id="contractorAdminName">Admin</span> — Monitor contractor workloads and repair history.</p>
+    </header>
+    <section class="card">
+        <div class="card-header">
+            <h3><i class="fa-solid fa-helmet-safety contractor-heading-icon"></i>Contractor Workload &amp; Details</h3>
+            <button type="button" class="action-btn" id="refreshContractors"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+        </div>
+        <p id="contractorStatus" class="contractor-status" role="status">Loading contractors...</p>
+        <div class="table-wrapper">
+            <table class="contractor-table">
+                <thead><tr>
+                    <th scope="col">Company ID</th><th scope="col">Contractor Name</th><th scope="col">Service Scope</th>
+                    <th scope="col">Active Tasks</th><th scope="col">Completed</th><th scope="col">History</th>
+                </tr></thead>
+                <tbody id="contractorBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<dialog id="historyDialog" class="admin-details-dialog" aria-labelledby="historyTitle">
+    <div class="details-header">
+        <h2 id="historyTitle">Contractor History</h2>
+        <button type="button" class="action-btn" id="closeHistory" aria-label="Close history"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="details-content">
+        <p id="historySummary" class="contractor-status"></p>
+        <div class="table-wrapper">
+            <table class="contractor-history-table">
+                <thead><tr><th scope="col">Report ID</th><th scope="col">Category</th><th scope="col">Description</th><th scope="col">Status</th><th scope="col">Date Reported</th></tr></thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </div>
+    </div>
+</dialog>
+<script src="../assets/js/admin_contractors.js"></script>
+</body>
+</html>

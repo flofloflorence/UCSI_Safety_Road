@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/user.css">
     <link rel="stylesheet" href="../assets/css/forum.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <!--
     Admin - Forum Moderation
@@ -20,27 +21,59 @@
       (loaded by assets/js/admin_moderation.js).
     - The page stays hidden until the first load confirms the user is an admin.
 -->
-<body class="auth-pending">
+<body class="auth-pending admin-portal admin-forum">
 
-<div class="portal-layout">
-    <aside class="portal-sidebar">
-        <div class="sidebar-brand">
-            <h2>UCSI <span>Road Safety</span></h2>
+
+<!-- Admin Top Navigation Bar -->
+    <header class="admin-navbar">
+
+        <div class="admin-brand">
+            <h2>UCSI Road Safety</h2>
         </div>
-        <nav class="sidebar-menu">
-            <a href="dashboard.html" class="sidebar-link">
-                <i class="fa-solid fa-gauge"></i> Admin Dashboard
-            </a>
-            <a href="forum_moderation.html" class="sidebar-link active" aria-current="page">
-                <i class="fa-solid fa-shield-halved"></i> Forum Moderation
-            </a>
-        </nav>
-        <a href="../api/auth_logout.php" class="sidebar-logout">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
-        </a>
-    </aside>
 
-    <main class="portal-content">
+        <nav class="admin-nav-menu" aria-label="Admin Portal">
+
+            <a href="dashboard.html"
+            class="admin-nav-link">
+            <i class="fa-solid fa-bolt"></i>
+                Dashboard
+            </a>
+
+            <a href="dashboard.html?view=all"
+            class="admin-nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                Report Status
+            </a>
+
+            <a href="contractors.html"
+            class="admin-nav-link">
+                <i class="fa-solid fa-helmet-safety"></i>
+                Contractors
+            </a>
+
+            <a href="forum_moderation.html"
+            class="admin-nav-link active"
+            aria-current="page">
+                <i class="fa-solid fa-shield-halved"></i>
+                Forum Moderation
+            </a>
+
+        </nav>
+
+        <a href="../api/auth_logout.php"
+        class="admin-nav-logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            Log Out
+        </a>
+
+    </header>
+
+    <main class="portal-content main-content">
+
+        <header class="admin-welcome">
+            <h1>Community Forum Moderation</h1>
+            <p>Manage and monitor comments posted on the Community Forum.</p>
+        </header>
         <section class="reports-section">
             <div class="section-heading">
                 <h2>FORUM MODERATION</h2>
@@ -83,7 +116,6 @@
             </div>
         </section>
     </main>
-</div>
 
 <!-- Pop-up message (same style as the user portal) -->
 <div class="upload-alert-overlay" id="messageModal">
