@@ -9,6 +9,7 @@ require_once __DIR__ . '/../includes/helpers.php';
 requireRoleJson(['user']);
 
 require_once __DIR__ . '/../config/db_connect.php';
+require_once __DIR__ . '/../includes/forum_helpers.php';
 
 $activeResult = mysqli_query($conn, "
     SELECT COUNT(*) AS active_count

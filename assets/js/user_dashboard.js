@@ -1,6 +1,6 @@
 /**
  * UCSI Road Work/Damage Reporting System - User Portal Front-End Logic
- * Used by : views/user_dashboard.html (requires assets/js/common.js)
+ * Used by : views/user_dashboard.html
  * Purpose : Session check, loading dashboard data (JSON), tab switching, photo
  *           selection, AJAX report submission, alert/logout modals and the
  *           report details modal for the user portal.
@@ -10,11 +10,56 @@
  * 2. DOM-based XSS prevention: user data is inserted with textContent, never innerHTML.
  * 3. Separation of Concerns: styling is done with CSS classes, not inline styles.
  */
-document.addEventListener("DOMContentLoaded", async function () {
+document.addEventListener("DOMContentLoaded", function () {
+    const API_BASE = "../api/";
+    const badgeClasses = {
+        "pending approval": "status-pending",
+        assigned: "status-assigned",
+        "in progress": "status-progress",
+        resolved: "status-resolved",
+        invalid: "status-invalid"
+    };
 
-    // SECURITY: only role 'user' may use this page (redirects to login otherwise)
-    const session = await requireRole("user");
-    document.getElementById("welcomeName").textContent = session.username || "User";
+    async function fetchJSON(url, options) {
+        const response = await fetch(url, { cache: "no-store", ...options });
+        if (response.status === 401 || response.status === 403) {
+            window.location.replace("../login.html?error=unauthorized");
+            throw new Error("Session ended.", { cause: "unauthorized" });
+        }
+        const data = await response.json().catch(() => {
+            throw new Error("Server error (" + response.status + ").");
+        });
+        if (!response.ok || data.success !== true) {
+            throw new Error(data.message || "Server error (" + response.status + ").");
+        }
+        return data;
+    }
+
+    function el(tag, className, text) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (text != null) element.textContent = text;
+        return element;
+    }
+
+    function icon(className) {
+        const element = el("i", className);
+        element.setAttribute("aria-hidden", "true");
+        return element;
+    }
+
+    function getStatusBadgeClass(status) {
+        return badgeClasses[status] || "";
+    }
+
+    function toTitleCase(text) {
+        return String(text).replace(/\b\w/g, letter => letter.toUpperCase());
+    }
+
+    function toAssetUrl(path) {
+        const url = new URL(String(path).replace(/^\.\.\//, ""), new URL("../", location.href));
+        return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    }
 
     // ==========================================
     // 1. ALERT MODAL (success / error messages)
@@ -161,6 +206,51 @@ document.addEventListener("DOMContentLoaded", async function () {
     // ==========================================
     const reportForm = document.getElementById("reportForm");
     const submitBtn = document.getElementById("submitBtn");
+    const mapAvailability = document.getElementById("reportMapAvailability");
+    let mapScript;
+
+    // The map is supplied by the campus map module. Loading it on demand lets the
+    // dashboard and report history work even when that module is unavailable.
+    function showReportMap() {
+        const mapContainer = document.getElementById("map").parentElement;
+        const showUnavailable = () => {
+            mapContainer.hidden = true;
+            submitBtn.disabled = true;
+            mapAvailability.hidden = false;
+            mapAvailability.textContent = "The campus map is unavailable. Reopen New Report to try again.";
+        };
+        if (!window.L) {
+            showUnavailable();
+            return;
+        }
+        if (mapScript) {
+            if (mapScript.dataset.loaded === "true") map.invalidateSize();
+            return;
+        }
+
+        mapContainer.hidden = false;
+        mapAvailability.hidden = false;
+        mapAvailability.textContent = "Loading the campus map…";
+        submitBtn.disabled = true;
+        mapScript = document.createElement("script");
+        mapScript.src = "../assets/js/map.js";
+        mapScript.addEventListener("load", () => {
+            if (!document.getElementById("map").classList.contains("leaflet-container")) {
+                showUnavailable();
+                return;
+            }
+            mapScript.dataset.loaded = "true";
+            mapAvailability.hidden = true;
+            submitBtn.disabled = false;
+            map.invalidateSize();
+        });
+        mapScript.addEventListener("error", () => {
+            mapScript.remove();
+            mapScript = null;
+            showUnavailable();
+        });
+        document.body.appendChild(mapScript);
+    }
 
     function resetReportSubmissionForm() {
         if (!reportForm) return;
@@ -232,6 +322,8 @@ document.addEventListener("DOMContentLoaded", async function () {
     const clearReportFilters = document.getElementById("clearReportFilters");
     const reportResults = document.getElementById("reportResults");
     const viewLatestReport = document.getElementById("viewLatestReport");
+    const dashboardError = document.getElementById("dashboardError");
+    let categoryRequest;
 
     const statusBadgeIcons = {
         "pending approval": "fa-regular fa-clock",
@@ -263,6 +355,8 @@ document.addEventListener("DOMContentLoaded", async function () {
             const data = await fetchJSON(API_BASE + "user_dashboard_data.php");
             if (requestId !== dashboardRequestId) return;
             myReports = data.reports;
+            document.getElementById("welcomeName").textContent = data.username || "reporter";
+            dashboardError.hidden = true;
             renderOverview(data);
             document.getElementById("countPending").textContent = data.counts.pending;
             document.getElementById("countAssigned").textContent = data.counts.assigned;
@@ -272,17 +366,20 @@ document.addEventListener("DOMContentLoaded", async function () {
             reportSearch.disabled = false;
             reportStatusFilter.disabled = false;
             renderMyReports();
+            document.body.classList.remove("auth-pending");
         } catch (error) {
-            if (requestId !== dashboardRequestId) return;
+            if (requestId !== dashboardRequestId || error.cause === "unauthorized") return;
             console.error("Failed to load dashboard data:", error);
+            dashboardError.hidden = false;
             if (reportSearch.disabled) {
-                document.getElementById("campusActiveCount").textContent = "Unavailable";
+                document.getElementById("campusActiveCount").textContent = "—";
                 document.getElementById("latestReportSummary").textContent = "Could not load your latest report.";
                 reportsBody.replaceChildren();
                 showReportTableMessage("Could not load reports. Open My Reports again to retry.");
             } else {
                 reportResults.textContent = "Could not refresh. Showing the last loaded reports.";
             }
+            document.body.classList.remove("auth-pending");
         }
     }
 
@@ -391,9 +488,11 @@ document.addEventListener("DOMContentLoaded", async function () {
             activePanel.classList.add("active");
             activePanel.querySelector("h1[tabindex], h2[tabindex]")?.focus();
 
-            // Leaflet needs to recalculate its size when its tab becomes visible
-            if (selectedTab === "newReportTab" && window.L && typeof map !== "undefined") {
-                setTimeout(() => map.invalidateSize(), 100);
+            if (selectedTab === "newReportTab") {
+                showReportMap();
+                if (document.getElementById("category").options.length === 1 && !categoryRequest) {
+                    categoryRequest = loadCategories().finally(() => { categoryRequest = null; });
+                }
             }
             if (selectedTab === "myReportsTab") refreshDashboardAndReports();
         });
@@ -579,7 +678,6 @@ document.addEventListener("DOMContentLoaded", async function () {
         closeBtn1.focus();
     }
 
-    // Initial data load
-    loadCategories();
+    document.getElementById("retryDashboard").addEventListener("click", refreshDashboardAndReports);
     refreshDashboardAndReports();
 });

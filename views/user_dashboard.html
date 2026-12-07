@@ -9,13 +9,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/user.css">
     <link rel="stylesheet" href="../assets/css/forum.css">
 </head>
 <!--
     User Portal (static HTML structure)
     - Data is loaded from the PHP JSON APIs by assets/js/user_dashboard.js and assets/js/forum.js.
-    - The page stays hidden (auth-pending) until assets/js/common.js confirms a 'user' session.
+    - The dashboard API uses the signed-in user's session to load portal data.
     Tabs: Dashboard | New Report Submission | My Reports | Community Forum
 -->
 <body class="auth-pending">
@@ -49,43 +50,52 @@
         <!-- ============================================================
              TAB 1: Dashboard overview (filled by user_dashboard.js)
              ============================================================ -->
-        <section id="dashboardTab" class="tab-panel active">
-            <div class="portal-welcome">
-                <h1 tabindex="-1">Welcome, <span id="welcomeName">User</span></h1>
-                <p>Report a road hazard on UCSI Kuala Lumpur Campus and follow the campus team's response.</p>
-                <div class="portal-actions">
+        <section id="dashboardTab" class="tab-panel active" aria-labelledby="dashboardTitle">
+            <div class="dashboard-heading">
+                <h1 id="dashboardTitle" tabindex="-1">Campus road reports</h1>
+                <p>Welcome, <span id="welcomeName">reporter</span>. Report a hazard or check how your reports are progressing.</p>
+            </div>
+            <div id="dashboardError" class="dashboard-notice" role="status" hidden>
+                <p>We could not load your dashboard.</p>
+                <button type="button" class="view-report-btn" id="retryDashboard">Try again</button>
+            </div>
+            <div class="dashboard-grid">
+                <section class="dashboard-card dashboard-report">
+                    <h2>Report a road hazard</h2>
+                    <p>Tell the campus team about potholes, damaged roads or poor lighting.</p>
+                    <ul class="dashboard-checklist">
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Pin the location inside the UCSI KL campus boundary.</li>
+                        <li><i class="fa-solid fa-camera" aria-hidden="true"></i> When safe, take at least one clear photo.</li>
+                        <li><i class="fa-solid fa-pen" aria-hidden="true"></i> Describe the hazard and mention a nearby landmark.</li>
+                    </ul>
                     <button type="button" class="portal-action portal-action-primary" data-open-tab="newReportTab">
-                        <i class="fa-solid fa-plus" aria-hidden="true"></i> Report a road issue
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i> Start a report
                     </button>
-                    <button type="button" class="portal-action portal-action-secondary" data-open-tab="myReportsTab">
-                        My reports <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </button>
+                </section>
+
+                <div class="dashboard-updates">
+                    <section class="dashboard-card dashboard-personal">
+                        <h2>Your latest report</h2>
+                        <p id="latestReportSummary" aria-live="polite">Loading your reports…</p>
+                        <div class="dashboard-latest-meta" id="latestReportMeta" hidden>
+                            <span class="status-badge" id="latestReportStatus"></span>
+                            <button type="button" id="viewLatestReport" class="view-report-btn">View details</button>
+                        </div>
+                        <button type="button" class="portal-action portal-action-secondary" data-open-tab="myReportsTab">
+                            All my reports <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </section>
+                    <section class="dashboard-card dashboard-campus">
+                        <span id="campusActiveCount" class="dashboard-count" aria-live="polite">—</span>
+                        <div>
+                            <h2>Active campus reports</h2>
+                            <p>Hazards awaiting review or repair across campus.</p>
+                            <button type="button" class="portal-action portal-action-secondary" data-open-tab="forumTab">
+                                Open Community Forum <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </section>
                 </div>
-            </div>
-
-            <div class="portal-overview">
-                <section class="portal-overview-card">
-                    <h2><i class="fa-solid fa-road" aria-hidden="true"></i> Active campus reports</h2>
-                    <p class="portal-campus-count" id="campusActiveCount" aria-live="polite">Loading…</p>
-                    <p>Reports awaiting approval, assigned, or in progress across campus.</p>
-                </section>
-                <section class="portal-overview-card">
-                    <h2><i class="fa-regular fa-folder-open" aria-hidden="true"></i> Your latest report</h2>
-                    <p id="latestReportSummary" aria-live="polite">Loading your reports…</p>
-                    <div class="portal-latest-meta" id="latestReportMeta" hidden>
-                        <span class="status-badge" id="latestReportStatus"></span>
-                        <button type="button" id="viewLatestReport" class="view-report-btn">View details</button>
-                    </div>
-                </section>
-            </div>
-
-            <div class="portal-overview-card">
-                <h2>Before you report</h2>
-                <ul class="portal-checklist">
-                    <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Pin the hazard inside the campus boundary.</li>
-                    <li><i class="fa-solid fa-camera" aria-hidden="true"></i> Take at least one clear photo when it is safe to do so.</li>
-                    <li><i class="fa-solid fa-pen" aria-hidden="true"></i> Describe the issue and mention a nearby landmark.</li>
-                </ul>
             </div>
         </section>
 
@@ -137,6 +147,7 @@
                         <div class="map-container">
                             <div id="map"></div>
                         </div>
+                        <p id="reportMapAvailability" class="report-map-notice" role="status" hidden></p>
                         <p class="instruction">
                             <strong>Instructions:</strong>
                             To zoom in/out, use the +/- buttons or scroll wheel.
@@ -422,8 +433,6 @@
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="../assets/js/common.js"></script>
-<script src="../assets/js/map.js"></script>
 <script src="../assets/js/user_dashboard.js"></script>
 <script src="../assets/js/forum.js"></script>
 </body>

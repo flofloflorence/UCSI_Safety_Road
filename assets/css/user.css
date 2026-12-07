@@ -1131,3 +1131,227 @@ textarea:focus {
         overflow-x: auto;
     }
 }
+
+/* Dashboard content, using the shared UCSI theme and the existing top navigation. */
+.dashboard-heading {
+    margin-bottom: 22px;
+}
+
+.dashboard-heading h1,
+.dashboard-card h2 {
+    color: var(--text-main);
+    font-family: var(--font-heading);
+    line-height: 1.2;
+}
+
+.dashboard-heading h1 {
+    margin: 0 0 6px;
+    font-size: clamp(28px, 5vw, 42px);
+}
+
+.dashboard-grid,
+.dashboard-updates {
+    display: grid;
+    gap: 18px;
+}
+
+.dashboard-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.dashboard-card {
+    min-width: 0;
+    padding: clamp(18px, 3vw, 28px);
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+}
+
+.dashboard-card h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.dashboard-card p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-report {
+    border-top: 4px solid var(--brand-red);
+}
+
+.dashboard-checklist {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0 22px;
+    padding: 0;
+    list-style: none;
+}
+
+.dashboard-checklist li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    line-height: 1.45;
+}
+
+.dashboard-checklist i {
+    width: 1.1em;
+    flex-shrink: 0;
+    color: var(--brand-accent);
+    text-align: center;
+}
+
+.portal-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 13px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.portal-action-primary {
+    background: var(--brand-red);
+    color: #fff;
+}
+
+.portal-action-primary:hover {
+    background: var(--brand-red-dark);
+}
+
+.portal-action-secondary {
+    margin-top: 12px;
+    background: transparent;
+    color: var(--brand-accent);
+    border-color: var(--border-color);
+}
+
+.portal-action-secondary:hover {
+    background: var(--brand-soft);
+}
+
+.dashboard-campus,
+.dashboard-latest-meta,
+.dashboard-notice {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dashboard-campus {
+    gap: 16px;
+}
+
+.dashboard-count {
+    display: grid;
+    place-items: center;
+    min-width: 64px;
+    min-height: 58px;
+    padding: 6px;
+    color: var(--brand-accent);
+    background: var(--brand-soft);
+    border-radius: 10px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.dashboard-latest-meta {
+    margin-top: 10px;
+}
+
+.dashboard-notice,
+.report-map-notice {
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    background: var(--bg-input);
+    border-radius: 8px;
+}
+
+#dashboardTab button:focus-visible,
+#myReportsTab :is(button, input, select):focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 3px;
+}
+
+.report-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.report-filters label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.report-filters :is(input, select) {
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 9px;
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.report-table-mobile-category {
+    display: none;
+}
+
+.selected-photo-info li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.selected-photo-preview {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.selected-photo-name {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .report-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #myReportsTab .report-table-secondary {
+        display: none;
+    }
+
+    #myReportsTab .report-table-mobile-category {
+        display: block;
+        color: var(--text-secondary);
+        overflow-wrap: anywhere;
+    }
+
+    #myReportsTab .status-badge {
+        white-space: normal;
+    }
+
+    #myReportsTab :is(th, td) {
+        padding-inline: 6px;
+    }
+}
