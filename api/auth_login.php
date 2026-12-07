@@ -1,7 +1,7 @@
-<!-- authentication api (receive POST from login page - get email and password) -->
-<!-- verify the credentials against the database, start a role-based session and redirect to the correct portal. -->
-
 <?php
+
+// authentication api (receive POST from login page - get email and password) 
+// verify the credentials against the database, start a role-based session and redirect to the correct portal
 
 session_start();
 require_once __DIR__ . '/../config/db_connect.php';

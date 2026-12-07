@@ -1,0 +1,2 @@
+# SECURITY: block direct browser access. PHP include/require still works.
+Require all denied

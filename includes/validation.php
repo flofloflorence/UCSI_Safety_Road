@@ -1,6 +1,7 @@
-<!-- server-side validation for login and registration forms -->
- <!-- used by api/auth_login.php, api/auth_register.php -->
 <?php
+
+// server-side validation for login and registration forms 
+// used by api/auth_login.php, api/auth_register.php 
 
 /**
  * Full name (checked AFTER normalizeName() has cleaned the spaces):
