@@ -7,18 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/common.css">
-    <link rel="stylesheet" href="../assets/css/admin.css">
-    <style>
-        .contractor-table { min-width: 850px; }
-        .contractor-table td:first-child,
-        .contractor-table td:nth-child(2) { font-weight: 600; }
-        .contractor-table .status-badge { white-space: nowrap; }
-        .contractor-status { color: var(--text-muted); margin-bottom: 16px; }
-        .contractor-heading-icon { color: var(--primary); margin-right: 6px; }
-        .contractor-history-table { min-width: 560px; }
-        #historyTitle { overflow-wrap: anywhere; }
-        #historyDialog { width: min(900px, 94vw); }
-    </style>
+    <link rel="stylesheet" href="../assets/css/admin.css?v=5">
 </head>
 <body class="auth-pending admin-portal">
 <header class="admin-navbar">
@@ -29,7 +18,10 @@
         <a href="contractors.html" class="admin-nav-link active" aria-current="page"><i class="fa-solid fa-helmet-safety"></i> Contractors</a>
         <a href="forum_moderation.html" class="admin-nav-link"><i class="fa-solid fa-shield-halved"></i> Forum Moderation</a>
     </nav>
-    <a href="../api/auth_logout.php" class="admin-nav-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</a>
+    <a href="#" class="admin-nav-logout" id="openLogoutModal">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        Log Out
+    </a>
 </header>
 <main class="main-content">
     <header class="admin-welcome">
@@ -68,6 +60,29 @@
         </div>
     </div>
 </dialog>
+
+<!-- Logout Confirmation Modal -->
+<div class="logout-modal-overlay" id="logoutModal">
+    <div class="logout-modal-box">
+        <div class="logout-modal-icon">!</div>
+        <h2>Are you sure you want to log out?</h2>
+
+        <div class="logout-modal-actions">
+            <a href="../api/auth_logout.php"
+               class="confirm-logout-btn">
+                Log Out
+            </a>
+
+            <button type="button"
+                    class="cancel-logout-btn"
+                    id="closeLogoutModal">
+                No
+            </button>
+        </div>
+    </div>
+</div>
+
 <script src="../assets/js/admin_contractors.js"></script>
+<script src="../assets/js/admin_logout.js"></script>
 </body>
 </html>

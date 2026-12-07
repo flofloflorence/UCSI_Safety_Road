@@ -14,43 +14,8 @@
 
     <!-- Existing CSS Files -->
     <link rel="stylesheet" href="../assets/css/common.css">
-    <link rel="stylesheet" href="../assets/css/admin.css?v=4">
+    <link rel="stylesheet" href="../assets/css/admin.css?v=5">
 
-    <style>
-        .dashboard-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 16px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card i {
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
-
-        .stat-card h3 {
-            font-size: 30px;
-            margin-bottom: 8px;
-        }
-
-        .stat-card p {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        .dashboard-filter {
-            margin-bottom: 20px;
-        }
-
-        .dashboard-filter select {
-            max-width: 250px;
-        }
-
-        #dashboardMessage {
-            margin-bottom: 15px;
-        }
-    </style>
 </head>
 
 <body class="auth-pending admin-portal">
@@ -96,13 +61,10 @@
 
         </nav>
 
-        <a href="../api/auth_logout.php"
-        class="admin-nav-logout">
-
+        <a href="#" class="admin-nav-logout" id="openLogoutModal">
             <i class="fa-solid fa-arrow-right-from-bracket"></i>
             Log Out
         </a>
-
     </header>
 
 
@@ -125,36 +87,31 @@
         <section class="dashboard-stats">
 
             <div class="card stat-card">
-                <i class="fa-solid fa-clock"
-                   style="color: #d97706;"></i>
+                <i class="fa-solid fa-clock pending-icon"></i>
                 <h3 id="pendingCount">0</h3>
                 <p>Pending Approval</p>
             </div>
 
             <div class="card stat-card">
-                <i class="fa-solid fa-clipboard-check"
-                   style="color: #0284c7;"></i>
+                <i class="fa-solid fa-clipboard-check assigned-icon"></i>
                 <h3 id="assignedCount">0</h3>
                 <p>Assigned</p>
             </div>
 
             <div class="card stat-card">
-                <i class="fa-solid fa-screwdriver-wrench"
-                   style="color: #2563eb;"></i>
+                <i class="fa-solid fa-screwdriver-wrench progress-icon"></i>
                 <h3 id="progressCount">0</h3>
                 <p>In Progress</p>
             </div>
 
             <div class="card stat-card">
-                <i class="fa-solid fa-circle-check"
-                   style="color: #16a34a;"></i>
+                <i class="fa-solid fa-circle-check resolved-icon"></i>
                 <h3 id="resolvedCount">0</h3>
                 <p>Resolved</p>
             </div>
 
             <div class="card stat-card">
-                <i class="fa-solid fa-circle-xmark"
-                   style="color: #dc2626;"></i>
+                <i class="fa-solid fa-circle-xmark invalid-icon"></i>
                 <h3 id="invalidCount">0</h3>
                 <p>Invalid Reports</p>
             </div>
@@ -421,8 +378,29 @@
 
 </dialog>
 
-    <!-- Dashboard JavaScript -->
-    <script src="../assets/js/admin_dashboard.js"></script>
+<!-- Logout Confirmation Modal -->
+    <div class="logout-modal-overlay" id="logoutModal">
+        <div class="logout-modal-box">
+            <div class="logout-modal-icon">!</div>
+            <h2>Are you sure you want to log out?</h2>
 
+            <div class="logout-modal-actions">
+                <a href="../api/auth_logout.php"
+                class="confirm-logout-btn">
+                    Log Out
+                </a>
+
+                <button type="button"
+                        class="cancel-logout-btn"
+                        id="closeLogoutModal">
+                    No
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/admin_dashboard.js"></script>
+    <script src="../assets/js/admin_dashboard.js"></script>
+    <script src="../assets/js/admin_logout.js"></script>
 </body>
 </html>
