@@ -29,6 +29,13 @@ if (!is_float($lat) || !is_float($lng) || $lat < -90 || $lat > 90 || $lng < -180
     jsonResponse(400, ['success' => false, 'message' => 'Select a valid location on the map.']);
 }
 
+require_once __DIR__ . '/../includes/geo.php';
+
+$campusArea = load_campus_area(__DIR__ . '/../assets/geojson/UCSI-Campus.geojson');
+if (!in_allowed_area($lat, $lng, $campusArea)) {
+    jsonResponse(400, ['success' => false, 'message' => 'Selected location must be inside the UCSI campus reporting area.']);
+}
+
 $photos = $_FILES['photo'] ?? [];
 $temporaryFiles = $photos['tmp_name'] ?? [];
 if (!is_array($temporaryFiles) || !$temporaryFiles) {

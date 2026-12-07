@@ -123,6 +123,17 @@
 
                     <div class="form-group">
                         <span class="form-group-label"><b>Mark Issue Location</b></span>
+                       <div style="margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                            <select id="zoneSelect" aria-label="Jump to campus area" style="padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                                <option value="all">Full Campus View</option>
+                            </select>
+                            <button type="button" id="recenterBtn" class="view-report-btn">
+                                <i class="fa-solid fa-expand" aria-hidden="true"></i> Recenter
+                            </button>
+                            <button type="button" id="clearPinBtn" class="view-report-btn">
+                                <i class="fa-solid fa-eraser" aria-hidden="true"></i> Clear Pin
+                            </button>
+                        </div>
                         <div class="map-container">
                             <div id="map"></div>
                         </div>
