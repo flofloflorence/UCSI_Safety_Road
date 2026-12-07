@@ -1,5 +1,6 @@
-<!-- registration api (POST from register.html - get name, email, password))-->
 <?php
+
+// registration api (POST from register.html - get name, email, password))
 
 session_start();
 require_once __DIR__ . '/../config/db_connect.php';

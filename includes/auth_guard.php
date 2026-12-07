@@ -1,3 +1,4 @@
+<!-- decide what data the user gets  -->
 <?php
 
 if (session_status() === PHP_SESSION_NONE) {
