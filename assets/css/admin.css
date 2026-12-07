@@ -1539,3 +1539,102 @@ body.admin-portal {
 .admin-details-dialog img[hidden] {
     display: none !important;
 }
+
+/* ==========================================================
+   ADMIN DASHBOARD STYLES
+   ========================================================== */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.stat-card i {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.dashboard-filter {
+    margin-bottom: 20px;
+}
+
+.dashboard-filter select {
+    max-width: 250px;
+}
+
+#dashboardMessage {
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================================
+   DASHBOARD STATISTICS ICON COLORS
+   ========================================================== */
+
+.dashboard-stats .pending-icon {
+    color: #d97706;
+}
+
+.dashboard-stats .assigned-icon {
+    color: #0284c7;
+}
+
+.dashboard-stats .progress-icon {
+    color: #2563eb;
+}
+
+.dashboard-stats .resolved-icon {
+    color: #16a34a;
+}
+
+.dashboard-stats .invalid-icon {
+    color: #dc2626;
+}
+
+.contractor-table { 
+    min-width: 850px; 
+
+}
+
+.contractor-table td:first-child,
+.contractor-table td:nth-child(2) {
+     font-weight: 600; 
+}
+
+.contractor-table .status-badge {
+    white-space: nowrap; 
+}
+
+.contractor-status { 
+    color: var(--text-muted); 
+    margin-bottom: 16px; 
+}
+
+.contractor-heading-icon { 
+    color: var(--primary); 
+    margin-right: 6px; 
+}
+
+.contractor-history-table { 
+    min-width: 560px; 
+}
+
+#historyTitle { 
+    overflow-wrap: anywhere; 
+}
+
+#historyDialog { 
+    width: min(900px, 94vw); 
+}

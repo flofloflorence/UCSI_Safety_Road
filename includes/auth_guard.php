@@ -1,5 +1,5 @@
-<!-- decide what data the user gets  -->
 <?php
+// Decide what data the user gets
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

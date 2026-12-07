@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/user.css">
     <link rel="stylesheet" href="../assets/css/forum.css">
-    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/admin.css?v=5">
 </head>
 <!--
     Admin - Forum Moderation
@@ -60,8 +60,7 @@
 
         </nav>
 
-        <a href="../api/auth_logout.php"
-        class="admin-nav-logout">
+        <a href="#" class="admin-nav-logout" id="openLogoutModal">
             <i class="fa-solid fa-arrow-right-from-bracket"></i>
             Log Out
         </a>
@@ -117,6 +116,7 @@
         </section>
     </main>
 
+
 <!-- Pop-up message (same style as the user portal) -->
 <div class="upload-alert-overlay" id="messageModal">
     <div class="upload-alert-box">
@@ -127,6 +127,25 @@
     </div>
 </div>
 
+<!-- Logout Confirmation Modal -->
+<div class="logout-modal-overlay" id="logoutModal">
+    <div class="logout-modal-box">
+        <div class="logout-modal-icon">!</div>
+        <h2>Are you sure you want to log out?</h2>
+
+        <div class="logout-modal-actions">
+            <a href="../api/auth_logout.php" class="confirm-logout-btn">
+                Log Out
+            </a>
+
+            <button type="button" class="cancel-logout-btn" id="closeLogoutModal">
+                No
+            </button>
+        </div>
+    </div>
+</div>
+
 <script src="../assets/js/admin_moderation.js"></script>
+<script src="../assets/js/admin_logout.js"></script>
 </body>
 </html>
