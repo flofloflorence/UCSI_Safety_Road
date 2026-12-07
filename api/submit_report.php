@@ -46,6 +46,8 @@ if (count($temporaryFiles) > 6) {
 }
 
 // Validate the entire selection before moving any files into the gallery.
+$extensionsByMime = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
+$fileInfo = new finfo(FILEINFO_MIME_TYPE);
 $validatedPhotos = [];
 foreach ($temporaryFiles as $index => $path) {
     $number = count($validatedPhotos) + 1;
@@ -56,7 +58,7 @@ foreach ($temporaryFiles as $index => $path) {
     if ($size < 1 || $size > 10 * 1024 * 1024) {
         jsonResponse(400, ['success' => false, 'message' => "Photo $number must be 10 MB or smaller and contain an image."]);
     }
-    $extension = detectAllowedImageExtension($path);
+    $extension = $extensionsByMime[$fileInfo->file($path)] ?? null;
     if ($extension === null) {
         jsonResponse(400, ['success' => false, 'message' => "Photo $number must be a JPG, PNG, GIF, or WebP image."]);
     }
