@@ -2,7 +2,7 @@
 
 // clear session data, expire session cookies
 
-session_start();
+require_once __DIR__ . "/../includes/session_config.php"; // session start
 
 // Security purpose: clear all session variables
 $_SESSION = [];

@@ -96,7 +96,7 @@
 }
 
 .forum-card-category {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 16px;
     font-weight: 700;
     color: var(--text-main);
@@ -194,7 +194,7 @@
 }
 
 .forum-empty-state h3 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     color: var(--text-main);
     margin-bottom: 6px;
 }
@@ -219,7 +219,7 @@
 }
 
 .forum-comments h4 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 800;
     color: var(--text-main);

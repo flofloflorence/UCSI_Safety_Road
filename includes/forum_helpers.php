@@ -10,7 +10,7 @@
 // Resolved and invalid reports are hidden from the forum but never deleted.
 const FORUM_STATUSES = ['pending approval', 'assigned', 'in progress'];
 
-// Longest comment allowed (the textarea in user_dashboard.html also uses 500).
+// Longest comment allowed (the textarea in user/dashboard.html also uses 500).
 const FORUM_COMMENT_LIMIT = 500;
 
 /**

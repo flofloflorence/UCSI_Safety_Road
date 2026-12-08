@@ -86,7 +86,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
 }
 
 body {
@@ -111,7 +111,7 @@ body {
 }
 
 .sidebar h2 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     color: var(--text-dark);
     padding: 30px 20px;
     font-size: 24px;
@@ -164,7 +164,7 @@ body {
 
 .sidebar .logout-btn:hover {
     background-color: rgba(239, 68, 68, 0.1);
-    color: #ef4444;
+    color: var(--error-red);
     transform: translateX(4px);
 }
 
@@ -185,7 +185,7 @@ body {
 }
 
 .header h1 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 28px;
     color: var(--text-dark);
 }
@@ -219,7 +219,7 @@ body {
 }
 
 .card-header h3 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 18px;
     color: var(--text-dark);
 }
@@ -304,6 +304,25 @@ tr:hover td {
     border-radius: 6px;
 }
 
+/* Hover: same pattern as the other admin buttons (darker colour, small lift, soft shadow) */
+.action-btn:hover,
+.view-report-btn:hover,
+.btn-blue:hover,
+.action-btn:focus-visible,
+.view-report-btn:focus-visible {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px var(--brand-glow);
+}
+
+/* Refresh is disabled while the reports are loading */
+.action-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
 .submit-btn {
     padding: 14px 24px;
     border-radius: 10px;
@@ -372,7 +391,7 @@ tr:hover td {
 }
 
 .btn-progress {
-    background-color: #f59e0b;
+    background-color: var(--warning-amber);
     color: white;
     border: none;
     padding: 6px 12px;
@@ -522,7 +541,7 @@ tr:hover td {
 }
 
 .modal-title {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 22px;
     font-weight: 800;
     color: var(--primary-accent);
@@ -554,9 +573,9 @@ tr:hover td {
 }
 
 .modal-close-btn:hover {
-    background: #ef4444 !important;
+    background: var(--error-red) !important;
     color: #ffffff !important;
-    border-color: #ef4444 !important;
+    border-color: var(--error-red) !important;
     transform: rotate(90deg);
 }
 
@@ -596,7 +615,7 @@ tr:hover td {
 
 /* 🔴 PHOTOS WITH BOUNCY HOVER */
 .modal-section-title {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 700;
     color: var(--text-dark);
@@ -663,7 +682,7 @@ tr:hover td {
 }
 
 .modal-audit-title {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 800;
     color: var(--audit-title);
@@ -680,7 +699,7 @@ tr:hover td {
 
 .modal-remarks-pre {
     margin: 0;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     font-size: 13px;
     color: var(--remarks-pre-text);
     white-space: pre-wrap;
@@ -695,14 +714,14 @@ tr:hover td {
     margin-top: 16px !important;
     padding: 16px !important;
     background: var(--input-bg) !important;
-    border: 2px dashed #22c55e !important;
+    border: 2px dashed var(--success-green) !important;
     border-radius: 12px !important;
     text-align: center;
 }
 
 .repair-proof-title {
     color: #166534 !important;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 14px !important;
     font-weight: 800 !important;
     text-transform: uppercase;
@@ -716,7 +735,7 @@ tr:hover td {
     max-height: 280px;
     object-fit: cover;
     border-radius: 8px;
-    border: 3px solid #22c55e !important;
+    border: 3px solid var(--success-green) !important;
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
@@ -755,7 +774,7 @@ tr:hover td {
 
 .modal-footer-actions button:hover,
 .modal-footer-actions .btn-close:hover {
-    background: #ef4444 !important;
+    background: var(--error-red) !important;
     color: white !important;
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
@@ -789,7 +808,7 @@ tr:hover td {
 }
 
 .icon-danger {
-    color: #ef4444;
+    color: var(--error-red);
 }
 
 .icon-success {
@@ -818,7 +837,7 @@ tr:hover td {
 }
 
 .error-text {
-    color: #ef4444;
+    color: var(--error-red);
     padding: 10px 0;
 }
 
@@ -841,7 +860,7 @@ tr:hover td {
 }
 
 .text-progress {
-    color: #f59e0b;
+    color: var(--warning-amber);
 }
 
 .sidebar-subtext {
@@ -1038,12 +1057,10 @@ body.admin-portal {
     flex-shrink: 0;
 }
 
+/* colour, font and weight come from .brand-title in common.css */
 .admin-brand h2 {
-    font-family: 'Outfit', sans-serif;
     font-size: 20px;
-    font-weight: 800;
     line-height: 1.2;
-    color: var(--text-dark);
 }
 
 /* Navigation menu */
@@ -1118,7 +1135,7 @@ body.admin-portal {
 
 .admin-nav-logout:hover {
     background-color: rgba(239, 68, 68, 0.1);
-    color: #ef4444;
+    color: var(--error-red);
     transform: translateY(-2px);
 }
 
@@ -1138,7 +1155,7 @@ body.admin-portal {
 }
 
 .admin-welcome h1 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 32px;
     font-weight: 800;
     color: var(--text-dark);
@@ -1249,7 +1266,7 @@ body.admin-portal {
 }
 
 .details-header h2 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 23px;
     font-weight: 700;
 }
@@ -1320,9 +1337,12 @@ body.admin-portal {
 }
 
 .details-photos img {
+    display: block;
     width: 100%;
-    height: 170px;
-    object-fit: cover;
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    background: var(--input-bg);
     border-radius: 12px;
     border: 1px solid var(--border-light);
     transition: transform 0.2s ease;
@@ -1456,7 +1476,7 @@ body.admin-portal {
 }
 
 #statusActionButton.action-reject {
-    background: #dc2626;
+    background: var(--error-red-dark);
 }
 
 #statusActionButton:hover {
@@ -1600,7 +1620,7 @@ body.admin-portal {
 }
 
 .dashboard-stats .invalid-icon {
-    color: #dc2626;
+    color: var(--error-red-dark);
 }
 
 .contractor-table { 

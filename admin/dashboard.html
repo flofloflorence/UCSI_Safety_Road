@@ -14,7 +14,7 @@
 
     <!-- Existing CSS Files -->
     <link rel="stylesheet" href="../assets/css/common.css">
-    <link rel="stylesheet" href="../assets/css/admin.css?v=5">
+    <link rel="stylesheet" href="../assets/css/admin.css?">
 
 </head>
 
@@ -25,7 +25,7 @@
     <header class="admin-navbar">
 
         <div class="admin-brand">
-            <h2>UCSI Road Safety</h2>
+            <h2 class="system-title">UCSI <span>Road Safety</span></h2>
         </div>
 
         <nav class="admin-nav-menu" aria-label="Admin Portal">
@@ -132,13 +132,12 @@
                 </button>
             </div>
 
-            <!-- Report Status Filter -->
-            <div class="dashboard-filter">
-
+            <!-- Status filter: hidden on the Dashboard (active tasks only),
+                 shown by admin_dashboard.js on the Report Status tab (?view=all) -->
+            <div class="dashboard-filter" id="statusFilterBox" hidden>
                 <label for="statusFilter" class="form-label">
                     Filter by Status
-                </label>
-
+                </label>                
                 <select id="statusFilter" class="form-select">
                     <option value="active">Active Tasks</option>
                     <option value="all">All Reports</option>
@@ -148,7 +147,6 @@
                     <option value="resolved">Resolved</option>
                     <option value="invalid">Invalid</option>
                 </select>
-
             </div>
 
             <p id="dashboardMessage" role="status">
@@ -399,7 +397,6 @@
         </div>
     </div>
 
-    <script src="../assets/js/admin_dashboard.js"></script>
     <script src="../assets/js/admin_dashboard.js"></script>
     <script src="../assets/js/admin_logout.js"></script>
 </body>

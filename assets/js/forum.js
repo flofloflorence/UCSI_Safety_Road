@@ -1,4 +1,4 @@
-// Community Forum - user_dashboard.html
+// Community Forum - user/dashboard.html
 // Shows active reports, lets users upvote, comment and delete their own comments.
 // The class names match assets/css/forum.css.
 
@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
         statusText.textContent = "Loading community reports...";
 
         try {
-            const data = await getData("get_forum_posts.php?sort=" + sort);
+            const data = await getData("forum_get_posts.php?sort=" + sort);
             posts = data.posts;
             showPosts();
         } catch (error) {
@@ -203,7 +203,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     async function toggleUpvote(post, button) {
         try {
-            const data = await postData("toggle_upvote.php", { report_id: post.id });
+            const data = await postData("forum_toggle_upvote.php", { report_id: post.id });
             post.upvotes = data.upvotes;
             post.has_upvoted = data.upvoted;
             button.querySelector("span").textContent = data.upvotes;
@@ -277,14 +277,14 @@ document.addEventListener("DOMContentLoaded", function () {
             closeModal();
         }
     });
-
+  
     // ---------- Comments ----------
 
     async function loadComments() {
         commentList.innerHTML = "<li class='forum-comment-empty'>Loading comments...</li>";
 
         try {
-            const data = await getData("get_comments.php?report_id=" + currentPost.id);
+            const data = await getData("forum_get_comments.php?report_id=" + currentPost.id);
             commentList.innerHTML = "";
 
             if (data.comments.length === 0) {
@@ -357,7 +357,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         try {
-            const data = await postData("add_comment.php", {
+            const data = await postData("forum_add_comment.php", {
                 report_id: currentPost.id,
                 comment: text
             });
@@ -385,7 +385,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         try {
-            const data = await postData("delete_comment.php", { comment_id: commentId });
+            const data = await postData("forum_delete_comment.php", { comment_id: commentId });
             item.remove();
             if (!commentList.querySelector(".forum-comment")) {
                 commentList.innerHTML = "<li class='forum-comment-empty'>No comments yet.</li>";

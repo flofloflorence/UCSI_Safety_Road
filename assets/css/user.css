@@ -27,7 +27,7 @@
     --sidebar-active-text: #ffffff;
 
     --danger-bg: rgba(239, 68, 68, 0.1);
-    --danger-text: #ef4444;
+    --danger-text: var(--error-red);
 
     --gps-border: #38bdf8;
     --gps-title: #0284c7;
@@ -87,7 +87,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
 }
 
 body {
@@ -125,15 +125,9 @@ body {
     margin-bottom: 34px;
 }
 
+/* colour, font and weight come from .brand-title in common.css */
 .sidebar-brand h2 {
-    font-family: 'Outfit', sans-serif;
     font-size: 24px;
-    font-weight: 800;
-    color: var(--text-main);
-}
-
-.sidebar-brand span {
-    color: var(--primary-accent);
 }
 
 .sidebar-menu {
@@ -188,7 +182,7 @@ body {
 
 .sidebar-logout:hover {
     background-color: rgba(239, 68, 68, 0.1);
-    color: #ef4444;
+    color: var(--error-red);
     transform: translateX(6px) !important;
 }
 
@@ -235,7 +229,7 @@ body {
 
 .section-heading h2,
 .welcome-card h2 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     color: var(--text-main);
 }
 
@@ -265,7 +259,7 @@ p,
 .report-form label b,
 .report-form label strong {
     display: inline-block !important;
-    font-family: 'Outfit', sans-serif !important;
+    font-family: var(--font-heading) !important;
     font-size: 14px !important;
     font-weight: 800 !important;
     color: var(--primary-accent) !important;
@@ -459,15 +453,15 @@ textarea:focus {
 }
 
 .health-circle.health-stable {
-    --health-color: #22c55e;
+    --health-color: var(--success-green);
 }
 
 .health-circle.health-attention {
-    --health-color: #f59e0b;
+    --health-color: var(--warning-amber);
 }
 
 .health-circle.health-critical {
-    --health-color: #ef4444;
+    --health-color: var(--error-red);
 }
 
 .system-check-grid {
@@ -599,7 +593,7 @@ textarea:focus {
 }
 
 .view-report-modal-header h2 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 22px;
     font-weight: 800;
     color: var(--primary-accent);
@@ -629,9 +623,9 @@ textarea:focus {
 }
 
 .modal-close-btn:hover {
-    background: #ef4444 !important;
+    background: var(--error-red) !important;
     color: #ffffff !important;
-    border-color: #ef4444 !important;
+    border-color: var(--error-red) !important;
     transform: rotate(90deg);
 }
 
@@ -676,7 +670,7 @@ textarea:focus {
 }
 
 .modal-photo-section h4 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 700;
     color: var(--text-main);
@@ -721,6 +715,25 @@ textarea:focus {
     height: 130px;
 }
 
+/* The classes above are on the <a> link, so the <img> inside must fill the link,
+   otherwise it shows at its original size and spills out of the box */
+.modal-report-photo {
+    display: block;
+    overflow: hidden;
+}
+
+.modal-report-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-report-photo-single img {
+    height: auto;
+    max-height: 274px;   /* 280px box minus the 3px border on each side */
+}
+
 /* Admin Remarks Box */
 .modal-remarks-box {
     background: var(--remarks-bg);
@@ -731,7 +744,7 @@ textarea:focus {
 }
 
 .modal-remarks-box h4 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 800;
     color: var(--remarks-title);
@@ -748,7 +761,7 @@ textarea:focus {
 
 .modal-remarks-box pre {
     margin: 0;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
     font-size: 13px;
     color: var(--remarks-text);
     white-space: pre-wrap;
@@ -763,14 +776,14 @@ textarea:focus {
     margin-top: 16px !important;
     padding: 16px !important;
     background: var(--bg-input) !important;
-    border: 2px dashed #22c55e !important;
+    border: 2px dashed var(--success-green) !important;
     border-radius: 12px !important;
     text-align: center;
 }
 
 .repair-photo-title {
     color: #166534 !important;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 14px !important;
     font-weight: 800 !important;
     text-transform: uppercase;
@@ -779,12 +792,19 @@ textarea:focus {
     letter-spacing: 0.5px;
 }
 
+/* Dark mode: lighter green so the title stays readable on the dark panel */
+@media (prefers-color-scheme: dark) {
+    .repair-photo-title {
+        color: #4ade80 !important;
+    }
+}
+
 .repair-photo-img {
     width: 100%;
     max-height: 280px;
     object-fit: cover;
     border-radius: 8px;
-    border: 3px solid #22c55e !important;
+    border: 3px solid var(--success-green) !important;
     cursor: pointer;
     box-shadow: 0 4px 10px var(--shadow-color);
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
@@ -821,7 +841,7 @@ textarea:focus {
 
 .modal-footer-actions button:hover,
 .modal-footer-actions .btn-close:hover {
-    background: #ef4444 !important;
+    background: var(--error-red) !important;
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 }
@@ -863,7 +883,7 @@ textarea:focus {
     height: 70px !important;
     margin: 0 auto 18px !important;
     border-radius: 50% !important;
-    background: #f59e0b !important;
+    background: var(--warning-amber) !important;
     color: #ffffff !important;
     display: flex !important;
     align-items: center !important;
@@ -873,15 +893,15 @@ textarea:focus {
 }
 
 .upload-alert-icon.upload-alert-success {
-    background-color: #22c55e !important;
+    background-color: var(--success-green) !important;
 }
 
 .upload-alert-icon.upload-alert-error {
-    background-color: #ef4444 !important;
+    background-color: var(--error-red) !important;
 }
 
 .upload-alert-box h2 {
-    font-family: 'Outfit', sans-serif !important;
+    font-family: var(--font-heading) !important;
     font-size: 24px !important;
     margin-bottom: 12px !important;
     color: var(--text-main) !important;
@@ -949,7 +969,7 @@ textarea:focus {
 /* "Mark Issue Location" heading uses a span (a label must point to an input) */
 .report-form .form-group-label b {
     display: inline-block;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 800;
     color: var(--primary-accent);
@@ -1018,7 +1038,7 @@ textarea:focus {
 
 .dashboard-section-title h3,
 .reports-list-heading h3 {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     color: var(--text-main);
 }
 
