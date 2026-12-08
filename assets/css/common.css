@@ -14,8 +14,12 @@
     --error-red-dark: #dc2626;
     --error-soft: rgba(239, 68, 68, 0.10);
 
-    /* Success */
+    /* Success & warning (health bar, repair proof, pending markers) */
     --success-green: #22c55e;
+    --warning-amber: #f59e0b;
+
+    /* Brand title "UCSI Road Safety": colour of the word "UCSI" */
+    --brand-ink: #0f172a;
 
     /* Fonts */
     --font-heading: 'Outfit', sans-serif;
@@ -30,6 +34,7 @@
         --brand-accent: #f27c8f;   /* light rose for text on dark backgrounds (readable) */
         --brand-soft: rgba(242, 124, 143, 0.12);
         --brand-glow: rgba(184, 32, 58, 0.40);
+        --brand-ink: #f8fafc;
     }
 }
 
@@ -189,4 +194,16 @@ body.auth-pending {
 /* Stop the page behind an open modal from scrolling */
 body.modal-open {
     overflow: hidden;
+}
+
+/* brand title "UCSI <span>Road Safety</span>" - identical on login, register, user and admin pages.
+   Each page CSS only sets the SIZE (and spacing) for its own layout. */
+.system-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    color: var(--brand-ink);
+}
+
+.system-title span {
+    color: var(--brand-accent);
 }

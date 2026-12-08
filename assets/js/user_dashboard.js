@@ -1,6 +1,6 @@
 /**
  * UCSI Road Work/Damage Reporting System - User Portal Front-End Logic
- * Used by : views/user_dashboard.html
+ * Used by : user/dashboard.html
  * Purpose : Session check, loading dashboard data (JSON), tab switching, photo
  *           selection, AJAX report submission, alert/logout modals and the
  *           report details modal for the user portal.
@@ -292,7 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
             submitBtn.textContent = "Submitting…";
 
             try {
-                const result = await fetchJSON(API_BASE + "submit_report.php", { method: "POST", body: formData });
+                const result = await fetchJSON(API_BASE + "user_submit_report.php", { method: "POST", body: formData });
                 resetReportSubmissionForm();
                 showUploadAlert("Report #RPT-" + result.report_id + " is awaiting approval. You can follow it in My Reports.", "Report submitted", true);
                 alertTrigger = submitBtn;
@@ -647,8 +647,11 @@ document.addEventListener("DOMContentLoaded", function () {
         const oldRepairBox = document.getElementById("dynamicRepairPhotoBox");
         if (oldRepairBox) oldRepairBox.remove();
 
+        // Repair photo comes from the resolutions table (report.repair_photo).
+        // Older reports stored the path inside the remarks text instead, so that is the fallback.
         const match = remarks.match(/\[Proof of Repair Photo\]:\s*(\S+)/i);
-        if (status === "resolved" && match) {
+        const repairPhotoPath = report.repair_photo || (match ? match[1] : null);
+        if (status === "resolved" && repairPhotoPath) {
             const repairBox = document.createElement("div");
             repairBox.id = "dynamicRepairPhotoBox";
             repairBox.className = "repair-photo-box";
@@ -658,7 +661,7 @@ document.addEventListener("DOMContentLoaded", function () {
             title.textContent = "Verified Proof of Repair (Admin Evidence):";
 
             const repairImg = document.createElement("img");
-            repairImg.src = toAssetUrl(match[1]);
+            repairImg.src = toAssetUrl(repairPhotoPath);
             repairImg.alt = "";
             repairImg.className = "repair-photo-img";
             const repairLink = el("a", "repair-photo-link");

@@ -99,7 +99,8 @@ document.addEventListener("DOMContentLoaded", function () {
             row.appendChild(cell);
             tableBody.appendChild(row);
 
-            message.textContent = "Showing 0 reports.";
+            message.textContent = "";
+            message.hidden = true;
             return;
         }
 
@@ -145,13 +146,14 @@ document.addEventListener("DOMContentLoaded", function () {
             tableBody.appendChild(row);
         });
 
-        message.textContent =
-            "Showing " + filteredReports.length + " reports.";
+        message.textContent = "";
+        message.hidden = true;
     }
 
     // Retrieve dashboard data from PHP API
     async function loadDashboard() {
 
+        message.hidden = false;
         message.textContent = "Loading reports...";
         refreshButton.disabled = true;
 
@@ -213,12 +215,14 @@ document.addEventListener("DOMContentLoaded", function () {
     // Reload dashboard data
     refreshButton.addEventListener("click", loadDashboard);
 
-    // Open all reports from the Report Status sidebar link
+    // Dashboard: active tasks only, no filter.
+    // Report Status page (dashboard.html?view=all): all reports, with the status filter.
     const params = new URLSearchParams(window.location.search);
 
     if (params.get("view") === "all") {
 
         statusFilter.value = "all";
+        document.getElementById("statusFilterBox").hidden = false;
 
         document.getElementById("dashboardNav")
             .classList.remove("active");

@@ -7,7 +7,7 @@ const VALIDATION_PATTERNS = {
     // UCSI email only
     email: /^[A-Za-z0-9]+([._-][A-Za-z0-9]+)*@ucsiuniversity\.edu\.my$/i,
     // 8-64 chars; at least one uppercase, one lowercase, one number, one symbol; no spaces
-    strongPassword: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{8,64}$/,
+    strongPassword: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,64}$/,
     // for login only: any 1-64 non=space characters
     loginPassword: /^\S{1,64}$/
 };

@@ -29,3 +29,10 @@ function redirectTo(string $location): void
     exit();
 }
 
+/**
+ * COOKIE: "Remember my email" on the login page.
+ * Only the email is stored in the cookie (never the password or session data).
+ * Used by api/auth_login.php (set/delete) and api/remember_email.php (read).
+ */
+const REMEMBER_EMAIL_COOKIE = 'remember_email';
+const REMEMBER_EMAIL_DAYS   = 30;

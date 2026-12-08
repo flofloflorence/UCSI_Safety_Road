@@ -36,9 +36,11 @@ $userId = currentUserId();
 $reportsStmt = mysqli_prepare($conn, "
     SELECT r.id, r.description, r.lat, r.lng, r.photo_path, r.status,
            r.admin_remarks, r.created_at, r.updated_at,
-           c.name AS category_name
+           c.name AS category_name,
+           res.after_photo_path
     FROM reports r
     LEFT JOIN categories c ON r.category_id = c.id
+    LEFT JOIN resolutions res ON res.report_id = r.id   -- 1:1, repair proof uploaded by the admin
     WHERE r.user_id = ?
     ORDER BY r.created_at DESC, r.id DESC
 ");
@@ -66,6 +68,7 @@ while ($row = mysqli_fetch_assoc($reportsResult)) {
         'lat'           => $row['lat'],
         'lng'           => $row['lng'],
         'photos'        => splitPhotoPaths($row['photo_path']),
+        'repair_photo'  => $row['after_photo_path'] ?: null,   // only set once the report is resolved
         'status'        => $row['status'],
         'admin_remarks' => $row['admin_remarks'] ?? '',
         'created_at'    => $row['created_at'],

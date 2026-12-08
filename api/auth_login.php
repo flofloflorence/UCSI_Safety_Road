@@ -1,33 +1,41 @@
 <?php
 
-// authentication api (receive POST from login page - get email and password) 
 // verify the credentials against the database, start a role-based session and redirect to the correct portal
+// when the user ticks the rmb email box and logs in, this file saves their email in a cookie
 
-session_start();
-require_once __DIR__ . '/../config/db_connect.php';
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../includes/validation.php';
+require_once __DIR__ . "/../includes/session_config.php"; // session start
+require_once __DIR__ . "/../config/db_connect.php";
+require_once __DIR__ . "/../includes/helpers.php";
+require_once __DIR__ . "/../includes/validation.php";
 
-// SECURITY: Restrict direct browser GET access
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirectTo('../login.html');
+// Security purpose: Restrict direct browser GET access
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    redirectTo("../login.html");
 }
 
-// VALIDATION (server-side): required fields + email/password format (regex)
-$email    = strtolower(trim((string)($_POST['email'] ?? '')));  // case-insensitive emails
-$password = (string)($_POST['password'] ?? '');
+// validation
+$email = "";
+$password = "";
+
+if (isset($_POST["email"])) {
+    $email = strtolower(trim((string)$_POST["email"]));
+}
+
+if (isset($_POST["password"])) {
+    $password = (string)$_POST["password"];
+}
 
 $validationError = validateLogin($email, $password);
 if ($validationError !== null) {
-    redirectTo('../login.html?error=' . $validationError);
+    redirectTo("../login.html?error=" . $validationError);
 }
 
-// SECURITY: Prepared Statement prevents SQL Injection
+// Security purpose: Prepared Statement prevents SQL Injection
 $stmt = mysqli_prepare($conn, "SELECT id, email, password_hash, username, role FROM users WHERE email = ? LIMIT 1");
 
 if (!$stmt) {
-    error_log('Auth Login Error - SQL Prepare Failed: ' . mysqli_error($conn));
-    redirectTo('../login.html?error=server');
+    error_log("Auth Login Error - SQL Prepare Failed: " . mysqli_error($conn));
+    redirectTo("../login.html?error=server");
 }
 
 mysqli_stmt_bind_param($stmt, "s", $email);
@@ -36,21 +44,37 @@ $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 mysqli_stmt_close($stmt);
 mysqli_close($conn);
 
-// SECURITY: Verify the bcrypt hash
-if ($user && password_verify($password, $user['password_hash'])) {
+// Security purpose: Verify the bcrypt hash
+if ($user && password_verify($password, $user["password_hash"])) {
 
-    // SECURITY: New session ID prevents Session Fixation attacks
+    // Security purpose: New session ID prevents Session Fixation attacks
     session_regenerate_id(true);
 
-    $_SESSION['user_id']  = (int)$user['id'];
-    $_SESSION['username'] = $user['username'];
-    $_SESSION['email']    = $user['email'];
-    $_SESSION['role']     = strtolower(trim($user['role']));
+    $_SESSION["user_id"]  = (int)$user["id"];
+    $_SESSION["username"] = $user["username"];
+    $_SESSION["email"]    = $user["email"];
+    $_SESSION["role"]     = strtolower(trim($user["role"]));
 
-    // Role-based redirect
-    redirectTo($_SESSION['role'] === 'admin' ? '../admin/dashboard.html' : '../views/user_dashboard.html');
+    // COOKIE: Remember my email checkbox
+    if (isset($_POST["remember"])) {
+        // Ticked: keep the email for 30 days (86400 seconds = 1 day).
+        // httponly = true: JavaScript cannot read it; only PHP reads it via $_COOKIE.
+        setcookie(REMEMBER_EMAIL_COOKIE, $user["email"], time() + (86400 * REMEMBER_EMAIL_DAYS), "/", "", false, true);
+    } elseif (isset($_COOKIE[REMEMBER_EMAIL_COOKIE])) {
+        // Not ticked: delete an old cookie by giving it an expiry date in the past
+        setcookie(REMEMBER_EMAIL_COOKIE, "", time() - 3600, "/", "", false, true);
+    }
+
+    if ($_SESSION["role"] === "admin") {
+        redirectTo("../admin/dashboard.html");
+    } else {
+        redirectTo("../user/dashboard.html");
+    }
 }
 
-// Wrong password OR no account with this email -> same generic code
-// SECURITY: one message for both cases prevents account enumeration
+if (!$user) {
+    redirectTo('../login.html?error=email_not_registered');
+}
+
+// Email exists but the password is wrong
 redirectTo('../login.html?error=invalid_credentials');

@@ -1,5 +1,4 @@
-// login & registration page logic
-// used by index.html, login.html, register.html
+// manage authentication in login and register pages
 
 document.addEventListener("DOMContentLoaded", async function() {
     const page = document.body.dataset.page;
@@ -39,17 +38,50 @@ document.addEventListener("DOMContentLoaded", async function() {
         } 
     }
 
-    if (page === "login" && params.get("error") === "invalid_credentials") {
+    // COOKIE CHECK: without cookies PHP cannot keep the user logged in (no PHPSESSID)
+    if ((page === "login" || page === "register") && !navigator.cookieEnabled) {
+        showMessage("error-message", "Cookies are disabled in your browser. Please enable cookies to log in.");
+    }
+
+    // failed login messages shown in an alert box (code sent back by api/auth_login.php)
+    const loginAlerts = {
+        email_not_registered: "The email is not registered yet. Please register an account first.",
+        invalid_credentials: "Invalid email or password. Please try again."
+    };
+    const failedLogin = page === "login" && Boolean(loginAlerts[params.get("error")]);
+
+    if (failedLogin) {
         // Failed login: alert box -> OK -> empty form ready for another try.
         // The same message is used for "wrong password" and "no such email" (prevents account enumeration).
+        const alertText = loginAlerts[params.get("error")];
         window.history.replaceState(null, "", "login.html");   // a page refresh will not alert again
-        window.alert("Invalid email or password. Please try again.");
+        window.alert(alertText);
         document.getElementById("email").value = "";
         document.getElementById("password").value = "";
         document.getElementById("email").focus();
+
     } else if (messages[page]) {
-        showMessage("errorMessage", messages[page].error[params.get("error")]);
-        showMessage("successMessage", messages[page].status[params.get("status")]);
+        showMessage("error-message", messages[page].error[params.get("error")]);
+        showMessage("success-message", messages[page].status[params.get("status")]);
+    }
+
+    // COOKIE: "Remember my email" - ask PHP for the saved email ($_COOKIE) and pre-fill it.
+    // Skipped after a failed login, where the form is cleared on purpose.
+    if (page === "login" && !failedLogin) {
+        try {
+            const response = await fetch("api/remember_email.php", { cache: "no-store" });
+            const data = await response.json();
+            const emailInput = document.getElementById("email");
+            if (data.email && emailInput.value === "") {
+                emailInput.value = data.email;
+                document.getElementById("remember").checked = true;
+                // let form_validation.js re-check the fields (enables the button when ready)
+                emailInput.dispatchEvent(new Event("input"));
+                document.getElementById("password").focus();
+            }
+        } catch (error) {
+            console.error("Remembered email check failed:", error);
+        }
     }
 
     // Session check: logged-in users skip the login/register pages
@@ -65,7 +97,7 @@ document.addEventListener("DOMContentLoaded", async function() {
         if (session.role === "admin") {
             window.location.replace("admin/dashboard.html");
         } else {
-            window.location.replace("views/user_dashboard.html");
+            window.location.replace("user/dashboard.html");
         }
     } else if (page === "index") {
         window.location.replace("login.html");

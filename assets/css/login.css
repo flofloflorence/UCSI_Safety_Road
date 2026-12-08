@@ -2,9 +2,9 @@
 :root {
     --bg-color: #f1f5f9;
     --bg-gradient-end: #e2e8f0;
-    --card-bg: rgba(255, 255, 255, 0.85);
-    --card-border: rgba(15, 23, 42, 0.08);
-    --card-shadow: rgba(15, 23, 42, 0.12);
+    --form-bg: rgba(255, 255, 255, 0.85);
+    --form-border: rgba(15, 23, 42, 0.08);
+    --form-shadow: rgba(15, 23, 42, 0.12);
 
     --input-bg: #f8fafc;
     --input-border: #cbd5e1;
@@ -13,11 +13,11 @@
     --text-secondary: #64748b;
     --divider: rgba(15, 23, 42, 0.08);
 
-    --primary: var(--brand-red);            /* theme colour (common.css) */
+    /* follow theme colour (common.css) */
+    --primary: var(--brand-red);            
     --primary-hover: var(--brand-red-dark);
-    --accent: var(--brand-accent);          /* crimson text, readable in both modes */
+    --accent: var(--brand-accent); 
 
-    /* Message boxes */
     --error-bg: rgba(239, 68, 68, 0.08);
     --error-border: rgba(239, 68, 68, 0.30);
     --error-text: #b91c1c;
@@ -30,9 +30,9 @@
     :root {
         --bg-color: #0b0f19;
         --bg-gradient-end: #111827;
-        --card-bg: rgba(17, 24, 39, 0.7);
-        --card-border: rgba(255, 255, 255, 0.1);
-        --card-shadow: rgba(0, 0, 0, 0.4);
+        --form-bg: rgba(17, 24, 39, 0.7);
+        --form-border: rgba(255, 255, 255, 0.1);
+        --form-shadow: rgba(0, 0, 0, 0.4);
 
         --input-bg: rgba(15, 23, 42, 0.6);
         --input-border: rgba(255, 255, 255, 0.1);
@@ -54,13 +54,12 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-body);
 }
 
 body {
     background-color: var(--bg-color);
-    background-image: linear-gradient(135deg, var(--bg-color) 0%, var(--bg-gradient-end) 100%);
-    min-height: 100vh;
+    margin: 50px auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -70,30 +69,24 @@ body {
 .login-container {
     width: 100%;
     max-width: 420px;
-    background: var(--card-bg);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--card-border);
+    background: var(--form-bg);
+    border: 1px solid var(--form-border);
     border-radius: 16px;
     padding: 40px;
-    box-shadow: 0 10px 30px var(--card-shadow);
+    box-shadow: 0 10px 30px var(--form-shadow);
 }
 
+/* system title */
 .logo-area {
     text-align: center;
     margin-bottom: 30px;
 }
 
 .logo-area h1 {
-    font-family: 'Outfit', sans-serif;
     font-size: 24px;
-    font-weight: 700;
-    color: var(--text-main);
 }
 
-.logo-area h1 span {
-    color: var(--accent);
-}
-
+/* messages in index.html */
 .logo-area p {
     color: var(--text-secondary);
     font-size: 14px;
@@ -124,6 +117,10 @@ body {
 /* form */
 .form-group {
     margin-bottom: 20px;
+}
+
+.form-password-group {
+    margin-bottom: 5px; 
 }
 
 .form-label {
@@ -165,7 +162,6 @@ body {
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s;
 }
 
 .login-btn:hover {
@@ -173,21 +169,35 @@ body {
     box-shadow: 0 6px 18px var(--brand-glow);
 }
 
-/* ==========================================================================
-   EXTRACTED INLINE STYLES (For Rubric 100% SoC Compliance)
-   ========================================================================== */
-.mb-5 {
-    margin-bottom: 5px;
+/* Remember my email checkbox (login.html) */
+.remember-row {
+    display: flex;
+    align-items: center;
+    margin: 12px 0 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
 }
 
-.text-right-mb-20 {
+.remember-row input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.remember-row label {
+    margin-left: 8px;
+    cursor: pointer;
+}
+
+.forgot-password-text {
     text-align: right;
     margin-bottom: 20px;
+    color: var(--text-secondary);
+    font-size: 12px;
 }
 
-/* ==========================================================================
-   REGISTRATION, AUTH LINKS & CONNECTION CHECK PAGE
-   ========================================================================== */
+/* switch to other pages */
 .auth-switch {
     margin-top: 20px;
     text-align: center;
@@ -203,51 +213,6 @@ body {
 
 .auth-switch a:hover {
     text-decoration: underline;
-}
-
-.forgot-password-text {
-    color: var(--text-secondary);
-    font-size: 0.8rem;
-}
-
-/* check_connection.php */
-.check-container {
-    max-width: 520px;
-}
-
-.check-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-    color: var(--text-main);
-}
-
-.check-table th,
-.check-table td {
-    padding: 10px 12px;
-    text-align: left;
-    border-bottom: 1px solid var(--divider);
-}
-
-.check-table th {
-    color: var(--text-secondary);
-    font-size: 12px;
-    text-transform: uppercase;
-}
-
-.check-ok {
-    color: var(--success-text);
-}
-
-.check-missing {
-    color: var(--error-text);
-    font-weight: 700;
-}
-
-.check-hint {
-    color: var(--text-secondary);
-    font-size: 13px;
-    line-height: 1.6;
 }
 
 /* field validation message display in the form */
@@ -276,7 +241,7 @@ body {
     box-shadow: 0 0 0 3px var(--error-soft);
 }
 
-/* Submit button while the form still has invalid fields (form_validation.js) */
+/* Submit button while the form still has invalid fields */
 .login-btn:disabled,
 .login-btn:disabled:hover {
     background: var(--primary);

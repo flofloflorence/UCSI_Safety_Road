@@ -6,9 +6,9 @@
 --          reports, comments, and upvotes will be deleted.
 --
 -- Default test accounts
---   admin@ucsiuniversity.edu.my  / admin123  (admin)
---   john@ucsiuniversity.edu.my   / john123   (user)
---   mary@ucsiuniversity.edu.my   / mary123   (user)
+--   admin@ucsiuniversity.edu.my  / ucsiADMIN#123  (admin)
+--   john@ucsiuniversity.edu.my   / ucsiJOHN#123   (user)
+--   mary@ucsiuniversity.edu.my   / ucsiMARY#123   (user)
 --
 -- Relationships:
 --   1:1  reports  <-> resolutions      (UNIQUE resolutions.report_id)
@@ -53,9 +53,9 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 INSERT INTO `users` (`id`, `username`, `email`, `password_hash`, `role`) VALUES
-(1, 'Campus Administrator', 'admin@ucsiuniversity.edu.my', '$2y$10$ljf6jI5g332WCP7jvurvpez0vtY.2jZYY4IyvLaYLXZk9iwzlX0C2', 'admin'),
-(2, 'John', 'john@ucsiuniversity.edu.my', '$2y$10$tXelKUqnwQYJe7UzQ05YL.GMzeF8.wG3eGHJEfKlYcrXK4s7VWRTW', 'user'),
-(3, 'Mary', 'mary@ucsiuniversity.edu.my', '$2y$10$gxnjYqhiM2JbcIxWApNYNuLJvnPHrT0.AMjEf.4ZCZ8Po9yRRP75S', 'user');
+(1, 'Campus Administrator', 'admin@ucsiuniversity.edu.my', '$2y$10$AOoLc8x2i5/atuRiKeZJeeXTve5VQ54/SwooxPlpYAUWROc3pRuZ2', 'admin'),
+(2, 'John', 'john@ucsiuniversity.edu.my', '$2y$10$oR1Zeg1sQSzigw3x25pjZOAX3YUrdxsbXkk23bQsEWBTZHvnhns4W', 'user'),
+(3, 'Mary', 'mary@ucsiuniversity.edu.my', '$2y$10$cNXdXcNHKxTtn2Gfilc1fuinBUdU1kdaxx8Rzan7Lua0zFqHVAp06', 'user');
 
 -- ----------------------------------------------------------------------------
 -- 2. categories: types of road issues

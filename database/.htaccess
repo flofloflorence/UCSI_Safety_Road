@@ -1,0 +1,2 @@
+# SECURITY: block direct browser access. The SQL file contains password hashes.
+Require all denied
