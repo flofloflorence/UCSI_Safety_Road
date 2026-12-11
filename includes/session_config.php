@@ -15,3 +15,17 @@ if (session_status() === PHP_SESSION_NONE) {
     ]);
     session_start();
 }
+
+// idle timeout (log the user out after 30 mins without any request) demo: 1 * 60
+const SESSION_IDLE_LIMIT = 30 * 60;   // 30 minutes x 60 seconds
+
+if (isset($_SESSION["user_id"], $_SESSION["last_activity"]) && time() - $_SESSION["last_activity"] > SESSION_IDLE_LIMIT) {
+    $_SESSION = [];                        // remove the login data
+    session_regenerate_id(true);           // the old session ID stops working
+    $_SESSION["session_expired"] = true;   // tells the login page to show the expiry message
+}
+
+// Still logged in: save the time of this request (every click resets the 30 minutes)
+if (isset($_SESSION["user_id"])) {
+    $_SESSION["last_activity"] = time();
+}

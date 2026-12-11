@@ -14,9 +14,11 @@
 require_once __DIR__ . "/../includes/auth_guard.php";
 require_once __DIR__ . "/../includes/helpers.php";
 
-// if there is no login data, loggedIn:false and stops the js script
+// "expired" is true once after a 30-minute idle timeout (see includes/session_config.php)
 if (!isset($_SESSION["user_id"], $_SESSION["role"])) {
-    jsonResponse(200, ["loggedIn" => false]);
+    $expired = !empty($_SESSION["session_expired"]);
+    unset($_SESSION["session_expired"]);   // show the message only once
+    jsonResponse(200, ["loggedIn" => false, "expired" => $expired]);
 }
 
 jsonResponse(200, [

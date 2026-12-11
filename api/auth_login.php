@@ -50,6 +50,10 @@ if ($user && password_verify($password, $user["password_hash"])) {
     // Security purpose: New session ID prevents Session Fixation attacks
     session_regenerate_id(true);
 
+    // start the 30-min idle timer and clear any old expired note
+    unset($_SESSION["session_expired"]);
+    $_SESSION["last_activity"] = time();
+
     $_SESSION["user_id"]  = (int)$user["id"];
     $_SESSION["username"] = $user["username"];
     $_SESSION["email"]    = $user["email"];
