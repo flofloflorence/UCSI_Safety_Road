@@ -1,10 +1,9 @@
-// Admin - Forum Moderation (admin/forum_moderation.html)
-// Lists all forum comments and lets the admin delete inappropriate ones.
+// admin forum moderation page
 
 document.addEventListener("DOMContentLoaded", function () {
 
     const apiUrl = "../api/";
-    const loginPage = "../login.html"; // where non-admins are sent
+    const loginPage = "../login.html";
 
     const tableBody = document.getElementById("moderationBody");
     const statusText = document.getElementById("moderationStatus");
@@ -15,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const messageModal = document.getElementById("messageModal");
 
-    // Show a pop-up message
+    // show a pop-up message
     function showMessage(message, title, success) {
         document.getElementById("messageTitle").textContent = title;
         document.getElementById("messageText").textContent = message;
@@ -29,12 +28,12 @@ document.addEventListener("DOMContentLoaded", function () {
         messageModal.classList.remove("active");
     });
 
-    // Capitalise the status, e.g. "in progress" -> "In Progress"
+    // status example: "in progress" -> "In Progress"
     function statusLabel(status) {
         return status.replace(/\b\w/g, letter => letter.toUpperCase());
     }
 
-    // Badge colours from user.css
+    // badge colours class from user.css
     function statusClass(status) {
         if (status === "pending approval") return "status-badge status-pending";
         if (status === "assigned") return "status-badge status-assigned";
@@ -44,8 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return "status-badge";
     }
 
-    // ---------- Load comments ----------
-
+    // load comments
     async function loadComments() {
         statusText.textContent = "Loading comments...";
 
@@ -63,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
             const response = await fetch(url);
 
-            // Not logged in as admin -> go back to the login page
+            // not admin, go to login
             if (response.status === 401) {
                 window.location.href = loginPage;
                 return;
@@ -107,7 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function createRow(comment) {
         const row = document.createElement("tr");
 
-        // Report: ID, category and status
+        // report id, category and status
         const reportCell = document.createElement("td");
         const reportId = document.createElement("strong");
         reportId.textContent = "#RPT-" + comment.report_id;
@@ -119,12 +117,12 @@ document.addEventListener("DOMContentLoaded", function () {
         status.textContent = statusLabel(comment.status);
         reportCell.append(reportId, category, status);
 
-        // Comment text (textContent so any HTML in it is not run)
+        // comment text (textContent so HTML is not run)
         const commentCell = document.createElement("td");
         commentCell.className = "moderation-comment";
         commentCell.textContent = comment.comment;
 
-        // Author (only admins can see this)
+        // author (only admins can see)
         const authorCell = document.createElement("td");
         const name = document.createElement("div");
         name.textContent = comment.username;
@@ -139,12 +137,12 @@ document.addEventListener("DOMContentLoaded", function () {
             authorCell.appendChild(tag);
         }
 
-        // Date
+        // date
         const dateCell = document.createElement("td");
         dateCell.className = "moderation-small";
         dateCell.textContent = comment.created_at;
 
-        // Delete button
+        // delete button
         const actionCell = document.createElement("td");
         const deleteBtn = document.createElement("button");
         deleteBtn.type = "button";
@@ -159,8 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return row;
     }
 
-    // ---------- Delete ----------
-
+    // delete comment
     async function deleteComment(commentId, row, button) {
         if (!confirm("Delete this comment? This cannot be undone.")) {
             return;
@@ -191,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // ---------- Search and filter ----------
+    // search and filter
 
     filterForm.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -210,7 +207,6 @@ document.addEventListener("DOMContentLoaded", function () {
         loadComments();
     });
 
-    // ---------- Start ----------
-
+    // start
     loadComments();
 });

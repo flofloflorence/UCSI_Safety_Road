@@ -1,12 +1,6 @@
 <?php
-/**
- * UCSI Safety Road - Forum Moderation: List Comments (admin only)
- * Method  : GET  optional ?report_id=  and/or  ?search=
- * Returns : The latest 200 forum comments, newest first, with the report they
- *           belong to and the real author.
- * Privacy : Authors are anonymous to users, but admins can see who wrote each
- *           comment so they can deal with abuse. This API only answers admins.
- */
+// admin: list forum comments with the real author
+// optional filters: report_id and search
 
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../includes/helpers.php';
@@ -16,7 +10,7 @@ requireRoleJson(['admin']);
 require_once __DIR__ . '/../config/db_connect.php';
 require_once __DIR__ . '/../includes/forum_helpers.php';
 
-// Optional filters from the moderation page.
+// filters from the moderation page
 $reportId = readPositiveId(INPUT_GET, 'report_id');
 $searchInput = filter_input(INPUT_GET, 'search', FILTER_UNSAFE_RAW);
 $search = is_string($searchInput) ? trim($searchInput) : '';
@@ -31,7 +25,7 @@ if ($reportId !== null) {
     $params[] = $reportId;
 }
 if ($search !== '') {
-    // Escape % and _ so they are searched as normal characters.
+    // escape % and _ for the LIKE search
     $where[] = 'rc.comment LIKE ?';
     $types .= 's';
     $params[] = '%' . addcslashes($search, '%_\\') . '%';

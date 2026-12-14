@@ -1,12 +1,5 @@
 <?php
-/**
- * UCSI Safety Road - Upvote / Remove Upvote
- * Method  : POST  report_id
- * Purpose : First click adds the user's upvote, the next click removes it.
- * Rules   : One upvote per user per report (composite primary key in report_upvotes).
- *           Users cannot upvote their own report.
- *           Only reports still on the forum can be upvoted.
- */
+// upvote a post, or remove the upvote if already upvoted (POST report_id)
 
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../includes/helpers.php';
@@ -33,8 +26,7 @@ if ($ownerId === $userId) {
     jsonResponse(403, ['success' => false, 'message' => 'You cannot upvote your own report.']);
 }
 
-// Try to add the upvote. INSERT IGNORE adds nothing if this user already upvoted,
-// because (report_id, user_id) is the primary key.
+// add the upvote (ignored if this user already upvoted)
 $insertStmt = mysqli_prepare($conn, 'INSERT IGNORE INTO report_upvotes (report_id, user_id) VALUES (?, ?)');
 mysqli_stmt_bind_param($insertStmt, 'ii', $reportId, $userId);
 if (!mysqli_stmt_execute($insertStmt)) {
@@ -44,7 +36,7 @@ if (!mysqli_stmt_execute($insertStmt)) {
 $upvoted = mysqli_stmt_affected_rows($insertStmt) === 1;
 mysqli_stmt_close($insertStmt);
 
-// Nothing was added, so the user had already upvoted: remove it instead.
+// already upvoted, so remove it
 if (!$upvoted) {
     $deleteStmt = mysqli_prepare($conn, 'DELETE FROM report_upvotes WHERE report_id = ? AND user_id = ?');
     mysqli_stmt_bind_param($deleteStmt, 'ii', $reportId, $userId);
