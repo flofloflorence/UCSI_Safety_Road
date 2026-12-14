@@ -1,12 +1,6 @@
 <?php
-/**
- * UCSI Safety Road - Delete Own Forum Comment
- * Method  : POST  comment_id
- * Purpose : Lets a user delete a comment they wrote.
- * Security: Ownership is checked on the server using the session user ID,
- *           so a user cannot delete someone else's comment by changing the ID.
- *           Admins delete comments through admin_delete_comment.php instead.
- */
+// user deletes their own comment (POST comment_id)
+// ownership is checked with the session user id
 
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../includes/helpers.php';
@@ -23,7 +17,7 @@ if ($commentId === null) {
     jsonResponse(400, ['success' => false, 'message' => 'Invalid comment.']);
 }
 
-// Find who wrote the comment and which report it belongs to.
+// get the comment owner and its report
 $findStmt = mysqli_prepare($conn, 'SELECT user_id, report_id FROM report_comments WHERE id = ?');
 mysqli_stmt_bind_param($findStmt, 'i', $commentId);
 mysqli_stmt_execute($findStmt);

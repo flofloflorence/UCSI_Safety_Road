@@ -1,9 +1,5 @@
 <?php
-/**
- * UCSI Safety Road - Forum Moderation: Delete Any Comment (admin only)
- * Method  : POST  comment_id
- * Purpose : Removes an inappropriate comment from any forum post.
- */
+// admin: delete any forum comment (POST comment_id)
 
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../includes/helpers.php';

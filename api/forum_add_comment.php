@@ -1,13 +1,5 @@
 <?php
-/**
- * UCSI Safety Road - Post a Forum Comment
- * Method  : POST  report_id, comment
- * Purpose : Saves an anonymous comment on a forum post.
- * Rules   : Comment cannot be empty and must be 500 characters or fewer.
- *           The report must still be on the forum.
- * Security: The comment is saved as plain text. forum.js must show it with
- *           textContent (not innerHTML) so HTML in a comment never runs.
- */
+// add an anonymous comment to a forum post (POST report_id, comment)
 
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../includes/helpers.php';
@@ -51,7 +43,7 @@ mysqli_stmt_close($stmt);
 $total = countForReport($conn, 'report_comments', $reportId);
 mysqli_close($conn);
 
-// Send back the new comment so forum.js can add it to the list straight away.
+// return the new comment so forum.js can show it right away
 jsonResponse(201, [
     'success'  => true,
     'message'  => 'Comment posted.',

@@ -1,6 +1,4 @@
-// Community Forum - user/dashboard.html
-// Shows active reports, lets users upvote, comment and delete their own comments.
-// The class names match assets/css/forum.css.
+// community forum tab (user/dashboard.html)
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -21,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let sort = "newest";
     let currentPost = null;
 
-    // Show a message using the alert box from user_dashboard.js
+    // show a message in the alert box
     function showMessage(message, title) {
         if (window.showUploadAlert) {
             window.showUploadAlert(message, title);
@@ -30,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Get JSON from an API. Throws an error with the server message if it fails.
+    // fetch JSON, throw the server message if it fails
     async function getData(url, options) {
         const response = await fetch(apiUrl + url, options);
         const data = await response.json();
@@ -40,7 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return data;
     }
 
-    // Send a POST request with form data
+    // send a POST request with form data
     function postData(url, values) {
         const formData = new FormData();
         for (const key in values) {
@@ -49,12 +47,12 @@ document.addEventListener("DOMContentLoaded", function () {
         return getData(url, { method: "POST", body: formData });
     }
 
-    // Capitalise the status, e.g. "in progress" -> "In Progress"
+    // example "in progress" -> "In Progress"
     function statusLabel(status) {
         return status.replace(/\b\w/g, letter => letter.toUpperCase());
     }
 
-    // Badge colours from user.css (status-pending, status-assigned, status-progress)
+    // badge colour class from user.css
     function statusClass(status) {
         if (status === "pending approval") return "status-badge status-pending";
         if (status === "assigned") return "status-badge status-assigned";
@@ -62,8 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return "status-badge";
     }
 
-    // ---------- Load posts ----------
-
+    // load posts
     async function loadForumPosts() {
         statusText.hidden = false;
         statusText.textContent = "Loading community reports...";
@@ -77,7 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // user_dashboard.js calls this after a new report is submitted
+    // called by user_dashboard.js after a new report
     window.loadForumPosts = loadForumPosts;
 
     function showPosts() {
@@ -101,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const card = document.createElement("article");
         card.className = "forum-card";
 
-        // First photo at the top of the card
+        // first photo
         if (post.photos.length > 0) {
             const img = document.createElement("img");
             img.className = "forum-card-photo";
@@ -113,7 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const body = document.createElement("div");
         body.className = "forum-card-body";
 
-        // Header: category + status badge
+        // category and status
         const header = document.createElement("div");
         header.className = "forum-card-header";
 
@@ -127,7 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         header.append(category, status);
 
-        // Meta: who and when (+ "Your report" tag)
+        // posted by, date and your report tag
         const meta = document.createElement("div");
         meta.className = "forum-card-meta";
         meta.textContent = "Posted by Anonymous · " + post.created_at;
@@ -139,12 +136,12 @@ document.addEventListener("DOMContentLoaded", function () {
             meta.appendChild(mine);
         }
 
-        // textContent is used for user text so HTML inside it is not run (prevents XSS)
+        // textContent so HTML is not run (XSS)
         const description = document.createElement("p");
         description.className = "forum-card-desc";
         description.textContent = post.description;
 
-        // Footer: upvote, comments and view buttons
+        // upvote, comments and view buttons
         const footer = document.createElement("div");
         footer.className = "forum-card-footer";
 
@@ -188,8 +185,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return card;
     }
 
-    // ---------- Sort buttons ----------
-
+    // sort buttons
     sortButtons.forEach(function (button) {
         button.addEventListener("click", function () {
             sortButtons.forEach(b => b.classList.remove("active"));
@@ -199,8 +195,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // ---------- Upvote ----------
-
+    // upvote
     async function toggleUpvote(post, button) {
         try {
             const data = await postData("forum_toggle_upvote.php", { report_id: post.id });
@@ -213,8 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // ---------- Post details modal ----------
-
+    // post details modal
     function openModal(post) {
         currentPost = post;
 
@@ -229,7 +223,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("forumModalRemarks").textContent = post.admin_remarks || "No remarks yet.";
         updateModalStats();
 
-        // Photos (photo classes come from user.css)
+        // photo classes come from user.css
         const photoBox = document.getElementById("forumModalPhotos");
         photoBox.innerHTML = "";
         if (post.photos.length === 0) {
@@ -271,15 +265,14 @@ document.addEventListener("DOMContentLoaded", function () {
         button.addEventListener("click", closeModal);
     });
 
-    // Click outside the box to close
+    // close when clicking outside
     modal.addEventListener("click", function (event) {
         if (event.target === modal) {
             closeModal();
         }
     });
   
-    // ---------- Comments ----------
-
+    // comments
     async function loadComments() {
         commentList.innerHTML = "<li class='forum-comment-empty'>Loading comments...</li>";
 
@@ -305,7 +298,7 @@ document.addEventListener("DOMContentLoaded", function () {
             item.classList.add("mine");
         }
 
-        // Head: author, date and (for your own comments) a delete button
+        // author, date and a delete button for your own comments
         const head = document.createElement("div");
         head.className = "forum-comment-head";
 
@@ -337,7 +330,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return item;
     }
 
-    // Character counter (turns red at the 500 limit)
+    // character counter
     function updateCounter() {
         const length = commentInput.value.length;
         commentCounter.textContent = length + " / 500";
@@ -346,7 +339,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     commentInput.addEventListener("input", updateCounter);
 
-    // Post a comment
+    // post a comment
     commentForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
@@ -378,7 +371,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Delete your own comment
+    // delete own comment
     async function deleteComment(commentId, item) {
         if (!confirm("Delete this comment?")) {
             return;
@@ -398,11 +391,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // ---------- Start ----------
-
+    // start
     loadForumPosts();
 
-    // Reload the posts every time the forum tab is opened
+    // reload posts when the forum tab opens
     const forumLink = document.querySelector('.sidebar-link[data-tab="forumTab"]');
     if (forumLink) {
         forumLink.addEventListener("click", loadForumPosts);

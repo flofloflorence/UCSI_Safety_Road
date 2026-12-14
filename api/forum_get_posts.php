@@ -1,12 +1,6 @@
 <?php
-/**
- * UCSI Safety Road - Community Forum Posts
- * Method  : GET  ?sort=newest (default) | top
- * Returns : Every active report (pending approval, assigned, in progress) with its
- *           upvote count, comment count and whether the current user upvoted it.
- * Privacy : The reporter's name, email and user ID are never sent. Posts only say
- *           "is_mine" so the owner can see which posts are theirs.
- */
+// get active forum posts with upvote and comment counts
+// sort: newest (default) or top
 
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../includes/helpers.php';
@@ -16,7 +10,7 @@ requireRoleJson(['user']);
 require_once __DIR__ . '/../config/db_connect.php';
 require_once __DIR__ . '/../includes/forum_helpers.php';
 
-// Only two sort options are allowed, so user input never goes into the SQL.
+// only allow these two sort options
 $sort = filter_input(INPUT_GET, 'sort') === 'top' ? 'top' : 'newest';
 $orderBy = $sort === 'top'
     ? 'upvote_count DESC, r.created_at DESC, r.id DESC'  // most upvoted first, ties -> newest
@@ -24,8 +18,7 @@ $orderBy = $sort === 'top'
 
 $userId = currentUserId();
 
-// Upvote and comment totals are counted once per report with GROUP BY,
-// then joined to each report.
+// count upvotes and comments per report
 $stmt = mysqli_prepare($conn, "
     SELECT r.id, r.user_id, r.description, r.lat, r.lng, r.photo_path, r.status,
            r.admin_remarks, r.created_at, r.updated_at,
