@@ -1,7 +1,5 @@
-/**
- * User portal front-end logic.
- * Used by : user/dashboard.html
- */
+// user portal front-end logic which used by user/dashboard.html 
+
 document.addEventListener("DOMContentLoaded", function () {
     const API_BASE = "../api/";
     const badgeClasses = {
@@ -62,10 +60,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let alertTrigger;
 
-    /**
-     * Shows a custom alert instead of the browser's default alert().
-     * Exposed on window so forum.js can reuse it.
-     */
+    // shows a custom alert instead of the browser's default alert()
+    // exposed on window so forum.js can reuse it
     window.showUploadAlert = function (message, title = "Upload Error", isSuccess = false) {
         if (!uploadAlertModal) return;
         if (!uploadAlertModal.classList.contains("active")) alertTrigger = document.activeElement;
@@ -196,7 +192,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let mapScript;
 
     // The map is supplied by the campus map module. Loading it on demand lets the
-    // dashboard and report history work even when that module is unavailable.
+    // dashboard and report history work even when that module is unavailable
     function showReportMap() {
         const mapContainer = document.getElementById("map").parentElement;
         const showUnavailable = () => {
@@ -261,7 +257,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const latitude = document.getElementById("latitude").value;
             const longitude = document.getElementById("longitude").value;
 
-            // Check required fields before submitting.
+            // Check required fields before submitting
             if (!category) { showUploadAlert("Please select an issue category."); return; }
             if (!description) { showUploadAlert("Please enter the issue description."); return; }
             if (selectedPhotoFiles.length === 0) { showUploadAlert("Please upload at least one photo."); return; }
@@ -450,9 +446,7 @@ document.addEventListener("DOMContentLoaded", function () {
         renderMyReports();
     });
 
-    // ==========================================
-    // 4. SIDEBAR TAB SWITCHING
-    // ==========================================
+    // sidebar tab switching
     const sidebarLinks = document.querySelectorAll(".sidebar-link");
     const tabPanels = document.querySelectorAll(".tab-panel");
 
@@ -488,9 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // ==========================================
-    // 5. LOGOUT CONFIRMATION MODAL
-    // ==========================================
+    // logout confirmation modal
     const openLogoutModal = document.getElementById("openLogoutModal");
     const closeLogoutModal = document.getElementById("closeLogoutModal");
     const logoutModal = document.getElementById("logoutModal");

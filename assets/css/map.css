@@ -1,21 +1,11 @@
-/**
- * UCSI Safety Road - Report Map Styles
- * Purpose: Layout and theme styling for the
- *        interactive issue location map.
- */
 
-/* =========================================
-   Theme Variables
-   ========================================= */
 :root {
   --theme-red: #d32f2f;
   --theme-red-dark: #b71c1c;
   --theme-black: #111111;
 }
 
-/* =========================================
-   Map Container & Section Header
-   ========================================= */
+/* map container and section header */
 .map-section {
   max-width: 700px;
   margin: 20px auto;
@@ -31,9 +21,7 @@
   font-size: 14px;
 }
 
-/* =========================================
-   Map Toolbar Controls (Dropdown & Buttons)
-   ========================================= */
+/* map toolbar controls (dropdown & buttons) */
 .map-actions {
   display: flex;
   flex-wrap: wrap;
@@ -86,9 +74,7 @@
   outline-offset: 2px;
 }
 
-/* =========================================
-   Interactive Map Box & Status Messages
-   ========================================= */
+/* interactive map box and the status messages */
 .map-box {
   border: 1px solid #cbd5e1;
   border-radius: 12px;
@@ -120,9 +106,7 @@
   border-radius: 6px;
 }
 
-/* =========================================
-   Selected GPS Coordinates Card
-   ========================================= */
+/* gps coordinates card */
 .coord-card {
   border: 1px solid var(--theme-black);
   background: #fff;
@@ -163,7 +147,7 @@
   color: #64748b;
 }
 
-/* Gray until a location is chosen, then green */
+/* gray until a location is chosen, then green */
 .coord-value {
   font-family: monospace;
   font-weight: bold;

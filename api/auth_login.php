@@ -1,14 +1,14 @@
 <?php
-
 // verify the credentials against the database, start a role-based session and redirect to the correct portal
 // when the user ticks the rmb email box and logs in, this file saves their email in a cookie
 
-require_once __DIR__ . "/../includes/session_config.php"; // session start
+// include required config files (session and database) and helper functions
+require_once __DIR__ . "/../includes/session_config.php"; // start session
 require_once __DIR__ . "/../config/db_connect.php";
 require_once __DIR__ . "/../includes/helpers.php";
 require_once __DIR__ . "/../includes/validation.php";
 
-// Security purpose: Restrict direct browser GET access
+// restrict direct browser GET access (only accept POST requests)
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     redirectTo("../login.html");
 }
@@ -30,7 +30,7 @@ if ($validationError !== null) {
     redirectTo("../login.html?error=" . $validationError);
 }
 
-// Security purpose: Prepared Statement prevents SQL Injection
+// prepared statement prevents SQL Injection
 $stmt = mysqli_prepare($conn, "SELECT id, email, password_hash, username, role FROM users WHERE email = ? LIMIT 1");
 
 if (!$stmt) {
@@ -44,24 +44,28 @@ $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 mysqli_stmt_close($stmt);
 mysqli_close($conn);
 
-// Security purpose: Verify the bcrypt hash
+// verify the bcrypt hash
 if ($user && password_verify($password, $user["password_hash"])) {
 
-    // Security purpose: New session ID prevents Session Fixation attacks
+    // new session ID prevents Session Fixation attacks
     session_regenerate_id(true);
+
+    // start the 30-min idle timer and clear any old expired note
+    unset($_SESSION["session_expired"]);
+    $_SESSION["last_activity"] = time();
 
     $_SESSION["user_id"]  = (int)$user["id"];
     $_SESSION["username"] = $user["username"];
     $_SESSION["email"]    = $user["email"];
     $_SESSION["role"]     = strtolower(trim($user["role"]));
 
-    // COOKIE: Remember my email checkbox
+    // remember my email cookie checkbox
     if (isset($_POST["remember"])) {
-        // Ticked: keep the email for 30 days (86400 seconds = 1 day).
-        // httponly = true: JavaScript cannot read it; only PHP reads it via $_COOKIE.
+        // ticked: keep the email for 30 days (86400 seconds = 1 day)
+        // httponly = true: JavaScript cannot read it; only PHP reads it via $_COOKIE
         setcookie(REMEMBER_EMAIL_COOKIE, $user["email"], time() + (86400 * REMEMBER_EMAIL_DAYS), "/", "", false, true);
     } elseif (isset($_COOKIE[REMEMBER_EMAIL_COOKIE])) {
-        // Not ticked: delete an old cookie by giving it an expiry date in the past
+        // not ticked: delete an old cookie by giving it an expiry date in the past
         setcookie(REMEMBER_EMAIL_COOKIE, "", time() - 3600, "/", "", false, true);
     }
 
@@ -76,5 +80,5 @@ if (!$user) {
     redirectTo('../login.html?error=email_not_registered');
 }
 
-// Email exists but the password is wrong
+// email exists but the password is wrong
 redirectTo('../login.html?error=invalid_credentials');

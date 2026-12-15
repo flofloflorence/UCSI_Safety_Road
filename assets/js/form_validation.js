@@ -17,7 +17,6 @@ function normalizeName(value) {
     return value.trim().replace(/\s+/g, " ");
 }
 
-// Rules for each page: field id -> { test, message }
 const VALIDATION_RULES = {
     // register page
     register: {
@@ -81,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const submitButton = form.querySelector('button[type="submit"]');
     const touched = {};   // fields the user has edited: only these show red text
 
-    // Enable the submit button only when EVERY field is valid
+    // enable the submit button only when EVERY field is valid
     function updateSubmitButton() {
         const allValid = Object.keys(rules).every(function (fieldId) {
             return validateField(fieldId, rules[fieldId], false);
@@ -90,12 +89,12 @@ document.addEventListener("DOMContentLoaded", function () {
         return allValid;
     }
 
-    // Check a field the user has edited, then refresh the button
+    // eheck a field the user has edited, then refresh the button
     function handleFieldEvent(fieldId) {
         touched[fieldId] = true;
         validateField(fieldId, rules[fieldId], true);
 
-        // Changing the password must re-check "Confirm Password" too
+        // changing the password must re-check "Confirm Password" too
         if (fieldId === "password" && rules.confirm_password && touched.confirm_password) {
             validateField("confirm_password", rules.confirm_password, true);
         }
@@ -117,9 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        // 'input' = every keystroke: NO new red text while typing, only
-        //  - remove an old message as soon as the value becomes valid
-        //  - keep the submit button enabled/disabled correctly
+        //  remove an old message as soon as the value becomes valid
         input.addEventListener("input", function () {
             if (input.classList.contains("input-invalid") && rules[fieldId].test(input.value)) {
                 validateField(fieldId, rules[fieldId], true);
@@ -128,7 +125,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Tidy the name field when the user leaves it, so they see the cleaned value
+    // tidy the name field when the user leaves it, so they see the cleaned value
     const nameInput = document.getElementById("username");
     if (nameInput) {
         nameInput.addEventListener("blur", function () {
@@ -136,8 +133,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Start with the button disabled; re-check after browser autofill, which may fill
-    // fields without firing events (Chrome only reveals autofilled values after a click/key)
     updateSubmitButton();
     window.addEventListener("load", updateSubmitButton);
     ["click", "keydown"].forEach(function (eventName) {
@@ -146,7 +141,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Safety net on submit (e.g. the button was re-enabled with developer tools)
     form.addEventListener("submit", function (event) {
         if (nameInput) {
             nameInput.value = normalizeName(nameInput.value);  // send the cleaned name

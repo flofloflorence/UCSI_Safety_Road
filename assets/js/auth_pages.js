@@ -1,6 +1,7 @@
 // manage authentication in login and register pages
 
 document.addEventListener("DOMContentLoaded", async function() {
+    // DOMContentLoaded - event listener to ensure functions run after HTML doc finish loaded
     const page = document.body.dataset.page;
     const params = new URLSearchParams(window.location.search);
 
@@ -9,7 +10,8 @@ document.addEventListener("DOMContentLoaded", async function() {
             error: {
                 unauthorized: "Access denied. Please check your email and password.",
                 missing: "Please enter your email and password.",
-                invalid_email: "Please use your UCSI email address (e.g. xxx@ucsiuniversity.edu.my)."
+                invalid_email: "Please use your UCSI email address (e.g. xxx@ucsiuniversity.edu.my).",
+                session_expired: "Your session expired after 30 minutes of inactivity. Please log in again."
             },
             status: {
                 loggedout: "You have successfully signed out.",
@@ -38,7 +40,7 @@ document.addEventListener("DOMContentLoaded", async function() {
         } 
     }
 
-    // COOKIE CHECK: without cookies PHP cannot keep the user logged in (no PHPSESSID)
+    // check cookie - without cookies PHP cannot keep the user logged in (no PHPSESSID)
     if ((page === "login" || page === "register") && !navigator.cookieEnabled) {
         showMessage("error-message", "Cookies are disabled in your browser. Please enable cookies to log in.");
     }
@@ -51,12 +53,9 @@ document.addEventListener("DOMContentLoaded", async function() {
     const failedLogin = page === "login" && Boolean(loginAlerts[params.get("error")]);
 
     if (failedLogin) {
-        // Failed login: alert box -> OK -> empty form ready for another try.
-        // The same message is used for "wrong password" and "no such email" (prevents account enumeration).
         const alertText = loginAlerts[params.get("error")];
-        window.history.replaceState(null, "", "login.html");   // a page refresh will not alert again
+        window.history.replaceState(null, "", "login.html");   
         window.alert(alertText);
-        document.getElementById("email").value = "";
         document.getElementById("password").value = "";
         document.getElementById("email").focus();
 
@@ -65,9 +64,7 @@ document.addEventListener("DOMContentLoaded", async function() {
         showMessage("success-message", messages[page].status[params.get("status")]);
     }
 
-    // COOKIE: "Remember my email" - ask PHP for the saved email ($_COOKIE) and pre-fill it.
-    // Skipped after a failed login, where the form is cleared on purpose.
-    if (page === "login" && !failedLogin) {
+    if (page === "login") {
         try {
             const response = await fetch("api/remember_email.php", { cache: "no-store" });
             const data = await response.json();
@@ -84,13 +81,22 @@ document.addEventListener("DOMContentLoaded", async function() {
         }
     }
 
-    // Session check: logged-in users skip the login/register pages
+    // check session - logged-in users skip the login/register pages
     let session = { loggedIn: false };
     try {
         const response = await fetch("api/session.php", { cache: "no-store" });
         session = await response.json();
     } catch (error) {
         console.error("Session check failed:", error);
+    }
+
+    // logged out automatically after 30 minutes without activity
+    if (!session.loggedIn && session.expired) {
+        if (page === "index") {
+            window.location.replace("login.html?error=session_expired");
+            return;
+        }
+        showMessage("error-message", messages.login.error.session_expired);
     }
 
     if (session.loggedIn) {

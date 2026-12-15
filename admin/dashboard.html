@@ -1,3 +1,4 @@
+<!-- admin main dashboard -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,22 +7,20 @@
 
     <title>Admin Dashboard - UCSI Road Safety</title>
 
-    <!-- Google Fonts -->
+    <!-- import external fonts from google -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome Icons -->
+    <!-- import icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <!-- Existing CSS Files -->
+    <!-- import css files -->
     <link rel="stylesheet" href="../assets/css/common.css">
-    <link rel="stylesheet" href="../assets/css/admin.css?">
-
+    <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 
 <body class="auth-pending admin-portal">
 
-    
-<!-- Admin Top Navigation Bar -->
+    <!-- admin top navigation bar -->
     <header class="admin-navbar">
 
         <div class="admin-brand">
@@ -68,7 +67,7 @@
     </header>
 
 
-    <!-- Main Content -->
+    <!-- main dashboard content -->
     <main class="main-content">
 
         <header class="admin-welcome">
@@ -82,7 +81,7 @@
 
         </header>
 
-        <!-- Dashboard Statistics -->
+        <!-- dashboard statistics (report status summary) -->
         <section class="dashboard-stats">
 
             <div class="card stat-card">
@@ -117,7 +116,7 @@
 
         </section>
 
-        <!-- Active Tasks -->
+        <!-- active tasks -->
         <section class="card">
 
             <div class="card-header">
@@ -131,7 +130,7 @@
                 </button>
             </div>
 
-            <!-- Status filter: hidden on the Dashboard (active tasks only),
+            <!-- status filter: hidden on the Dashboard (active tasks only),
                  shown by admin_dashboard.js on the Report Status tab (?view=all) -->
             <div class="dashboard-filter" id="statusFilterBox" hidden>
                 <label for="statusFilter" class="form-label">
@@ -152,7 +151,7 @@
                 Loading reports...
             </p>
 
-            <!-- Report Table -->
+            <!-- report table -->
             <div class="table-wrapper">
 
                 <table>
@@ -179,7 +178,7 @@
     </main>
 
 
-    <!-- Report Details Dialog -->
+    <!-- report details dialog -->
     <dialog id="reportDetailsDialog"
             class="admin-details-dialog">
 
@@ -250,7 +249,7 @@
                 class="details-history"></p>
             </section>
 
-            <!-- Contractor Assignment -->
+            <!-- contractor assignment -->
             <section class="details-section">
 
                 <h3>Contractors</h3>
@@ -294,7 +293,7 @@
             </section>
 
 
-            <!-- Report Status Management -->
+            <!-- report status management -->
             <section class="details-section"
                     id="statusActionSection" hidden>
 
@@ -352,7 +351,7 @@
 
             </section>
 
-            <!-- Completed Repair Evidence -->
+            <!-- completed repair evidence -->
             <section class="details-section"
                     id="completedRepairSection" hidden>
 
@@ -375,7 +374,7 @@
 
     </dialog>
 
-<!-- Logout Confirmation Modal -->
+    <!-- logout confirmation modal -->
     <div class="logout-modal-overlay" id="logoutModal">
         <div class="logout-modal-box">
             <div class="logout-modal-icon">!</div>
@@ -396,7 +395,15 @@
         </div>
     </div>
 
+    <!-- javascript -->
+
+    <!-- session -->
+    <script src="../assets/js/session_timeout.js"></script>
+
+    <!-- admin dashboard management -->
     <script src="../assets/js/admin_dashboard.js"></script>
+
+    <!-- logout function -->
     <script src="../assets/js/admin_logout.js"></script>
 </body>
 </html>
