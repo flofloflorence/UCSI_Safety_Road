@@ -122,7 +122,7 @@ CREATE TABLE `reports` (
 
 -- ----------------------------------------------------------------------------
 -- 5. report_company: M:M link between reports and contractors
--- Composite primary key prevents the same contractor being linked twice.
+-- Composite primary key prevents the same contractor being linked to a report twice.
 -- ----------------------------------------------------------------------------
 CREATE TABLE `report_company` (
   `report_id`  INT(11) NOT NULL COMMENT 'Report assigned.',
