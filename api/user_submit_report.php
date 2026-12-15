@@ -1,16 +1,12 @@
 <?php
-/**
- * Saves a signed-in user's road report and photo evidence.
- */
+// Saves a signed-in user's road report and photo evidence.
 
-// Load authentication and helper functions.
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../includes/helpers.php';
 
-// Only signed-in users can submit reports through this endpoint.
+// Only signed-in users can submit reports.
 requireRoleJson(['user']);
 
-// Ensure the request uses POST.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Allow: POST');
     jsonResponse(405, ['success' => false, 'message' => 'Method not allowed. Use POST.']);
@@ -36,7 +32,7 @@ if (!is_float($lat) || !is_float($lng) || $lat < -90 || $lat > 90 || $lng < -180
     jsonResponse(400, ['success' => false, 'message' => 'Select a valid location on the map.']);
 }
 
-// Load functions for checking the campus reporting area.
+
 require_once __DIR__ . '/../includes/geo.php';
 
 // Only allow reports submitted within the UCSI campus area.
@@ -65,7 +61,6 @@ $validatedPhotos = [];
 foreach ($temporaryFiles as $index => $path) {
     $number = count($validatedPhotos) + 1;
     $size = $photos['size'][$index] ?? 0;
-    // Check for upload errors and ensure the file is a genuine uploaded file.
     if (($photos['error'][$index] ?? null) !== UPLOAD_ERR_OK || !is_string($path) || !is_uploaded_file($path)) {
         jsonResponse(400, ['success' => false, 'message' => "Photo $number could not be uploaded."]);
     }
@@ -78,7 +73,6 @@ foreach ($temporaryFiles as $index => $path) {
     if ($extension === null) {
         jsonResponse(400, ['success' => false, 'message' => "Photo $number must be a JPG, PNG, GIF, or WebP image."]);
     }
-    // Store the validated temporary file path and extension.
     $validatedPhotos[] = ['path' => $path, 'extension' => $extension];
 }
 
@@ -96,9 +90,10 @@ if (!mysqli_stmt_execute($categoryStmt) || !mysqli_stmt_store_result($categorySt
     error_log('Loading report category: ' . mysqli_stmt_error($categoryStmt));
     jsonResponse(500, ['success' => false, 'message' => 'Could not verify the selected category.']);
 }
+// Check whether the selected category was found in the database.
 $categoryExists = mysqli_stmt_num_rows($categoryStmt) > 0;
 mysqli_stmt_close($categoryStmt);
-// Stop submission if the category does not exist.
+
 if (!$categoryExists) {
     jsonResponse(400, ['success' => false, 'message' => 'Select a valid issue category.']);
 }
@@ -115,43 +110,37 @@ if (!$reportStmt) {
 
 // Set the directory where uploaded photos will be stored.
 $uploadDirectory = __DIR__ . '/../assets/uploads/';
-// Create the upload directory if it does not exist.
+
 if (!is_dir($uploadDirectory) && !@mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
     jsonResponse(500, ['success' => false, 'message' => 'Could not prepare photo storage.']);
 }
 
-// Get the current user's ID and prepare an array to track saved photos.
+
 $userId = currentUserId();
 $savedPhotos = [];
 try {
     // Move each validated photo into the upload directory.
     foreach ($validatedPhotos as $photo) {
-        // Generate a unique filename to avoid overwriting existing photos.
         $filename = 'report_' . $userId . '_' . bin2hex(random_bytes(12)) . '.' . $photo['extension'];
         if (!@move_uploaded_file($photo['path'], $uploadDirectory . $filename)) {
             throw new RuntimeException('Could not move a report photo to storage.');
         }
-        // Keep track of successfully saved photos.
         $savedPhotos[] = $filename;
     }
 
-    // Combine all photo paths into one comma-separated database value.
     $photoPaths = implode(',', array_map(fn($filename) => 'assets/uploads/' . $filename, $savedPhotos));
-    // Bind the report details and execute the INSERT statement.
+
     mysqli_stmt_bind_param($reportStmt, 'iissdd', $userId, $categoryId, $description, $photoPaths, $lat, $lng);
     if (!mysqli_stmt_execute($reportStmt)) {
         throw new RuntimeException(mysqli_stmt_error($reportStmt));
     }
-    // Retrieve the ID of the newly created report.
     $reportId = mysqli_insert_id($conn);
 } catch (Exception $error) {
-    // Remove this request's photos if their report could not be saved.
     foreach ($savedPhotos as $filename) {
         if (!@unlink($uploadDirectory . $filename)) {
             error_log('Could not remove an unsaved report photo: ' . $filename);
         }
     }
-    // Record the error for debugging and return a failure response.
     error_log('Submitting a report: ' . $error->getMessage());
     jsonResponse(500, ['success' => false, 'message' => 'Could not save the report or its photos.']);
 }
@@ -159,5 +148,4 @@ try {
 // Close the database statement and connection.
 mysqli_stmt_close($reportStmt);
 mysqli_close($conn);
-// Return a success response with the newly created report ID.
 jsonResponse(201, ['success' => true, 'message' => 'Report submitted successfully!', 'report_id' => $reportId]);

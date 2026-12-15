@@ -1,13 +1,6 @@
 "use strict";
 
-/**
- * UCSI Safety Road - Report map
- * Purpose : Let the user pick a road issue location inside the UCSI campus
- *           reporting areas and write it into the hidden lat/lng fields.
- * Needs   : Leaflet (global L) and an element with id="map".
- * Uses    : reportForm, latitude, longitude, latitudeDisplay, longitudeDisplay,
- *           zoneSelect, recenterBtn, clearPinBtn (skipped if missing).
- */
+//Let the user pick a road issue location inside the UCSI campus reporting areas.
 
 // =========================================
 // Configuration
@@ -36,7 +29,6 @@ if (!mapElement) {
     throw new Error('Leaflet initialization failed: element with id="map" was not found.');
 }
 
-// Status message created under the map box.
 const mapStatus = document.createElement("p");
 mapStatus.id = "mapStatus";
 mapStatus.className = "map-status info";
@@ -74,7 +66,6 @@ const satelliteLayer = L.tileLayer(
     { maxNativeZoom: 18, maxZoom: 20, attribution: "Tiles &copy; Esri" }
 );
 
-// Display the street map by default.
 streetLayer.addTo(map);
 
 // Add a layer control so users can switch between street and satellite views.
@@ -87,12 +78,12 @@ L.control.layers(
 // =========================================
 // State
 // =========================================
-let selectedMarker = null;   // Store the currently selected marker.
-let campusGeoJSON  = null;   // Store the downloaded campus GeoJSON data.
-let campusLayer    = null;   // Store the Leaflet layer containing campus boundaries.
-let addressRequest = 0;      // ignore out-of-date address replies.
+let selectedMarker = null;   // Store currently selected marker.
+let campusGeoJSON  = null;   // Store downloaded campus GeoJSON data.
+let campusLayer    = null;   // Store Leaflet layer containing campus boundaries.
+let addressRequest = 0;      // Track address requests to ignore older responses.
 let campusBounds   = null;   // Store the boundaries of the campus areas.
-let hasFittedOnce  = false;  // Check whether the map has fitted the campus boundary into view.
+let hasFittedOnce  = false;  // Track whether the map has already adjusted to show the campus boundary.
 
 // =========================================
 // Load Campus Boundary
@@ -101,9 +92,7 @@ let hasFittedOnce  = false;  // Check whether the map has fitted the campus boun
 // Function to load the campus boundary from the GeoJSON file.
 async function loadCampusBoundary() {
     try {
-        // Request the GeoJSON file from the specified path.
         const response = await fetch(CAMPUS_GEOJSON_URL, { cache: "no-store" });
-        // Display the response status in the browser console for debugging.
         console.log("Campus GeoJSON response:", response.status, CAMPUS_GEOJSON_URL);
 
         // Check whether the file was loaded successfully.
@@ -111,7 +100,6 @@ async function loadCampusBoundary() {
             throw new Error(`Unable to load GeoJSON. HTTP status: ${response.status}`);
         }
 
-        // Convert the response into JavaScript data.
         const data = await response.json();
         // Check that the data is a FeatureCollection with at least one feature.
         if (data.type !== "FeatureCollection" ||
@@ -120,13 +108,11 @@ async function loadCampusBoundary() {
             throw new Error("The GeoJSON file does not contain valid polygon features.");
         }
 
-        // Store the campus boundary data for location validation.
         campusGeoJSON = data;
 
         // Convert the GeoJSON data into a Leaflet map layer.
         campusLayer = L.geoJSON(campusGeoJSON, {
             interactive: true,
-            // Set the appearance of the campus boundary.
             style: () => ({
                 color: "#15803d",
                 weight: 4,
@@ -134,7 +120,7 @@ async function loadCampusBoundary() {
                 fillColor: "#22c55e",
                 fillOpacity: 0.25
             }),
-            // Add a tooltip showing the name of each campus area.
+
             onEachFeature: function (feature, layer) {
                 layer.bindTooltip(
                     feature.properties?.name || "UCSI Campus Allowed Reporting Area",
@@ -143,21 +129,19 @@ async function loadCampusBoundary() {
             }
         }).addTo(map);
 
-        // Populate the "Jump to Area" dropdown from the GeoJSON features.
+        // Add the campus areas to the "Jump to Area" dropdown.
         if (zoneSelect) {
             zoneSelect.innerHTML = '<option value="all">Full Campus View</option>';
-            // Loop through each campus area.
+            // Go through each campus area and create a dropdown option.
             campusLayer.getLayers().forEach(function (layer, index) {
-                const name = layer.feature?.properties?.name || `Campus Area ${index + 1}`;   // Get the area name or generate a default name.
-                // Create a new dropdown option.
+                const name = layer.feature?.properties?.name || `Campus Area ${index + 1}`;
                 const option = document.createElement("option");
                 option.value = String(index);
                 option.textContent = name;
-                zoneSelect.appendChild(option);  // Add the option into the dropdown.
+                zoneSelect.appendChild(option);
             });
         }
 
-        // Remove the keyboard-focus outline on the polygons (tooltip still works).
         campusLayer.eachLayer(function (layer) {
             const el = layer.getElement();
             if (el) {
@@ -166,7 +150,6 @@ async function loadCampusBoundary() {
             }
         });
 
-        // Calculate the overall boundaries of the campus areas.
         campusBounds = campusLayer.getBounds();
         // Adjust the map to display all campus reporting areas.
         if (campusBounds.isValid()) {
@@ -174,13 +157,13 @@ async function loadCampusBoundary() {
                 map.fitBounds(campusBounds, { padding: [25, 25], maxZoom: 18 });
                 hasFittedOnce = true;
             }
-            map.setMaxBounds(campusBounds.pad(0.7));  // Restrict map movement to an area around the campus.
+            map.setMaxBounds(campusBounds.pad(0.7));
         }
 
         // Inform the user that the campus boundary has loaded successfully.
         showMapStatus("Campus boundary loaded. Select a location inside any green area.", "info");
     } catch (error) {
-        // Display the error in the browser console.
+        // Display error
         console.error("Campus boundary loading error:", error);
         campusGeoJSON = null;  // Reset the campus data if loading fails.
         // Show an error message to the user.
@@ -200,20 +183,17 @@ function pointInsideRing(latitude, longitude, ring) {
     let inside = false;
     // Loop through every edge of the polygon.
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-        // Get the current and previous polygon coordinates.
-        // GeoJSON coordinates are stored as [longitude, latitude].
         const [xi, yi] = ring[i];
         const [xj, yj] = ring[j];
-        // Check whether a horizontal line from the selected point crosses the current polygon edge.
         if ((yi > latitude) !== (yj > latitude) &&
             longitude < (xj - xi) * (latitude - yi) / (yj - yi) + xi) {
-            inside = !inside;  // Change the inside status whenever an edge is crossed.
+            inside = !inside; 
         }
     }
-    return inside;  // Return true if the point is inside the polygon ring.
+    return inside;
 }
 
-// A Polygon contains an outer boundary and may also contain holes.
+// Check if the point is inside the polygon but not inside any holes.
 function pointInsideGeoJSONPolygon(latitude, longitude, polygon) {
     if (!Array.isArray(polygon) || polygon.length === 0) return false;                    // Return false if the polygon data is empty or invalid.
     if (!pointInsideRing(latitude, longitude, polygon[0])) return false;                  // First, check whether the point is inside the outer boundary.
@@ -222,21 +202,19 @@ function pointInsideGeoJSONPolygon(latitude, longitude, polygon) {
 
 // Check whether the selected location is inside any permitted campus area.
 function isInsideCampus(latitude, longitude) {
-    // Return false if the campus GeoJSON has not been loaded.
     if (!campusGeoJSON || !Array.isArray(campusGeoJSON.features)) return false;
 
-    // Check each feature in the GeoJSON file.
     return campusGeoJSON.features.some(function (feature) {
         const g = feature.geometry;
-        if (!g || !g.type || !g.coordinates) return false;  // Ignore invalid geometry data.
-        if (g.type === "Polygon") {                         // Check normal Polygon geometry. 
+        if (!g || !g.type || !g.coordinates) return false;
+        if (g.type === "Polygon") {
             return pointInsideGeoJSONPolygon(latitude, longitude, g.coordinates);
         }
-        // Check MultiPolygon geometry, which contains multiple polygons.
+
         if (g.type === "MultiPolygon") {
             return g.coordinates.some(p => pointInsideGeoJSONPolygon(latitude, longitude, p));
         }
-        return false;  // Return false for unsupported geometry types.
+        return false;
     });
 }
 
@@ -246,7 +224,7 @@ function isInsideCampus(latitude, longitude) {
 
 // Function to place a marker at the selected location.
 function placeMarker(latitude, longitude) {
-    if (selectedMarker !== null) map.removeLayer(selectedMarker);   // Remove the previous marker if one already exists.
+    if (selectedMarker !== null) map.removeLayer(selectedMarker);
 
     // Create a new marker using the selected latitude and longitude.
     selectedMarker = L.marker([latitude, longitude], {
@@ -265,13 +243,10 @@ function updateCoordinateFields(latitude, longitude) {
     // Convert latitude and longitude into six decimal places.
     const lat = latitude.toFixed(6);
     const lng = longitude.toFixed(6);
-    // Save the coordinates into the hidden form input fields.
     if (latitudeInput)    latitudeInput.value    = lat;
     if (longitudeInput)   longitudeInput.value   = lng;
-    // Display the selected coordinates on the webpage.
     if (latitudeDisplay)  latitudeDisplay.textContent  = lat;
     if (longitudeDisplay) longitudeDisplay.textContent = lng;
-    // Add a CSS class to highlight the selected coordinates.
     if (latitudeDisplay)  latitudeDisplay.classList.add("selected");
     if (longitudeDisplay) longitudeDisplay.classList.add("selected");
 }
@@ -283,16 +258,14 @@ function resetMapSelection() {
         map.removeLayer(selectedMarker);
         selectedMarker = null;
     }
-    // Clear the hidden coordinate input fields.
+
     if (latitudeInput)    latitudeInput.value    = "";
     if (longitudeInput)   longitudeInput.value   = "";
-    // Reset the displayed coordinates.
     if (latitudeDisplay)  latitudeDisplay.textContent  = "Not selected";
     if (longitudeDisplay) longitudeDisplay.textContent = "Not selected";
-    // Remove the highlighting CSS class.
     if (latitudeDisplay)  latitudeDisplay.classList.remove("selected");
     if (longitudeDisplay) longitudeDisplay.classList.remove("selected");
-    addressRequest++;      // Ignore the reply from any pending address lookup.
+    addressRequest++;
     showMapStatus("Select a location inside any green campus area.", "info");
 }
 
@@ -302,7 +275,7 @@ function resetMapSelection() {
 
 // Function to retrieve the address using latitude and longitude.
 async function getAddress(latitude, longitude) {
-    // Build the Nominatim reverse geocoding API URL.
+    // Prepare the API URL to find the address from the selected coordinates.
     const url = "https://nominatim.openstreetmap.org/reverse" +
         "?format=jsonv2" +
         `&lat=${encodeURIComponent(latitude)}` +
@@ -311,12 +284,10 @@ async function getAddress(latitude, longitude) {
 
     // Send a request to the Nominatim API.    
     const response = await fetch(url, { headers: { "Accept": "application/json" } });
-    // Check whether the address request was successful.
     if (!response.ok) throw new Error(`Address request failed with status ${response.status}.`);
 
     // Convert the API response into JavaScript data.
     const data = await response.json();
-    // Return the readable address if one is available.
     return (typeof data.display_name === "string" && data.display_name.trim() !== "")
         ? data.display_name.trim()
         : null;
@@ -336,7 +307,6 @@ async function chooseLocation(latitude, longitude, latlngForPopup) {
 
     // Check whether the selected location is inside the campus.
     if (!isInsideCampus(latitude, longitude)) {
-        // Display an error message if the location is outside the allowed area.
         showMapStatus(
             "Invalid location. Please select a location inside one of the green campus areas.",
             "error"
@@ -350,18 +320,16 @@ async function chooseLocation(latitude, longitude, latlngForPopup) {
         return false;
     }
 
-    placeMarker(latitude, longitude);              // Place a marker at the valid selected location.
-    updateCoordinateFields(latitude, longitude);   // Save the selected latitude and longitude into the form.
+    placeMarker(latitude, longitude);
+    updateCoordinateFields(latitude, longitude);
 
-    showMapStatus("Valid campus location selected. Retrieving its address...", "success");   // Inform the user that the address is being retrieved.
+    showMapStatus("Valid campus location selected. Retrieving its address...", "success");
 
-    // Generate a new request number for this address lookup.
     const myRequest = ++addressRequest;
 
     try {
-        const address = await getAddress(latitude, longitude);   // Retrieve the readable address from Nominatim.
-        if (myRequest !== addressRequest) return true;           // Ignore the response if the user has selected another location.
-        // Display the retrieved address or an alternative success message.
+        const address = await getAddress(latitude, longitude);
+        if (myRequest !== addressRequest) return true;
         showMapStatus(
             address
                 ? `Selected location: ${address}.`
@@ -370,31 +338,27 @@ async function chooseLocation(latitude, longitude, latlngForPopup) {
             "success"
         );
     } catch (error) {
-        console.error("Reverse geocoding error:", error);   // Display the reverse geocoding error in the browser console.
+        console.error("Reverse geocoding error:", error);
         // Ignore outdated requests.
         if (myRequest !== addressRequest) return true;
-        // Inform the user that the coordinates were saved even though the address service is unavailable.
         showMapStatus(
             "Valid location selected. The address service is unavailable, " +
             "but the coordinates were saved.",
             "success"
         );
     }
-    return true;   // Return true because the selected campus location was accepted.
+    return true;
 }
 
 map.on("click", function (event) {
-    // Get the latitude and longitude of the clicked location.
-    // Pass the coordinates to chooseLocation() for campus boundary validation.
     chooseLocation(event.latlng.lat, event.latlng.lng, event.latlng);
 });
 
 map.on("resize", function () {
-    // Check whether the map has not fitted the campus boundary yet, the campus boundary is available, and the map has a valid width.
+    // Adjust the map to show the campus boundary if it has not been fitted yet.
     if (!hasFittedOnce && campusBounds && campusBounds.isValid() && map.getSize().x > 0) {
-        // Adjust the map to display the full campus boundary.
         map.fitBounds(campusBounds, { padding: [25, 25], maxZoom: 18 });
-        hasFittedOnce = true;   // Record that the campus boundary has been fitted into view.
+        hasFittedOnce = true;
     }
 });
 
@@ -404,19 +368,16 @@ map.on("resize", function () {
 
 // Check whether the area dropdown exists.
 if (zoneSelect) {
-    // Listen for changes when the user selects an area.
     zoneSelect.addEventListener("change", function () {
-        if (!campusLayer) return;     // Stop if the campus boundary layer has not loaded.
-        if (this.value === "all") {   // Check whether the user selected the Full Campus View option.
-            // Display all campus reporting areas.
+        if (!campusLayer) return;
+        if (this.value === "all") {
             if (campusBounds && campusBounds.isValid()) {
                 map.flyToBounds(campusBounds, { padding: [25, 25], maxZoom: 18 });
             }
             return;
         }
-        const layers = campusLayer.getLayers();     // Get all campus area layers.
-        const chosen = layers[Number(this.value)];  // Get the selected area using its dropdown index.
-        // Zoom into the selected campus area if it exists.
+        const layers = campusLayer.getLayers();
+        const chosen = layers[Number(this.value)];
         if (chosen && chosen.getBounds) {
             map.flyToBounds(chosen.getBounds(), { padding: [20, 20], maxZoom: 19 });
         }
@@ -425,20 +386,18 @@ if (zoneSelect) {
 
 // Check whether the recenter button exists.
 if (recenterButton) {
-    // Listen for clicks on the recenter button.
     recenterButton.addEventListener("click", function () {
-        // Return the map view to show all campus reporting areas.
         if (campusBounds && campusBounds.isValid()) {
             map.flyToBounds(campusBounds, { padding: [25, 25], maxZoom: 18 });
         }
-        if (zoneSelect) zoneSelect.value = "all";  // Reset the dropdown to Full Campus View.
+        if (zoneSelect) zoneSelect.value = "all";
     });
 }
 
 // Check whether the clear pin button exists.
 if (clearPinButton) {
-    clearPinButton.addEventListener("click", function () {  // Listen for clicks on the clear pin button.
-        resetMapSelection();                                // Remove the selected marker and clear the coordinates.
+    clearPinButton.addEventListener("click", function () {
+        resetMapSelection();
     });
 }
 
@@ -448,12 +407,12 @@ if (clearPinButton) {
 
 // Check whether the report form exists.
 if (reportForm) {
-    reportForm.addEventListener("reset", function () {     // Listen for the form reset event.
-        window.setTimeout(resetMapSelection, 0);           // Clear the map selection after the browser resets the form fields.
+    reportForm.addEventListener("reset", function () {
+        window.setTimeout(resetMapSelection, 0);
     });
 }
 
 // =========================================
-// Start
+// Start loading the UCSI campus boundary GeoJSON file.
 // =========================================
-loadCampusBoundary();  // Start loading the UCSI campus boundary GeoJSON file.
+loadCampusBoundary();
