@@ -1,7 +1,5 @@
-
-// Admin Logout Confirmation Modal
+// Admin logout confirmation
 document.addEventListener("DOMContentLoaded", function () {
-
     const openLogoutModal = document.getElementById("openLogoutModal");
     const closeLogoutModal = document.getElementById("closeLogoutModal");
     const logoutModal = document.getElementById("logoutModal");
@@ -10,14 +8,14 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Open logout confirmation modal
+    // Open logout modal
     openLogoutModal.addEventListener("click", function (event) {
         event.preventDefault();
         logoutModal.classList.add("active");
         closeLogoutModal.focus();
     });
 
-    // Close logout confirmation modal
+    // Hide logout modal
     function hideLogoutModal() {
         logoutModal.classList.remove("active");
         openLogoutModal.focus();
@@ -26,19 +24,17 @@ document.addEventListener("DOMContentLoaded", function () {
     // Cancel logout
     closeLogoutModal.addEventListener("click", hideLogoutModal);
 
-    // Close modal when clicking outside
+    // Close when clicking outside the modal
     logoutModal.addEventListener("click", function (event) {
         if (event.target === logoutModal) {
             hideLogoutModal();
         }
     });
 
-    // Close modal when pressing Escape
+    // Close using Escape key
     document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" &&
-            logoutModal.classList.contains("active")) {
+        if (event.key === "Escape" && logoutModal.classList.contains("active")) {
             hideLogoutModal();
         }
     });
-
 });

@@ -1,13 +1,6 @@
-
-/* ==========================================================================
-   UCSI Road Safety - Admin Portal Styles (load AFTER common.css)
-   Theme colours come from common.css (--brand-red, --brand-accent ...).
-  1.  Features: 
-   - CSS Variables for Auto Light/Dark Mode (prefers-color-scheme)
-   - Flexbox & CSS Grid for Responsive Layouts
-   ========================================================================== */
+/* Admin portal styles (load after common.css) */
 :root {
-    /* LIGHT THEME (DEFAULT) */
+    /* Light theme */
     --bg-body: #f1f5f9;
     --sidebar-bg: #ffffff;
     --sidebar-border: #e2e8f0;
@@ -15,20 +8,18 @@
     --sidebar-hover: #f8fafc;
     --sidebar-active: var(--brand-red);
     --sidebar-active-text: #ffffff;
-
-    --primary: var(--brand-red);           /* theme colour (common.css) */
+    --primary: var(--brand-red);           /* Theme colour from common.css */
     --primary-hover: var(--brand-red-dark);
-    --primary-accent: var(--brand-accent); /* theme-coloured text */
+    --primary-accent: var(--brand-accent);
     --text-dark: #1e293b;
     --text-muted: #64748b;
     --card-bg: #ffffff;
     --border-light: #e2e8f0;
-
     --table-head-bg: #f8fafc;
     --table-hover: #f8fafc;
     --input-bg: #ffffff;
 
-    /* Modal / Audit Colors */
+    /* Modal and history colours */
     --audit-bg: #fffbeb;
     --audit-border: #fef3c7;
     --audit-title: #92400e;
@@ -39,7 +30,7 @@
     --repair-border: #86efac;
     --repair-title: #166534;
 
-    /* Colours for shared components in common.css (logout modal) */
+    /* Shared component colours */
     --surface: var(--card-bg);
     --surface-text: var(--text-dark);
     --surface-muted: var(--input-bg);
@@ -48,7 +39,7 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        /* DARK THEME */
+        /* Dark theme */
         --bg-body: #0b0f19;
         --sidebar-bg: #0f172a;
         --sidebar-border: rgba(255, 255, 255, 0.05);
@@ -56,7 +47,6 @@
         --sidebar-hover: #1e293b;
         --sidebar-active: var(--brand-red);
         --sidebar-active-text: #ffffff;
-
         --primary: var(--brand-red);
         --primary-hover: var(--brand-red-dark);
         --primary-accent: var(--brand-accent);
@@ -64,12 +54,11 @@
         --text-muted: #94a3b8;
         --card-bg: #111827;
         --border-light: rgba(255, 255, 255, 0.1);
-
         --table-head-bg: #1e293b;
         --table-hover: #1e293b;
         --input-bg: #1f2937;
 
-        /* Modal / Audit Colors */
+        /* Modal and history colours */
         --audit-bg: rgba(245, 158, 11, 0.05);
         --audit-border: rgba(245, 158, 11, 0.15);
         --audit-title: #fcd34d;
@@ -97,9 +86,7 @@ body {
     transition: background-color 0.3s ease;
 }
 
-/* ==========================================================================
-   2. SIDEBAR NAVIGATION
-   ========================================================================== */
+/* Sidebar navigation */
 .sidebar {
     width: 260px;
     background-color: var(--sidebar-bg);
@@ -122,7 +109,6 @@ body {
 .sidebar h2 span {
     color: var(--primary-accent);
 }
-
 
 .sidebar a {
     color: var(--sidebar-text);
@@ -168,9 +154,7 @@ body {
     transform: translateX(4px);
 }
 
-/* ==========================================================================
-   3. MAIN CONTENT AREA & HEADERS
-   ========================================================================== */
+/* Main content and headers */
 .main-content {
     flex: 1;
     padding: 40px;
@@ -200,9 +184,7 @@ body {
     font-size: 14px;
 }
 
-/* ==========================================================================
-   4. DATA CARDS & TABLES
-   ========================================================================== */
+/* Cards and tables */
 .card {
     background: var(--card-bg);
     border-radius: 16px;
@@ -264,19 +246,15 @@ tr:hover td {
     background-color: var(--table-hover);
 }
 
-/* ==========================================================================
-   5. STATUS BADGES
-   ========================================================================== */
-/* Status badges (.status-badge, .status-pending ...) are in common.css */
+/* Status badges */
+/* Shared status badges are in common.css */
 
 .authorized-badge {
     background-color: #dcfce7;
     color: #166534;
 }
 
-/* ==========================================================================
-   6. BUTTONS & ACTIONS
-   ========================================================================== */
+/* Buttons and actions */
 .action-btn,
 .view-report-btn,
 .btn-blue {
@@ -304,7 +282,7 @@ tr:hover td {
     border-radius: 6px;
 }
 
-/* Hover: same pattern as the other admin buttons (darker colour, small lift, soft shadow) */
+/* Button hover effects */
 .action-btn:hover,
 .view-report-btn:hover,
 .btn-blue:hover,
@@ -315,7 +293,7 @@ tr:hover td {
     box-shadow: 0 2px 6px var(--brand-glow);
 }
 
-/* Refresh is disabled while the reports are loading */
+/* Disable refresh while loading */
 .action-btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
@@ -342,7 +320,6 @@ tr:hover td {
     box-shadow: 0 4px 10px var(--brand-glow);
 }
 
-/* Variants */
 .btn-success {
     background-color: #10b981;
     color: white;
@@ -361,8 +338,7 @@ tr:hover td {
     box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
 }
 
-/* Destructive actions (Reject, Delete) use the bright error red as an OUTLINE,
-   so they are clearly different from the solid crimson theme buttons */
+/* Reject and delete buttons */
 .btn-danger {
     background-color: transparent;
     color: var(--error-red-dark);
@@ -382,7 +358,7 @@ tr:hover td {
     box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
 }
 
-/* Full-size version on the Reject form page */
+/* Reject form button */
 .submit-btn.btn-danger {
     padding: 14px 24px;
     font-size: 15px;
@@ -424,9 +400,7 @@ tr:hover td {
     background-color: var(--border-light);
 }
 
-/* ==========================================================================
-   7. FORM CONTAINERS & INPUTS
-   ========================================================================== */
+/* Forms and inputs */
 .form-wrapper {
     max-width: 600px;
     margin: 40px auto 0;
@@ -484,9 +458,7 @@ tr:hover td {
     margin-top: 30px;
 }
 
-/* ==========================================================================
-   8.  AUDIT TRAIL MODAL (BEAUTIFIED & ANIMATED LIKE USER PORTAL)
-   ========================================================================== */
+/* Report history modal */
 .modal-overlay {
     display: none;
     z-index: 9999;
@@ -503,7 +475,7 @@ tr:hover td {
     overflow: hidden;
 }
 
-/* Enhanced Modal Box */
+/* Modal box */
 .modal-box {
     background: var(--card-bg);
     max-width: 680px;
@@ -530,7 +502,7 @@ tr:hover td {
     }
 }
 
-/* Header with Prominent Close Button */
+/* Modal header */
 .modal-header {
     display: flex !important;
     justify-content: space-between !important;
@@ -579,7 +551,7 @@ tr:hover td {
     transform: rotate(90deg);
 }
 
-/* Highlighted Context Cards */
+/* Report context cards */
 .context-card,
 .modal-category-box {
     background: var(--input-bg);
@@ -613,7 +585,7 @@ tr:hover td {
     border: 1px solid var(--border-light);
 }
 
-/* 🔴 PHOTOS WITH BOUNCY HOVER */
+/* Report photos and hover effects */
 .modal-section-title {
     font-family: var(--font-heading);
     font-size: 14px;
@@ -672,7 +644,7 @@ tr:hover td {
     height: 130px;
 }
 
-/* Admin Remarks Box */
+/* Admin remarks */
 .modal-audit-box {
     background: var(--audit-bg);
     border: 1px solid var(--audit-border);
@@ -709,7 +681,7 @@ tr:hover td {
     line-height: 1.5;
 }
 
-/* Proof of Repair */
+/* Repair proof */
 .repair-proof-box {
     margin-top: 16px !important;
     padding: 16px !important;
@@ -747,7 +719,7 @@ tr:hover td {
     z-index: 10;
 }
 
-/* 🔴 High-Visibility Bottom Actions */
+/* Modal footer buttons */
 .modal-footer-actions {
     display: flex;
     justify-content: flex-end;
@@ -758,7 +730,7 @@ tr:hover td {
 
 .modal-footer-actions button,
 .modal-footer-actions .btn-close {
-    /* Same dark "Close" button as the user portal (light and dark mode) */
+    /* Match user portal close button */
     background: #0f172a !important;
     color: #ffffff !important;
     border: none !important;
@@ -780,9 +752,7 @@ tr:hover td {
     box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 }
 
-/* ==========================================================================
-   9. UTILITY CLASSES
-   ========================================================================== */
+/* Utility classes */
 .mt-20 {
     margin-top: 20px;
 }
@@ -877,10 +847,7 @@ tr:hover td {
 .modal-overlay.active {
     display: flex !important;
 }
-/* ==========================================================================
-   10. ADDITIONAL ADMIN COMPONENTS (upvotes, sorting, flash messages,
-       moderation table, contractor history list)
-   ========================================================================== */
+/* Additional admin components */
 .table-wrapper {
     overflow-x: auto;
 }
@@ -989,7 +956,7 @@ tr:hover td {
     color: var(--audit-text);
 }
 
-/* Responsive: stack the sidebar above the content on small screens */
+/* Responsive sidebar */
 @media (max-width: 900px) {
     body {
         flex-direction: column;
@@ -1021,11 +988,7 @@ tr:hover td {
     }
 }
 
-
-/* ==========================================================
-   ADMIN TOP NAVIGATION BAR
-   Matches the User Portal layout and theme
-   ========================================================== */
+/* Admin top navigation bar */
 
 body.admin-portal {
     display: block;
@@ -1035,63 +998,50 @@ body.admin-portal {
     color: var(--text-dark);
 }
 
-/* Top navigation container */
 .admin-navbar {
     max-width: 1300px;
     margin: 0 auto 24px;
     padding: 14px 24px;
-
     display: flex;
     align-items: center;
     gap: 20px;
-
     background-color: var(--sidebar-bg);
     border: 1px solid var(--sidebar-border);
     border-radius: 18px;
-
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
-/* Website brand */
 .admin-brand {
     flex-shrink: 0;
 }
 
-/* colour, font and weight come from .brand-title in common.css */
+/* Brand style from common.css */
 .admin-brand h2 {
     font-size: 20px;
     line-height: 1.2;
 }
 
-/* Navigation menu */
 .admin-nav-menu {
     display: flex;
     align-items: center;
     justify-content: center;
-
     flex: 1;
     min-width: 0;
     gap: 8px;
-
     overflow-x: auto;
 }
 
-/* Navigation links */
 .admin-nav-link {
     display: flex;
     align-items: center;
     gap: 10px;
-
     padding: 10px 14px;
     border-radius: 12px;
-
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-
     color: var(--sidebar-text);
-
     transition: all 0.25s ease;
 }
 
@@ -1107,29 +1057,25 @@ body.admin-portal {
     background: var(--sidebar-hover);
 }
 
-/* Unavailable navigation item */
+/* Disabled navigation link */
 .admin-nav-link.disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-/* Logout */
+/* Logout button */
 .admin-nav-logout {
     display: flex;
     align-items: center;
     gap: 10px;
-
     flex-shrink: 0;
     padding: 12px 16px;
-
     font-size: 14px;
     font-weight: 600;
     color: #f87171;
-
     text-decoration: none;
     white-space: nowrap;
     border-radius: 12px;
-
     transition: all 0.25s ease;
 }
 
@@ -1144,7 +1090,6 @@ body.admin-portal {
     width: 100%;
     max-width: 1300px;
     margin: 0 auto;
-
     padding: 0;
     overflow: visible;
 }
@@ -1188,7 +1133,6 @@ body.admin-portal {
 
 /* Responsive navigation */
 @media (max-width: 900px) {
-
     .admin-navbar {
         flex-wrap: wrap;
         justify-content: space-between;
@@ -1208,7 +1152,6 @@ body.admin-portal {
 }
 
 @media (max-width: 600px) {
-
     body.admin-portal {
         padding: 12px;
     }
@@ -1227,25 +1170,18 @@ body.admin-portal {
     }
 }
 
-
-/* ==========================================================
-   ADMIN REPORT DETAILS DIALOG
-   ========================================================== */
+/* Report details dialog */
 
 .admin-details-dialog {
     width: min(760px, 94vw);
     max-height: 90vh;
     margin: auto;
-
     background: var(--card-bg);
     color: var(--text-dark);
-
     border: 1px solid var(--border-light);
     border-radius: 20px;
-
     padding: 0;
     overflow-y: auto;
-
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
 }
 
@@ -1260,7 +1196,6 @@ body.admin-portal {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 22px 26px;
     border-bottom: 1px solid var(--border-light);
 }
@@ -1281,7 +1216,6 @@ body.admin-portal {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
-
     padding: 20px;
     background: var(--input-bg);
     border-radius: 12px;
@@ -1316,7 +1250,7 @@ body.admin-portal {
     overflow-wrap: anywhere;
 }
 
-/* Location */
+/* Map link */
 
 #detailMapLink {
     display: inline-block;
@@ -1327,7 +1261,7 @@ body.admin-portal {
     text-decoration: none;
 }
 
-/* Report evidence photos */
+/* Report photos */
 
 .details-photos {
     display: grid;
@@ -1359,7 +1293,6 @@ body.admin-portal {
     color: var(--audit-text);
     border: 1px solid var(--audit-border);
     border-radius: 12px;
-
     padding: 16px;
     white-space: pre-wrap;
 }
@@ -1377,12 +1310,10 @@ body.admin-portal {
     display: flex;
     align-items: center;
     gap: 12px;
-
     padding: 14px;
     background: var(--input-bg);
     border: 1px solid var(--border-light);
     border-radius: 10px;
-
     font-size: 14px;
     cursor: pointer;
 }
@@ -1422,7 +1353,6 @@ body.admin-portal {
 }
 
 @media (max-width: 600px) {
-
     .details-grid {
         grid-template-columns: 1fr;
     }
@@ -1440,10 +1370,7 @@ body.admin-portal {
     }
 }
 
-
-/* ==========================================================
-   REPORT STATUS MANAGEMENT
-   ========================================================== */
+/* Report status management */
 
 #statusActionSection {
     padding-top: 20px;
@@ -1529,7 +1456,7 @@ body.admin-portal {
     margin-top: 8px;
 }
 
-/* Repair photo display adjustment */
+/* Repair photo layout */
 
 .admin-details-dialog {
     max-width: 94vw !important;
@@ -1555,14 +1482,12 @@ body.admin-portal {
     margin: 15px auto;
 }
 
-/* Keep unavailable photos hidden */
+/* Hide unavailable photos */
 .admin-details-dialog img[hidden] {
     display: none !important;
 }
 
-/* ==========================================================
-   ADMIN DASHBOARD STYLES
-   ========================================================== */
+/* Dashboard styles */
 
 .dashboard-stats {
     display: grid;
@@ -1598,10 +1523,7 @@ body.admin-portal {
     margin-bottom: 15px;
 }
 
-
-/* ==========================================================
-   DASHBOARD STATISTICS ICON COLORS
-   ========================================================== */
+/* Dashboard icon colours */
 
 .dashboard-stats .pending-icon {
     color: #d97706;
@@ -1623,38 +1545,38 @@ body.admin-portal {
     color: var(--error-red-dark);
 }
 
-.contractor-table { 
-    min-width: 850px; 
-
+/* Contractor workload and history */
+.contractor-table {
+    min-width: 850px;
 }
 
 .contractor-table td:first-child,
 .contractor-table td:nth-child(2) {
-     font-weight: 600; 
+     font-weight: 600;
 }
 
 .contractor-table .status-badge {
-    white-space: nowrap; 
+    white-space: nowrap;
 }
 
-.contractor-status { 
-    color: var(--text-muted); 
-    margin-bottom: 16px; 
+.contractor-status {
+    color: var(--text-muted);
+    margin-bottom: 16px;
 }
 
-.contractor-heading-icon { 
-    color: var(--primary); 
-    margin-right: 6px; 
+.contractor-heading-icon {
+    color: var(--primary);
+    margin-right: 6px;
 }
 
-.contractor-history-table { 
-    min-width: 560px; 
+.contractor-history-table {
+    min-width: 560px;
 }
 
-#historyTitle { 
-    overflow-wrap: anywhere; 
+#historyTitle {
+    overflow-wrap: anywhere;
 }
 
-#historyDialog { 
-    width: min(900px, 94vw); 
+#historyDialog {
+    width: min(900px, 94vw);
 }
