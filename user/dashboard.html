@@ -47,9 +47,7 @@
 
     <main class="portal-content">
 
-        <!-- ============================================================
-             TAB 1: Dashboard overview (filled by user_dashboard.js)
-             ============================================================ -->
+        <!-- Dashboard overview -->
         <section id="dashboardTab" class="tab-panel active" aria-labelledby="dashboardTitle">
             <div class="dashboard-heading">
                 <h1 id="dashboardTitle" tabindex="-1">Campus road reports</h1>
@@ -99,9 +97,7 @@
             </div>
         </section>
 
-        <!-- ============================================================
-             TAB 2: New Report Submission (submitted by user_dashboard.js via AJAX)
-             ============================================================ -->
+        <!-- New report form -->
         <section id="newReportTab" class="tab-panel">
             <section class="report-section">
                 <div class="section-heading">
@@ -114,7 +110,7 @@
                         <label for="category"><b>Issue Category</b></label>
                         <select id="category" name="category" required>
                             <option value="">Select</option>
-                            <!-- Options are loaded from the database by user_dashboard.js -->
+                            <!-- Categories loaded by user_dashboard.js -->
                         </select>
                     </div>
 
@@ -183,9 +179,7 @@
             </section>
         </section>
 
-        <!-- ============================================================
-             TAB 3: My Reports (filled by user_dashboard.js)
-             ============================================================ -->
+        <!-- My Reports -->
         <section id="myReportsTab" class="tab-panel">
             <section class="reports-section">
                 <div class="section-heading reports-main-heading">
