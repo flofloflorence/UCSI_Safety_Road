@@ -29,7 +29,7 @@ function point_in_ring($lat, $lng, $ring) {
     return $inside;
 }
 
-// Polygon = [outer ring, hole, hole, ...]
+// Polygon = [outer ring, hole, hole, ...]; true if inside the outer ring and not in a hole.
 function point_in_polygon($lat, $lng, $polygon) {
     if (!is_array($polygon) || empty($polygon) || !point_in_ring($lat, $lng, $polygon[0])) {
         return false;
@@ -42,20 +42,20 @@ function point_in_polygon($lat, $lng, $polygon) {
     return true;
 }
 
-// Is the point inside any Polygon or MultiPolygon in the file?
+// Is the point inside any Polygon or MultiPolygon in the loaded GeoJSON data?
 function in_allowed_area($lat, $lng, $data) {
     // Reject invalid coordinates
     if (!is_numeric($lat) || !is_numeric($lng)
         || $lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) {
         return false;
     }
-    // No boundary loaded = reject everything (fails closed)
+    // No boundary loaded = reject everything (fails closed).
     if (!$data || empty($data['features'])) {
         return false;
     }
     foreach ($data['features'] as $f) {
         $g = $f['geometry'] ?? null;
-        // Skip malformed geometry
+        // Skip malformed geometry.
         if (!$g || empty($g['type']) || empty($g['coordinates']) || !is_array($g['coordinates'])) {
             continue;
         }
