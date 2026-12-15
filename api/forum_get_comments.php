@@ -1,12 +1,6 @@
 <?php
-/**
- * UCSI Safety Road - Forum Comments
- * Method  : GET  ?report_id=
- * Returns : All comments on one forum post, oldest first.
- * Privacy : Every author is shown as "Anonymous", or "You" for the current user.
- *           "is_reporter" marks comments written by the person who submitted the
- *           report (useful for updates) without saying who they are.
- */
+// get all comments for one post, oldest first
+// authors show as Anonymous, or You for your own
 
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../includes/helpers.php';

@@ -1,22 +1,14 @@
 <?php
-/**
- * UCSI Safety Road - Community Forum Helpers
- * Purpose : Shared rules for the forum APIs (posts, upvotes, comments, moderation).
- * Needs   : includes/helpers.php (jsonResponse) and config/db_connect.php ($conn)
- *           to be loaded first.
- */
+// shared functions for the forum APIs
+// helpers.php and db_connect must be loaded first
 
-// Reports with these statuses are shown on the forum.
-// Resolved and invalid reports are hidden from the forum but never deleted.
+// statuses shown on the forum (resolved and invalid reports are hidden, not deleted)
 const FORUM_STATUSES = ['pending approval', 'assigned', 'in progress'];
 
-// Longest comment allowed (the textarea in user/dashboard.html also uses 500).
+// max comment length
 const FORUM_COMMENT_LIMIT = 500;
 
-/**
- * Builds the SQL list for FORUM_STATUSES, e.g. 'pending approval','assigned'.
- * SECURITY: built only from the constant above, never from user input.
- */
+// build the status list for SQL from the constant above
 function forumStatusSql(mysqli $conn): string
 {
     $quoted = array_map(
@@ -26,10 +18,7 @@ function forumStatusSql(mysqli $conn): string
     return implode(',', $quoted);
 }
 
-/**
- * Returns the owner's user ID of a report that is currently on the forum,
- * or null if the report does not exist or is resolved/invalid.
- */
+// return the report owner's id if the report is on the forum, else null
 function findForumReportOwner(mysqli $conn, int $reportId): ?int
 {
     $stmt = mysqli_prepare($conn, "
@@ -48,10 +37,7 @@ function findForumReportOwner(mysqli $conn, int $reportId): ?int
     return $row ? (int)$row['user_id'] : null;
 }
 
-/**
- * Counts the upvotes or comments of one report, so the page can update
- * its numbers without reloading.
- */
+// count upvotes or comments for one report
 function countForReport(mysqli $conn, string $table, int $reportId): int
 {
     // SECURITY: the table name cannot be bound as a parameter, so it is whitelisted.
@@ -67,19 +53,14 @@ function countForReport(mysqli $conn, string $table, int $reportId): int
     return $total;
 }
 
-/**
- * Reads a positive whole-number ID (e.g. report_id) from GET or POST.
- * Returns null if it is missing or invalid.
- */
+// read a positive id from GET or POST, null if invalid
 function readPositiveId(int $source, string $name): ?int
 {
     $id = filter_input($source, $name, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
     return is_int($id) ? $id : null;
 }
 
-/**
- * Stops the request unless it was sent with POST (used by actions that change data).
- */
+// only allow POST requests
 function requirePost(): void
 {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -88,10 +69,8 @@ function requirePost(): void
     }
 }
 
-/**
- * Turns the saved photo_path (e.g. "a.jpg,b.jpg") into a list of photos.
- * Only created if helpers.php doesn't already have it (avoids a "Cannot redeclare" crash).
- */
+// split photo_path ("a.jpg,b.jpg") into a list
+// only defined if helpers.php does not have it already
 if (!function_exists('splitPhotoPaths')) {
     function splitPhotoPaths(?string $photoPath): array
     {

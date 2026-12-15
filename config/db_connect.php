@@ -1,11 +1,5 @@
 <?php
-/**
- * UCSI Safety Road - Database Connection
- * Purpose : Opens one shared MySQLi connection ($conn) and sets PHP and MySQL
- *           to Malaysia time (UTC+8).
- * Usage   : Other pages load it with require_once 'db_connect.php';
- * Note    : Connection settings come from db_config.php.
- */
+//Database Connection
 
 require_once __DIR__ . '/db_config.php';
 

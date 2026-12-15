@@ -1,21 +1,14 @@
 <?php
 
-/**
- * Admin Dashboard API
- * Retrieves all road safety reports and status counts.
- * Only authenticated administrators can access this API.
- */
-
+// Admin dashboard API
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../includes/helpers.php';
 
-// Restrict access to administrators
 requireRoleJson(['admin']);
 
-// Connect to the existing database
 require_once __DIR__ . '/../config/db_connect.php';
 
-// Initialize report status counts
+// Initialize status counters
 $counts = [
     'pending' => 0,
     'assigned' => 0,
@@ -24,7 +17,7 @@ $counts = [
     'invalid' => 0
 ];
 
-// Match database status to dashboard counters
+// Map database status to dashboard status
 $statusMap = [
     'pending approval' => 'pending',
     'assigned' => 'assigned',
@@ -33,36 +26,25 @@ $statusMap = [
     'invalid' => 'invalid'
 ];
 
-// Retrieve reports with reporter and category details
+// Get all reports and related details
 $sql = "
-    SELECT
-        r.id,
-        r.description,
-        r.lat,
-        r.lng,
-        r.photo_path,
-        r.status,
-        r.admin_remarks,
-        r.created_at,
-        r.updated_at,
-        u.username,
-        c.name AS category_name,
-        rs.after_photo_path,
-        rs.remarks AS resolution_remarks,
-        rs.resolved_at
+    SELECT r.id, r.description, r.lat, r.lng,
+           r.photo_path, r.status, r.admin_remarks,
+           r.created_at, r.updated_at, u.username,
+           c.name AS category_name,
+           rs.after_photo_path,
+           rs.remarks AS resolution_remarks,
+           rs.resolved_at
     FROM reports r
-    JOIN users u
-        ON r.user_id = u.id
-    JOIN categories c
-        ON r.category_id = c.id
-    LEFT JOIN resolutions rs
-        ON r.id = rs.report_id
+    JOIN users u ON r.user_id = u.id
+    JOIN categories c ON r.category_id = c.id
+    LEFT JOIN resolutions rs ON r.id = rs.report_id
     ORDER BY r.created_at DESC, r.id DESC
 ";
 
 $result = mysqli_query($conn, $sql);
 
-// Handle database errors
+// Handle query errors
 if (!$result) {
     error_log(mysqli_error($conn));
 
@@ -74,15 +56,15 @@ if (!$result) {
 
 $reports = [];
 
-// Retrieve each report and calculate status counts
 while ($row = mysqli_fetch_assoc($result)) {
-
     $status = $row['status'];
 
+    // Count reports by status
     if (isset($statusMap[$status])) {
         $counts[$statusMap[$status]]++;
     }
 
+    // Store report details
     $reports[] = [
         'id' => (int)$row['id'],
         'username' => $row['username'],
@@ -103,7 +85,7 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 mysqli_close($conn);
 
-// Return dashboard data in JSON format
+// Return dashboard data
 jsonResponse(200, [
     'success' => true,
     'username' => $_SESSION['username'] ?? 'Admin',

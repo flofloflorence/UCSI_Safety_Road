@@ -1,12 +1,7 @@
 
 <?php
 
-/**
- * Admin Contractor Assignment API
- * GET: Retrieve contractors and current assignments.
- * POST: Assign contractors to a pending report.
- */
-
+// Admin contractor assignment API
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../includes/helpers.php';
 
@@ -23,10 +18,7 @@ if (empty($_SESSION['admin_csrf'])) {
     $_SESSION['admin_csrf'] = bin2hex(random_bytes(32));
 }
 
-/* ==========================================================
-   GET - Retrieve contractor information
-   ========================================================== */
-
+// GET - Load contractors and existing assignments
 if ($method === 'GET') {
 
     $reportId = filter_input(
@@ -61,7 +53,7 @@ if ($method === 'GET') {
             ]);
         }
 
-        // Retrieve companies and existing assignments
+        // Get contractor details and assignment status
         $stmt = $conn->prepare("
             SELECT
                 c.id,
@@ -106,10 +98,7 @@ if ($method === 'GET') {
     }
 }
 
-/* ==========================================================
-   POST - Assign selected contractors
-   ========================================================== */
-
+// POST - Assign contractors to a report
 if ($method !== 'POST') {
     jsonResponse(405, [
         'success' => false,
@@ -141,13 +130,12 @@ if (!is_string($token) ||
     ]);
 }
 
-// Validate report ID
+// Get and validate input
 $reportId = filter_var(
     $data['report_id'] ?? null,
     FILTER_VALIDATE_INT
 );
 
-// Validate contractor selection
 $companyIds = $data['company_ids'] ?? [];
 
 $remarksInput = $data['remarks'] ?? '';
@@ -169,6 +157,7 @@ if (!$reportId ||
 
 $validatedIds = [];
 
+// Validate each selected contractor
 foreach ($companyIds as $companyId) {
 
     $id = filter_var(
@@ -188,6 +177,7 @@ foreach ($companyIds as $companyId) {
 
 $companyIds = array_unique($validatedIds);
 
+// Validate remarks
 if ($remarks === '' || mb_strlen($remarks) > 500) {
 
     jsonResponse(400, [
@@ -197,11 +187,10 @@ if ($remarks === '' || mb_strlen($remarks) > 500) {
 }
 
 try {
-
-    // Transaction prevents incomplete assignments
+    // Start database transaction
     $conn->begin_transaction();
 
-    // Lock report to prevent simultaneous assignments
+    // Lock report to prevent duplicate assignments
     $stmt = $conn->prepare("
         SELECT status
         FROM reports
@@ -249,6 +238,7 @@ try {
         VALUES (?, ?)
     ");
 
+    // Assign selected contractors
     foreach ($companyIds as $companyId) {
 
         // Check contractor exists
@@ -290,7 +280,7 @@ try {
         implode(', ', $companyNames) .
         "\nRemarks: " . $remarks . "\n";
 
-    // Update report status and preserve previous remarks
+    // Update report status and remarks
     $stmt = $conn->prepare("
         UPDATE reports
         SET

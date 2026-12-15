@@ -186,9 +186,7 @@ body {
     transform: translateX(6px) !important;
 }
 
-/* =========================================
-   2. MAIN CONTENT
-   ========================================= */
+/* Main content */
 .portal-content {
     min-width: 0;
 }
@@ -249,9 +247,7 @@ p,
     line-height: 1.6;
 }
 
-/* =========================================
-   3. FORMS, GPS & MAPS
-   ========================================= */
+/* Report form and location */
 .report-form .form-group {
     margin-bottom: 22px;
 }
@@ -405,9 +401,7 @@ textarea:focus {
     box-shadow: 0 6px 18px var(--brand-glow);
 }
 
-/* =========================================
-   4. DASHBOARD HEALTH METRICS
-   ========================================= */
+/* Dashboard metrics */
 .health-header {
     display: grid;
     grid-template-columns: 1.5fr 360px;
@@ -476,9 +470,7 @@ textarea:focus {
     margin-bottom: 12px;
 }
 
-/* =========================================
-   5. MY REPORTS & STATUS BADGES
-   ========================================= */
+/* My Reports */
 .status-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -550,9 +542,7 @@ textarea:focus {
     box-shadow: 0 3px 10px var(--brand-glow);
 }
 
-/* =========================================
-   6. MODALS: VIEW DETAILS
-   ========================================= */
+/* Report details modal */
 .view-report-modal {
     display: none;
     position: fixed;
@@ -771,7 +761,7 @@ textarea:focus {
     line-height: 1.5;
 }
 
-/* 🟢 FIXED: Proof of Repair Photo (Beautiful Frame & Hover) */
+/* Repair proof photo */
 .repair-photo-box {
     margin-top: 16px !important;
     padding: 16px !important;
@@ -935,9 +925,7 @@ textarea:focus {
     box-shadow: 0 4px 12px var(--brand-glow) !important;
 }
 
-/* ==========================================================================
-   8. RESPONSIVE DESIGN & MOBILE BREAKPOINTS (MEDIA QUERIES)
-   ========================================================================== */
+/* Mobile layout */
 @media (max-width: 900px) {
     .portal-layout {
         grid-template-columns: 1fr;
@@ -961,12 +949,9 @@ textarea:focus {
         white-space: nowrap;
     }
 }
-/* ==========================================================================
-   9. ADDITIONAL UTILITY & COMPONENT STYLES
-   (classes used by the portal markup/JS that previously had no styling)
-   ========================================================================== */
+/* Report form and detail components */
 
-/* "Mark Issue Location" heading uses a span (a label must point to an input) */
+/* Location heading without a form label */
 .report-form .form-group-label b {
     display: inline-block;
     font-family: var(--font-heading);
@@ -987,7 +972,7 @@ textarea:focus {
     font-size: 12px;
 }
 
-/* Selected photo list with remove buttons */
+/* Selected photos */
 .selected-photo-info {
     margin-top: 10px;
     font-size: 13px;
@@ -1152,7 +1137,7 @@ textarea:focus {
     }
 }
 
-/* Dashboard content, using the shared UCSI theme and the existing top navigation. */
+/* Dashboard overview */
 .dashboard-heading {
     margin-bottom: 22px;
 }

@@ -122,7 +122,6 @@ CREATE TABLE `reports` (
 
 -- ----------------------------------------------------------------------------
 -- 5. report_company: M:M link between reports and contractors
--- Composite primary key prevents the same contractor being linked twice.
 -- ----------------------------------------------------------------------------
 CREATE TABLE `report_company` (
   `report_id`  INT(11) NOT NULL COMMENT 'Report assigned.',
@@ -165,7 +164,6 @@ CREATE TABLE `report_comments` (
 
 -- ----------------------------------------------------------------------------
 -- 8. report_upvotes: M:M between users and reports
--- Composite primary key = one upvote per user per report.
 -- ----------------------------------------------------------------------------
 CREATE TABLE `report_upvotes` (
   `report_id`  INT(11)   NOT NULL COMMENT 'Forum post (report) upvoted.',
