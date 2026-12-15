@@ -1,16 +1,11 @@
 <?php
 
-/**
- * SECURITY (XSS): Escape a value for safe HTML output.
- */
 function e($value): string
 {
     return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
 }
+//  Send a JSON response with an HTTP status code and stop the script.
 
-/**
- * Send a JSON response with an HTTP status code and stop the script.
- */
 function jsonResponse(int $statusCode, array $data): void
 {
     http_response_code($statusCode);

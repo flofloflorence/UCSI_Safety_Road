@@ -13,12 +13,7 @@
     <link rel="stylesheet" href="../assets/css/user.css">
     <link rel="stylesheet" href="../assets/css/forum.css">
 </head>
-<!--
-    User Portal (static HTML structure)
-    - Data is loaded from the PHP JSON APIs by assets/js/user_dashboard.js and assets/js/forum.js.
-    - The dashboard API uses the signed-in user's session to load portal data.
-    Tabs: Dashboard | New Report Submission | My Reports | Community Forum
--->
+
 <body class="auth-pending">
 
 <div class="portal-layout">
@@ -47,9 +42,7 @@
 
     <main class="portal-content">
 
-        <!-- ============================================================
-             TAB 1: Dashboard overview (filled by user_dashboard.js)
-             ============================================================ -->
+            <!-- user_dashboard.js -->
         <section id="dashboardTab" class="tab-panel active" aria-labelledby="dashboardTitle">
             <div class="dashboard-heading">
                 <h1 id="dashboardTitle" tabindex="-1">Campus road reports</h1>
@@ -99,9 +92,7 @@
             </div>
         </section>
 
-        <!-- ============================================================
-             TAB 2: New Report Submission (submitted by user_dashboard.js via AJAX)
-             ============================================================ -->
+        <!-- TAB 2: New Report Submission (submitted by user_dashboard.js via AJAX) -->
         <section id="newReportTab" class="tab-panel">
             <section class="report-section">
                 <div class="section-heading">
@@ -183,9 +174,7 @@
             </section>
         </section>
 
-        <!-- ============================================================
-             TAB 3: My Reports (filled by user_dashboard.js)
-             ============================================================ -->
+        <!-- TAB 3: My Reports (filled by user_dashboard.js) -->
         <section id="myReportsTab" class="tab-panel">
             <section class="reports-section">
                 <div class="section-heading reports-main-heading">
@@ -262,9 +251,7 @@
             </section>
         </section>
 
-        <!-- ============================================================
-             TAB 4: Community Forum (filled by forum.js)
-             ============================================================ -->
+        <!-- TAB 4: Community Forum (filled by forum.js) -->
         <section id="forumTab" class="tab-panel">
             <section class="reports-section forum-section">
                 <div class="forum-heading">
@@ -297,10 +284,7 @@
     </main>
 </div>
 
-<!-- ============================================================
-     MODALS: forum post details, report details, alert, logout
-     ============================================================ -->
-<!-- Forum post details + comments modal (kept outside the tab so it can open on top of the page) -->
+<!-- MODALS: forum post details, report details, alert, logout -->
 <div class="view-report-modal" id="forumPostModal">
     <div class="view-report-modal-box forum-modal-box">
         <div class="view-report-modal-header">

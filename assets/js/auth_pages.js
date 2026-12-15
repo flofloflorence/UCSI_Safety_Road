@@ -1,6 +1,7 @@
 // manage authentication in login and register pages
 
 document.addEventListener("DOMContentLoaded", async function() {
+    // DOMContentLoaded - event listener to ensure functions run after HTML doc finish loaded
     const page = document.body.dataset.page;
     const params = new URLSearchParams(window.location.search);
 

@@ -1,7 +1,6 @@
 <?php
 
-// server-side validation for login and registration forms 
-// used by api/auth_login.php, api/auth_register.php 
+// server-side validation to ensure input from login and register forms meet requirements and patterns
 
 /**
  * Full name (checked AFTER normalizeName() has cleaned the spaces):
@@ -13,16 +12,6 @@
  */
 const REGEX_FULL_NAME = "/^(?=.{2,50}$)[A-Za-z]+(?:['\/][A-Za-z]+)*(?:-[A-Za-z]+(?:['\/][A-Za-z]+)*)?(?: [A-Za-z]+(?:['\/][A-Za-z]+)*(?:-[A-Za-z]+(?:['\/][A-Za-z]+)*)?)*$/D";
 
-
-function normalizeName(string $name): string {
-    return preg_replace('/\s+/', ' ', trim($name));
-}
-
-/**
- * Email: UCSI accounts only (staff and students), e.g. ali.ahmad@ucsiuniversity.edu.my
- * Before the @: letters/digits, optionally separated by single . _ or - (no leading,
- * trailing or double dots). The 'i' modifier ignores upper/lower case.
- */
 const REGEX_EMAIL = '/^[A-Za-z0-9]+([._-][A-Za-z0-9]+)*@ucsiuniversity\.edu\.my$/Di';
 
 /** Password (registration): 8-64 chars with at least one lowercase, uppercase, digit and symbol; no spaces. */
@@ -30,6 +19,10 @@ const REGEX_STRONG_PASSWORD = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\
 
 /** Password (login): any 1-64 non-space characters (existing accounts may pre-date the strong rule). */
 const REGEX_LOGIN_PASSWORD = '/^\S{1,64}$/D';
+
+function normalizeName(string $name): string {
+    return preg_replace('/\s+/', ' ', trim($name));
+}
 
 function validateRegistration(string $username, string $email, string $password, string $confirmPassword): ?string
 {
@@ -51,10 +44,6 @@ function validateRegistration(string $username, string $email, string $password,
     return null;
 }
 
-/**
- * Check the login fields.
- * Returns an error code for login.html (?error=...) or null when the format is valid.
- */
 function validateLogin(string $email, string $password): ?string
 {
     if ($email === '' || $password === '') {

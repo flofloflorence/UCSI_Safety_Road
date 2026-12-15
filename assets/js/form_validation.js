@@ -17,7 +17,6 @@ function normalizeName(value) {
     return value.trim().replace(/\s+/g, " ");
 }
 
-// Rules for each page: field id -> { test, message }
 const VALIDATION_RULES = {
     // register page
     register: {
@@ -117,9 +116,8 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        // 'input' = every keystroke: NO new red text while typing, only
-        //  - remove an old message as soon as the value becomes valid
-        //  - keep the submit button enabled/disabled correctly
+        //  remove an old message as soon as the value becomes valid
+        //  keep the submit button enabled/disabled correctly
         input.addEventListener("input", function () {
             if (input.classList.contains("input-invalid") && rules[fieldId].test(input.value)) {
                 validateField(fieldId, rules[fieldId], true);
