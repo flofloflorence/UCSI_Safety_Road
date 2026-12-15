@@ -1,17 +1,21 @@
+<!-- entry point -->
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <!-- set up char encoding and adjust page layout for diff screen sizes -->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <title>UCSI Road Safety</title>
 
+        <!-- css links -->
         <link rel="stylesheet" href="assets/css/common.css">
         <link rel="stylesheet" href="assets/css/login.css">
     </head>
 
     <body data-page="index">
         <div class="login-container">
+            <!-- display system name and loading messages if login hasn't loaded -->
             <div class="logo-area">
                 <h1 class="system-title">UCSI <span>Road Safety</span></h1>
                 <p>Loading...</p>
@@ -25,6 +29,7 @@
             </noscript>
         </div>
 
+        <!-- load javascript to redirect to the appropriate page -->
         <script src="assets/js/auth_pages.js"></script>
     </body>
 </html>

@@ -1,19 +1,14 @@
-/* ==========================================================================
-   UCSI Road Safety - User Portal Styles (load AFTER common.css)
-   Theme colours come from common.css (--brand-red, --brand-accent ...).
-  1.  Features: 
-   - CSS Variables for Auto Light/Dark Mode (prefers-color-scheme)
-   - Flexbox & CSS Grid for Responsive Layouts
-   ========================================================================== */
 :root {
-    /*  LIGHT MODE (DEFAULT) */
+    /* light mode by default */
     --bg-body-1: #f8fafc;
     --bg-body-2: #e2e8f0;
     --bg-panel: #ffffff;
     --bg-input: #f1f5f9;
 
-    --primary: var(--brand-red);           /* theme colour (common.css) */
-    --primary-accent: var(--brand-accent); /* theme-coloured text */
+    /* theme colour (common.css) */
+    --primary: var(--brand-red);   
+    /* theme color text         */
+    --primary-accent: var(--brand-accent); 
     --primary-text: #ffffff;
     --text-main: #0f172a;
     --text-secondary: #64748b;
@@ -48,7 +43,7 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        /*  DARK MODE */
+        /* dark mode */
         --bg-body-1: #0b0f19;
         --bg-body-2: #111827;
         --bg-panel: #111827;
@@ -98,9 +93,7 @@ body {
     padding: 22px 16px;
 }
 
-/* =========================================
-   1. LAYOUT & SIDEBAR
-   ========================================= */
+/* layout & sidebar */
 .portal-layout {
     display: grid;
     grid-template-columns: 260px 1fr;
@@ -836,9 +829,7 @@ textarea:focus {
     box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 }
 
-/* =========================================
-   7. UPLOAD ALERT MODAL (logout modal is in common.css)
-   ========================================= */
+/* upload alert modal  */
 .upload-alert-overlay {
     display: none;
     position: fixed;
@@ -925,7 +916,6 @@ textarea:focus {
     box-shadow: 0 4px 12px var(--brand-glow) !important;
 }
 
-/* Mobile layout */
 @media (max-width: 900px) {
     .portal-layout {
         grid-template-columns: 1fr;
@@ -1073,9 +1063,7 @@ textarea:focus {
     }
 }
 
-/* =========================================
-   10. TOP NAVIGATION BAR (all screen sizes)
-   ========================================= */
+/* top naviagtion bar */
 .portal-layout {
     grid-template-columns: minmax(0, 1fr);
 }

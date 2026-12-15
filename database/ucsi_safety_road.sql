@@ -1,22 +1,3 @@
--- ============================================================================
--- UCSI_Safety_Road - Database Schema & Seed Data
--- ----------------------------------------------------------------------------
--- Import this file once in phpMyAdmin (Import tab).
--- WARNING: Re-importing drops and recreates every table, so any existing
---          reports, comments, and upvotes will be deleted.
---
--- Default test accounts
---   admin@ucsiuniversity.edu.my  / ucsiADMIN#123  (admin)
---   john@ucsiuniversity.edu.my   / ucsiJOHN#123   (user)
---   mary@ucsiuniversity.edu.my   / ucsiMARY#123   (user)
---
--- Relationships:
---   1:1  reports  <-> resolutions      (UNIQUE resolutions.report_id)
---   1:M  users    --> reports, categories --> reports, reports --> report_comments
---   M:M  reports  <-> companies        (report_company)
---   M:M  users    <-> reports          (report_upvotes)
--- ============================================================================
-
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET time_zone = "+08:00";
 SET NAMES utf8mb4;
@@ -38,9 +19,7 @@ DROP TABLE IF EXISTS `categories`;
 DROP TABLE IF EXISTS `users`;
 SET FOREIGN_KEY_CHECKS = 1;
 
--- ----------------------------------------------------------------------------
 -- 1. users: registered accounts (students/staff = 'user', facility team = 'admin')
--- ----------------------------------------------------------------------------
 CREATE TABLE `users` (
   `id`            INT(11)              NOT NULL AUTO_INCREMENT COMMENT 'Unique identifier for each user.',
   `username`      VARCHAR(255)         NOT NULL COMMENT 'Display name of the user.',
@@ -57,9 +36,8 @@ INSERT INTO `users` (`id`, `username`, `email`, `password_hash`, `role`) VALUES
 (2, 'John', 'john@ucsiuniversity.edu.my', '$2y$10$oR1Zeg1sQSzigw3x25pjZOAX3YUrdxsbXkk23bQsEWBTZHvnhns4W', 'user'),
 (3, 'Mary', 'mary@ucsiuniversity.edu.my', '$2y$10$cNXdXcNHKxTtn2Gfilc1fuinBUdU1kdaxx8Rzan7Lua0zFqHVAp06', 'user');
 
--- ----------------------------------------------------------------------------
+
 -- 2. categories: types of road issues
--- ----------------------------------------------------------------------------
 CREATE TABLE `categories` (
   `id`   INT(11)      NOT NULL AUTO_INCREMENT COMMENT 'Unique identifier for category.',
   `name` VARCHAR(100) NOT NULL COMMENT 'Name of issue (e.g., Pothole).',
@@ -80,9 +58,8 @@ INSERT INTO `categories` (`id`, `name`) VALUES
 (11, 'Poor Street Lighting'),
 (12, 'Other');
 
--- ----------------------------------------------------------------------------
+
 -- 3. companies: authorised maintenance contractors
--- ----------------------------------------------------------------------------
 CREATE TABLE `companies` (
   `id`           INT(11)      NOT NULL AUTO_INCREMENT COMMENT 'Unique identifier for company.',
   `company_name` VARCHAR(255) NOT NULL COMMENT 'Name of the maintenance contractor.',
@@ -96,9 +73,8 @@ INSERT INTO `companies` (`id`, `company_name`) VALUES
 (4, 'FloodGuard Drainage Services'),
 (5, 'UCSI Electrical & Lighting Services');
 
--- ----------------------------------------------------------------------------
+
 -- 4. reports: road issue tickets submitted by users
--- ----------------------------------------------------------------------------
 CREATE TABLE `reports` (
   `id`            INT(11)        NOT NULL AUTO_INCREMENT COMMENT 'Unique ticket number.',
   `user_id`       INT(11)        NOT NULL COMMENT 'User who submitted the report.',
@@ -120,9 +96,8 @@ CREATE TABLE `reports` (
   CONSTRAINT `fk_reports_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1001 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- ----------------------------------------------------------------------------
+
 -- 5. report_company: M:M link between reports and contractors
--- ----------------------------------------------------------------------------
 CREATE TABLE `report_company` (
   `report_id`  INT(11) NOT NULL COMMENT 'Report assigned.',
   `company_id` INT(11) NOT NULL COMMENT 'Contractor assigned to fix it.',
@@ -132,9 +107,8 @@ CREATE TABLE `report_company` (
   CONSTRAINT `fk_rc_company` FOREIGN KEY (`company_id`) REFERENCES `companies` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- ----------------------------------------------------------------------------
+
 -- 6. resolutions: 1:1 closing record for a resolved report
--- ----------------------------------------------------------------------------
 CREATE TABLE `resolutions` (
   `id`               INT(11)   NOT NULL AUTO_INCREMENT COMMENT 'Unique resolution record ID.',
   `report_id`        INT(11)   NOT NULL COMMENT 'Report being closed.',
@@ -146,9 +120,8 @@ CREATE TABLE `resolutions` (
   CONSTRAINT `fk_resolutions_report` FOREIGN KEY (`report_id`) REFERENCES `reports` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- ----------------------------------------------------------------------------
+
 -- 7. report_comments: community forum comments (1:M reports -> comments)
--- ----------------------------------------------------------------------------
 CREATE TABLE `report_comments` (
   `id`         INT(11)   NOT NULL AUTO_INCREMENT COMMENT 'Unique comment ID.',
   `report_id`  INT(11)   NOT NULL COMMENT 'Forum post (report) being commented on.',
@@ -162,9 +135,8 @@ CREATE TABLE `report_comments` (
   CONSTRAINT `fk_comments_user`   FOREIGN KEY (`user_id`)   REFERENCES `users` (`id`)   ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- ----------------------------------------------------------------------------
+
 -- 8. report_upvotes: M:M between users and reports
--- ----------------------------------------------------------------------------
 CREATE TABLE `report_upvotes` (
   `report_id`  INT(11)   NOT NULL COMMENT 'Forum post (report) upvoted.',
   `user_id`    INT(11)   NOT NULL COMMENT 'User who upvoted.',

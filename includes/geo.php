@@ -1,8 +1,7 @@
 <?php
-/**
- * Check whether a point is inside the allowed campus polygons.
- * GeoJSON stores points as [longitude, latitude].
- */
+
+// Check whether a point is inside the allowed campus polygons
+// GeoJSON stores points as [longitude, latitude]
 
 // Load the GeoJSON file as an array (null if missing or invalid)
 function load_campus_area($file) {
@@ -28,7 +27,7 @@ function point_in_ring($lat, $lng, $ring) {
     return $inside;
 }
 
-// Check if the point is inside the polygon but not inside any restricted areas (holes).
+// Check if the point is inside the polygon but not inside any restricted areas (holes)
 function point_in_polygon($lat, $lng, $polygon) {
     if (!is_array($polygon) || empty($polygon) || !point_in_ring($lat, $lng, $polygon[0])) {
         return false;
@@ -48,7 +47,7 @@ function in_allowed_area($lat, $lng, $data) {
         || $lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) {
         return false;
     }
-    // No boundary loaded, reject everything (fails closed).
+    // No boundary loaded, reject everything (fails closed)
     if (!$data || empty($data['features'])) {
         return false;
     }

@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <!-- set up char encoding and adjust page layout for diff screen sizes -->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <title>Registration Page - UCSI Road Safety</title>
 
+        <!-- import fonts from google fonts (outfit and inter) -->
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="assets/css/common.css">
         <link rel="stylesheet" href="assets/css/login.css">
@@ -13,25 +15,31 @@
 
     <body data-page="register">
         <div class="login-container">
+            <!-- display system name -->
             <div class="logo-area">
                 <h1 class="system-title">UCSI <span>Road Safety</span></h1>
             </div>
 
+            <!-- show error message -->
             <div class="alert alert-error" id="error-message" hidden></div>
 
+            <!-- send the input data into auth_register.php (server-side) using POST for validation -->
             <form method="POST" action="api/auth_register.php" novalidate>
+                <!-- name field -->
                 <div class="form-group">
                     <label for="username" class="form-label">Name</label>
                     <input type="text" id="username" name="username" class="form-input" maxlength="50" placeholder="Enter your name" autocomplete="name" required>
                     <div class="field-error" id="usernameError"></div>
                 </div>
 
+                <!-- email field -->
                 <div class="form-group">
                     <label for="email" class="form-label">Email</label>
                     <input type="email" id="email" name="email" class="form-input" maxlength="255" placeholder="Enter your UCSI email" autocomplete="email" required>
                     <div class="field-error" id="emailError"></div>
                 </div>
 
+                <!-- password field -->
                 <div class="form-group">
                     <label for="password" class="form-label">Password</label>
                     <input type="password" id="password" name="password" class="form-input" maxlength="64" placeholder="Enter your password" autocomplete="new-password" required>
@@ -39,6 +47,7 @@
                     <div class="field-error" id="passwordError"></div>
                 </div>
 
+                <!-- confirm password field -->
                 <div class="form-group">
                     <label for="confirm_password" class="form-label">Confirm Password</label>
                     <input type="password" id="confirm_password" name="confirm_password" class="form-input" maxlength="64" placeholder="Re-enter your password" autocomplete="new-password" required>
@@ -51,6 +60,7 @@
             <p class="auth-switch">Already have an account? <a href="login.html">Log in here</a></p>
         </div>
 
+        <!-- load javascript to handle input validation and redirect to the appropriate page -->
         <script src="assets/js/form_validation.js"></script>
         <script src="assets/js/auth_pages.js"></script>
     </body>

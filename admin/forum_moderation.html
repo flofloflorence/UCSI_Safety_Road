@@ -1,8 +1,10 @@
+<!-- forum moderation page in admin portal -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Forum Moderation - UCSI Road Safety</title>
 
     <!-- Import fonts, icons and CSS files -->
@@ -10,15 +12,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/user.css">
     <link rel="stylesheet" href="../assets/css/forum.css">
-    <link rel="stylesheet" href="../assets/css/admin.css?">
+    <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 
 <body class="auth-pending admin-portal admin-forum">
 
-    <!-- Admin navigation bar -->
+    <!-- admin navigation bar -->
     <header class="admin-navbar">
         <div class="admin-brand">
             <h2 class="system-title">UCSI <span>Road Safety</span></h2>
@@ -47,7 +50,7 @@
         </a>
     </header>
 
-    <!-- Main content of forum moderation page -->
+    <!-- main content of forum moderation page -->
     <main class="portal-content main-content">
         <header class="admin-welcome">
             <h1>Community Forum Moderation</h1>
@@ -61,7 +64,7 @@
                    Users see every comment as Anonymous, but admins can see who wrote it.</p>
             </div>
 
-            <!-- Search comments by keyword or report ID -->
+            <!-- search comments by keyword or report ID -->
             <form class="moderation-filters" id="moderationFilters">
                 <div>
                     <label for="searchInput">Search comments</label>
@@ -84,7 +87,7 @@
 
             <p class="forum-status-text" id="moderationStatus">Loading comments...</p>
 
-            <!-- Display comments and author details -->
+            <!-- display comments and author details -->
             <div class="reports-table-wrapper">
                 <table class="reports-table moderation-table">
                     <thead>
@@ -97,14 +100,14 @@
                         </tr>
                     </thead>
 
-                    <!-- Comments will be loaded using JavaScript -->
+                    <!-- comments will be loaded using JavaScript -->
                     <tbody id="moderationBody"></tbody>
                 </table>
             </div>
         </section>
     </main>
 
-    <!-- Pop-up message -->
+    <!-- pop-up message -->
     <div class="upload-alert-overlay" id="messageModal">
         <div class="upload-alert-box">
             <div class="upload-alert-icon" id="messageIcon">!</div>
@@ -114,7 +117,7 @@
         </div>
     </div>
 
-    <!-- Logout confirmation modal -->
+    <!-- logout confirmation modal -->
     <div class="logout-modal-overlay" id="logoutModal">
         <div class="logout-modal-box">
             <div class="logout-modal-icon">!</div>
@@ -132,8 +135,8 @@
         </div>
     </div>
 
-<script src="../assets/js/session_timeout.js"></script>
     <!-- JavaScript for forum moderation and logout -->
+    <script src="../assets/js/session_timeout.js"></script>
     <script src="../assets/js/admin_moderation.js"></script>
     <script src="../assets/js/admin_logout.js"></script>
 </body>

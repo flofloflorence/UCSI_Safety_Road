@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", async function() {
         } 
     }
 
-    // COOKIE CHECK: without cookies PHP cannot keep the user logged in (no PHPSESSID)
+    // check cookie - without cookies PHP cannot keep the user logged in (no PHPSESSID)
     if ((page === "login" || page === "register") && !navigator.cookieEnabled) {
         showMessage("error-message", "Cookies are disabled in your browser. Please enable cookies to log in.");
     }
@@ -53,10 +53,8 @@ document.addEventListener("DOMContentLoaded", async function() {
     const failedLogin = page === "login" && Boolean(loginAlerts[params.get("error")]);
 
     if (failedLogin) {
-        // Failed login: alert box -> OK -> password cleared for another try
-        // The email is not cleared, so a remembered email is filled in again below
         const alertText = loginAlerts[params.get("error")];
-        window.history.replaceState(null, "", "login.html");   // a page refresh will not alert again
+        window.history.replaceState(null, "", "login.html");   
         window.alert(alertText);
         document.getElementById("password").value = "";
         document.getElementById("email").focus();
@@ -66,8 +64,6 @@ document.addEventListener("DOMContentLoaded", async function() {
         showMessage("success-message", messages[page].status[params.get("status")]);
     }
 
-    // COOKIE: "Remember my email" - ask PHP for the saved email ($_COOKIE) and pre-fill it.
-    // Also runs after a failed login, so the user only re-types the password.
     if (page === "login") {
         try {
             const response = await fetch("api/remember_email.php", { cache: "no-store" });
@@ -85,7 +81,7 @@ document.addEventListener("DOMContentLoaded", async function() {
         }
     }
 
-    // Session check: logged-in users skip the login/register pages
+    // check session - logged-in users skip the login/register pages
     let session = { loggedIn: false };
     try {
         const response = await fetch("api/session.php", { cache: "no-store" });
@@ -94,7 +90,7 @@ document.addEventListener("DOMContentLoaded", async function() {
         console.error("Session check failed:", error);
     }
 
-    // Logged out automatically after 30 minutes without activity
+    // logged out automatically after 30 minutes without activity
     if (!session.loggedIn && session.expired) {
         if (page === "index") {
             window.location.replace("login.html?error=session_expired");
