@@ -1,7 +1,5 @@
 <?php
-/**
- * Returns a campus-wide active report count and the signed-in user's reports.
- */
+// Returns the campus active report count and the user's reports.
 
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../includes/helpers.php';
@@ -22,7 +20,7 @@ if (!$activeResult) {
 }
 $campusActiveReports = (int)mysqli_fetch_assoc($activeResult)['active_count'];
 
-// The status totals and visible rows come from the same query.
+// Count statuses from the rows shown in My Reports.
 $statusCounts = ['pending' => 0, 'assigned' => 0, 'progress' => 0, 'resolved' => 0, 'invalid' => 0];
 $statusKeyMap = [
     'pending approval' => 'pending',

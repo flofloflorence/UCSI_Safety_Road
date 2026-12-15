@@ -1,14 +1,6 @@
 /**
- * UCSI Road Work/Damage Reporting System - User Portal Front-End Logic
+ * User portal front-end logic.
  * Used by : user/dashboard.html
- * Purpose : Session check, loading dashboard data (JSON), tab switching, photo
- *           selection, AJAX report submission, alert/logout modals and the
- *           report details modal for the user portal.
- *
- * SECURITY / VALIDATION:
- * 1. Client-side checks: image type only, 10MB per photo, max 6 photos, required fields.
- * 2. DOM-based XSS prevention: user data is inserted with textContent, never innerHTML.
- * 3. Separation of Concerns: styling is done with CSS classes, not inline styles.
  */
 document.addEventListener("DOMContentLoaded", function () {
     const API_BASE = "../api/";
@@ -61,9 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
     }
 
-    // ==========================================
-    // 1. ALERT MODAL (success / error messages)
-    // ==========================================
+    // Upload alerts
     const uploadAlertModal = document.getElementById("uploadAlertModal");
     const uploadAlertTitle = document.getElementById("uploadAlertTitle");
     const uploadAlertIcon = document.getElementById("uploadAlertIcon");
@@ -108,9 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // ==========================================
-    // 2. MULTI-PHOTO FILE MANAGEMENT
-    // ==========================================
+    // Photo selection and previews
     const photoInput = document.getElementById("photo");
     const selectedPhotoInfo = document.getElementById("selectedPhotoInfo");
     const maxPhotos = 6;
@@ -126,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
         photoInput.files = dataTransfer.files;
     }
 
-    /** Release old preview URLs when a selection is removed or the form is reset. */
+    // Release old preview URLs when the selection changes.
     function displaySelectedPhotos() {
         photoPreviewUrls.forEach(url => URL.revokeObjectURL(url));
         photoPreviewUrls = [];
@@ -172,7 +160,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (photoInput) {
-        // VALIDATION: image type, size and count are checked before anything is uploaded
+        // Check photo type, size and count before upload.
         photoInput.addEventListener("change", function () {
             const newPhotos = Array.from(photoInput.files);
 
@@ -201,9 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // ==========================================
-    // 3. AJAX REPORT SUBMISSION (no page reload)
-    // ==========================================
+    // Report submission
     const reportForm = document.getElementById("reportForm");
     const submitBtn = document.getElementById("submitBtn");
     const mapAvailability = document.getElementById("reportMapAvailability");
@@ -275,7 +261,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const latitude = document.getElementById("latitude").value;
             const longitude = document.getElementById("longitude").value;
 
-            // VALIDATION: required fields before sending
+            // Check required fields before submitting.
             if (!category) { showUploadAlert("Please select an issue category."); return; }
             if (!description) { showUploadAlert("Please enter the issue description."); return; }
             if (selectedPhotoFiles.length === 0) { showUploadAlert("Please upload at least one photo."); return; }
@@ -311,9 +297,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // ==========================================
-    // 3b. LOAD DASHBOARD DATA (JSON) AND RENDER
-    // ==========================================
+    // Dashboard and report history
     let myReports = [];
     let dashboardRequestId = 0;
     const reportsBody = document.getElementById("myReportsBody");
@@ -333,7 +317,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "invalid": "fa-solid fa-circle-xmark"
     };
 
-    /** Loads the issue categories from the database into the submission dropdown. */
+    // Fill the issue category dropdown.
     async function loadCategories() {
         const select = document.getElementById("category");
         try {
@@ -348,7 +332,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    /** Re-renders the Dashboard and My Reports tabs with the latest data (no page reload). */
+    // Refresh Dashboard and My Reports.
     async function refreshDashboardAndReports() {
         const requestId = ++dashboardRequestId;
         try {
@@ -532,9 +516,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // ==========================================
-    // 6. REPORT DETAILS MODAL (My Reports)
-    // ==========================================
+    // Report details modal
     const viewModal = document.getElementById("viewReportModal");
     const closeBtn1 = document.getElementById("closeViewModal");
     const closeBtn2 = document.getElementById("closeViewModalBtn");
@@ -556,7 +538,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // One click handler for every View button in My Reports (rows are rebuilt after each refresh)
+    // Handle View clicks on report rows added during refresh.
     reportsBody.addEventListener("click", function (event) {
         const btn = event.target.closest(".view-report-btn");
         if (!btn || !viewModal) return;
@@ -601,10 +583,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const remarks = report.admin_remarks || "";
         const updated = report.updated_at;
 
-        // PRIVACY: hide the internal repair photo file path from the remarks text
+        // Hide the repair photo path in the displayed remarks.
         const cleanedRemarks = remarks.replace(/\[Proof of Repair Photo\]:\s*\S+/i, "").trim();
 
-        // SECURITY: textContent prevents DOM-based XSS
+        // Render remarks as text.
         document.getElementById("modalReportId").textContent = "#RPT-" + id;
         document.getElementById("modalReportCategory").textContent = category;
         document.getElementById("modalReportDesc").textContent = desc || "No description provided.";
@@ -618,7 +600,7 @@ document.addEventListener("DOMContentLoaded", function () {
         statusBadge.textContent = status.toUpperCase();
         statusBadge.className = "status-badge " + getStatusBadgeClass(status);
 
-        // Submitted photos: one photo fills the width, several are shown as thumbnails
+        // Show a single photo or a set of thumbnails.
         const photoContainer = document.getElementById("modalReportPhotos");
         photoContainer.textContent = "";
         const photoArray = report.photos;
@@ -643,7 +625,7 @@ document.addEventListener("DOMContentLoaded", function () {
             photoContainer.appendChild(empty);
         }
 
-        // Proof of repair photo (only for resolved reports)
+        // Show repair photos for resolved reports only.
         const oldRepairBox = document.getElementById("dynamicRepairPhotoBox");
         if (oldRepairBox) oldRepairBox.remove();
 
